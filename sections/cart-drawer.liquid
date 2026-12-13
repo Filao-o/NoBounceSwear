@@ -25,6 +25,9 @@
 {% endcomment %}
 
 {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
+{{ 'hb-cart-drawer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'hb-cart-hold.js' | asset_url }}" defer="defer"></script>
+{% render 'hb-fonts' %}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
@@ -169,6 +172,7 @@
         {% render 'cart-header' %}
       {%- endif -%}
       <div class="cart-drawer-header-blocks">
+        {% if cart != empty %}{% render 'hb-cart-extras', part: 'top', s: section.settings %}{% endif %}
         {% for block in section.blocks %}
           {% case block.type %}
               {% comment %} Discount Banner - Start {% endcomment %}
@@ -747,6 +751,7 @@
           {% endcase %}
         {% endfor %}
 
+        {% if cart != empty %}{% render 'hb-cart-extras', part: 'summary', s: section.settings %}{% endif %}
         <div
           class="totals gb-discounts-cart-values"
           role="status"
@@ -823,10 +828,11 @@
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
             <span class="button-text">
-              {{- section.settings.cart_drawer_checkout_button_label | default: 'SECURE CHECKOUT' | escape -}}
+              {{- section.settings.cart_drawer_checkout_button_label | default: 'SECURE CHECKOUT' | escape -}}{%- if section.settings.hb_checkout_price and cart != empty %} &bull; {{ cart.total_price | money }}{%- endif -%}
             </span>
           </button>
         </div>
+        {% if cart != empty %}{% render 'hb-cart-extras', part: 'guarantee', s: section.settings %}{% endif %}
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'cart_money_back_guarantee' %}
@@ -862,6 +868,23 @@
   "name": "Cart Drawer",
   "tag": "section",
   "settings": [
+    { "type": "header", "content": "Reference look: hold timer, shipping bar, summary" },
+    { "type": "range", "id": "hb_timer_minutes", "label": "Hold timer minutes (0 = hidden)", "min": 0, "max": 30, "step": 1, "default": 5 },
+    { "type": "text", "id": "hb_timer_title", "label": "Timer title", "default": "Your size is saved" },
+    { "type": "text", "id": "hb_timer_sub", "label": "Timer text ({month} = current month)", "default": "Popular sizes are low in the {month} batch" },
+    { "type": "text", "id": "hb_timer_title_off", "label": "Timer title when expired", "default": "Your size isn't saved anymore" },
+    { "type": "text", "id": "hb_timer_sub_off", "label": "Timer text when expired", "default": "Check out before the {month} batch runs out." },
+    { "type": "range", "id": "hb_ship_threshold", "label": "Free shipping from (0 = hide the bar)", "min": 0, "max": 300, "step": 5, "default": 50 },
+    { "type": "text", "id": "hb_ship_below", "label": "Shipping bar text below ({amount})", "default": "You're {amount} away from free shipping" },
+    { "type": "text", "id": "hb_ship_reached", "label": "Shipping bar text when reached", "default": "You've unlocked free shipping" },
+    { "type": "text", "id": "hb_sum_regular", "label": "Summary: regular price label", "default": "Regular price" },
+    { "type": "text", "id": "hb_sum_savings", "label": "Summary: savings label", "default": "Christmas Sale savings" },
+    { "type": "text", "id": "hb_sum_shipping", "label": "Summary: shipping label", "default": "Shipping" },
+    { "type": "text", "id": "hb_sum_ship_reached", "label": "Summary: shipping when free", "default": "Free" },
+    { "type": "text", "id": "hb_sum_ship_below", "label": "Summary: shipping below the threshold", "default": "Free Today" },
+    { "type": "text", "id": "hb_sum_subtotal", "label": "Summary: subtotal label", "default": "Subtotal" },
+    { "type": "checkbox", "id": "hb_checkout_price", "label": "Show the total in the checkout button", "default": true },
+    { "type": "text", "id": "hb_checks", "label": "Checks under the button (separate with |)", "default": "60-day guarantee|Free size swaps|Ships now" },
     {
       "type": "checkbox",
       "id": "cart_customization_mode",
