@@ -79,6 +79,18 @@
             host.dataset.trkCard = '1'; card.dataset.trkCard = '1';
           }
         }
+        // Single form: hide the "Order Number / Tracking Number" tab row (order-number search stays active)
+        var tw = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), tn;
+        while ((tn = tw.nextNode())) {
+          if (!/^(numéro de suivi|tracking number)$/i.test(tn.nodeValue.trim())) continue;
+          var el = tn.parentElement;
+          while (el && el !== main && !(el.querySelector && /numéro de commande|order number/i.test(el.textContent) && !el.querySelector('input'))) el = el.parentElement;
+          if (el && el !== main && !el.querySelector('input')) {
+            // el = smallest ancestor holding both tabs, without inputs; hide it
+            important(el, { 'display': 'none' });
+          }
+          break;
+        }
         // English wording (the 17TRACK widget defaults to French)
         var w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), n;
         while ((n = w.nextNode())) {
