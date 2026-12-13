@@ -187,7 +187,7 @@
     var photos = (r.photos || []).filter(Boolean);
     if (photos.length) {
       var b = el('button', 'hb-ph'); b.type = 'button'; b.setAttribute('aria-label', 'Open photo');
-      var im = el('img'); im.loading = 'lazy'; im.alt = ''; im.src = photoUrl(photos[0], 800);
+      var im = el('img'); im.loading = 'lazy'; im.alt = ''; im.width = 400; im.height = 500; im.src = photoUrl(photos[0], 800);
       im.onerror = function () { im.onerror = null; if (!/^https?:/i.test(photos[0])) im.src = 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(photos[0]) + '=w800'; };
       b.appendChild(im);
       if (photos.length > 1) b.appendChild(el('span', 'hb-badge', '+' + (photos.length - 1)));
