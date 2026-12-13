@@ -187,22 +187,16 @@
     },
     "hb_videos_run": {
       "type": "hb-video-cards",
-      "blocks": {
-        "video_1": {
-          "type": "video",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "video_1"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {
         "title": "Run. Without.",
         "title_accent": "Pain",
         "bg_color": "#ffffff",
         "text_color": "#323031",
         "title_color": "",
-        "accent_color": "#d1e357"
+        "accent_color": "#d1e357",
+        "subtitle": "Built for the women already stacking two bras to survive cardio. Engineered to hold where every other bra fails."
       }
     },
     "hb_slider_01": {

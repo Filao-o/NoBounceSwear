@@ -30,6 +30,9 @@
   .hb-vc-{{ sid }}.hb-vc-{{ sid }} .hb-snd svg { width: 16px; height: 16px; fill: #fff; }
   .hb-vc-{{ sid }}.hb-vc-{{ sid }} .hb-bar { display: block; position: relative; width: 45%; max-width: 200px; height: 4px; margin: 12px auto 0; border-radius: 999px; background: #e3e3e0; }
   .hb-vc-{{ sid }}.hb-vc-{{ sid }} .hb-thumb { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 999px; background: #323031; transform-origin: left center; transform: scaleX(.3); }
+  .hb-vc-{{ sid }}.hb-vc-{{ sid }} .hb-sub { margin: -6px auto 0; max-width: 640px; text-align: center; font: 400 14px/1.6 "DM Sans", sans-serif; letter-spacing: .3px; color: #50514f; }
+  .hb-vc-{{ sid }}.hb-vc-{{ sid }}.hb-single .hb-grid { display: flex; justify-content: center; overflow: visible; }
+  .hb-vc-{{ sid }}.hb-vc-{{ sid }}.hb-single .hb-card { flex: 0 1 360px; width: min(100%, 360px); margin: 0 auto; }
   @media (min-width: 750px) {
     .hb-vc-{{ sid }} { padding: 56px 32px; }
     .hb-vc-{{ sid }}.hb-vc-{{ sid }} h2 { font-size: 38px;  color: var(--title) !important;}
@@ -37,9 +40,11 @@
   }
 </style>
 
-<section class="hb-vc-{{ sid }}">
+<section class="hb-vc-{{ sid }}{% if section.blocks.size == 1 %} hb-single{% endif %}">
   <div class="hb-in">
     <h2>{{ s.title | escape }}{% if s.title_accent != blank %} <strong>{{ s.title_accent | escape }}</strong>{% endif %}</h2>
+    {%- if s.subtitle != blank -%}<p class="hb-sub">{{ s.subtitle | escape }}</p>{%- endif -%}
+    {%- if section.blocks.size > 0 -%}
     <div class="hb-grid" data-hb-grid>
       {%- for block in section.blocks -%}
         {%- assign b = block.settings -%}
@@ -64,13 +69,14 @@
       {%- endfor -%}
     </div>
     <div class="hb-bar" data-hb-bar><span class="hb-thumb"></span></div>
+    {%- endif -%}
   </div>
 </section>
 
 <script>
   (function () {
     var root = document.querySelector('.hb-vc-{{ sid }}');
-    if (!root) return;
+    if (!root || !root.querySelector('[data-hb-grid]')) return;
     var grid = root.querySelector('[data-hb-grid]'), bar = root.querySelector('[data-hb-bar]'), thumb = root.querySelector('.hb-thumb');
     var cards = root.querySelectorAll('[data-hb-card]');
     function upd() {
@@ -100,6 +106,7 @@
   "settings": [
     { "type": "text", "id": "title", "label": "Title", "default": "Real women," },
     { "type": "text", "id": "title_accent", "label": "Highlighted part (green background)", "default": "real runs" },
+    { "type": "textarea", "id": "subtitle", "label": "Text under the title (optional)" },
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
     { "type": "color", "id": "text_color", "label": "Title", "default": "#323031" },
