@@ -169,6 +169,8 @@
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-glow::before { content: ""; position: absolute; top: 50%; left: 50%; width: 150%; aspect-ratio: 1; background: conic-gradient(#1f201e, #1f201e, #1f201e, #1f201e, #1f201e, var(--lime)); animation: hb-spin-{{ sid }} 2.5s linear infinite; }
   @keyframes hb-spin-{{ sid }} { from { transform: translate(-50%, -50%) rotate(0); } to { transform: translate(-50%, -50%) rotate(360deg); } }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-atc { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 12px 18px; border: 0; border-radius: 12px; background: {{ s.button_bg }}; color: {{ s.button_text_color }}; font: 700 19px/1.2 "DM Sans", sans-serif; font-family: "DM Sans", sans-serif !important; letter-spacing: .06em; cursor: pointer; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-atc { gap: 10px; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-atc svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-atc[disabled] { opacity: .6; cursor: wait; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-guar { display: block; margin: 10px 0 0; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--mute); text-align: center; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-err { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--coral); text-align: center; }
@@ -224,9 +226,9 @@
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-seal { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 86px; height: 86px; border-radius: 50%; border: 3px solid var(--ink); box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 100px var(--lime); }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-seal b { font: 800 30px/1 Poppins, sans-serif; font-family: Poppins, sans-serif !important; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-seal small { letter-spacing: 2px; font: 800 12.5px/22.5px Poppins, sans-serif; font-family: Poppins, sans-serif !important; color: rgba(80,81,79,.9); letter-spacing: 2px; margin-top: 2px; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gc h3 { margin: 0 0 6px; font: 700 17px/1.25 Poppins, sans-serif; font-family: Poppins, sans-serif !important; color: var(--ink); text-transform: none; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gc h3 mark { background: var(--lime); color: var(--ink); padding: 0 6px; border-radius: 2px; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gc p { font-size: 14px; line-height: 1.5; color: var(--mute); }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gc h3 { margin: 0 0 6px; font: 700 17px/1.25 Poppins, sans-serif; font-family: Poppins, sans-serif !important; color: #17161a !important; text-transform: none; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gc h3 mark { background: var(--lime); color: #17161a !important; padding: 0 6px; border-radius: 2px; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gc p { font-size: 14px; line-height: 1.5; color: #50514f !important; }
 
   .hb-p-{{ sid }}.hb-p-{{ sid }} dialog { width: min(440px, calc(100% - 24px)); max-height: 86vh; padding: 0; border: 0; border-radius: 16px; color: #323031; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
   .hb-p-{{ sid }}.hb-p-{{ sid }} dialog::backdrop { background: rgba(0,0,0,.45); }
@@ -431,7 +433,8 @@
 
         <div class="hb-atc-wrap">
           <span class="hb-glow" aria-hidden="true"></span>
-          <button type="submit" class="hb-atc disable-global-button-styling" data-hb-atc>{{ s.button_label | escape }}</button>
+          {%- capture atc_icon -%}{%- if s.button_icon == 'cart' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg>{%- elsif s.button_icon == 'bag' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>{%- elsif s.button_icon == 'bolt' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>{%- elsif s.button_icon == 'arrow' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{%- elsif s.button_icon == 'check' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>{%- elsif s.button_icon == 'lock' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{%- endif -%}{%- endcapture -%}
+          <button type="submit" class="hb-atc disable-global-button-styling" data-hb-atc>{% if s.button_icon_position != 'right' %}{{ atc_icon }}{% endif %}<span>{{ s.button_label | escape }}</span>{% if s.button_icon_position == 'right' %}{{ atc_icon }}{% endif %}</button>
         </div>
         {%- if s.guarantee_line != blank -%}<span class="hb-guar">{{ s.guarantee_line | escape }}</span>{%- endif -%}
         <p class="hb-err" data-hb-err hidden></p>
@@ -751,6 +754,8 @@
     { "type": "text", "id": "gift_free_label", "label": "Gift row: right label", "default": "FREE" },
     { "type": "header", "content": "Add to cart" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to Cart & Save" },
+    { "type": "select", "id": "button_icon", "label": "Button icon", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "cart", "label": "Cart" }, { "value": "bag", "label": "Bag" }, { "value": "bolt", "label": "Bolt" }, { "value": "arrow", "label": "Arrow" }, { "value": "check", "label": "Check" }, { "value": "lock", "label": "Lock" } ] },
+    { "type": "select", "id": "button_icon_position", "label": "Icon position", "default": "left", "options": [ { "value": "left", "label": "Left of the text" }, { "value": "right", "label": "Right of the text" } ] },
     { "type": "text", "id": "guarantee_line", "label": "Line under the button", "default": "↪ 60-day free exchanges and returns" },
     { "type": "text", "id": "after_add_url", "label": "Go to after adding", "default": "/cart" },
     { "type": "header", "content": "Social proof" },

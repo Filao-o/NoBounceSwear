@@ -42,7 +42,8 @@
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-stars svg { width: 18px; height: 18px; fill: currentColor; display: block; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-write { appearance: none; cursor: pointer; border: 1px solid #e6e6e3; background: #fff; color: #17161a; border-radius: 10px; padding: 11px 18px; font-size: 15px; line-height: 1.2; letter-spacing: .5px; font-weight: 500; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-write:hover { border-color: #17161a; }
-  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-cols { column-count: 2; column-gap: 10px; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-col { min-width: 0; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-card { break-inside: avoid; margin: 0 0 10px; background: var(--card); border: 1px solid #ececea; border-radius: 8px; overflow: hidden; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-ph { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #f1f1ef; cursor: zoom-in; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-ph img { display: block; width: 100%; height: auto; }
@@ -90,7 +91,7 @@
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-nav { position: absolute; top: 50%; transform: translateY(-50%); appearance: none; border: 0; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.92); cursor: pointer; font-size: 22px; line-height: 1; color: #17161a; }
   @media (min-width: 750px) {
     .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-in { padding: 0 24px; }
-    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-cols { column-count: 3; column-gap: 14px; }
+    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-card { margin-bottom: 14px; }
     .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-bd { padding: 20px 22px 22px; }
     .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-nm { font-size: 17px; }
@@ -100,7 +101,7 @@
     .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-card .hb-stars svg { width: 18px; height: 18px; }
     .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-fm { padding: 28px 28px 30px; }
   }
-  @media (min-width: 1100px) { .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-cols { column-count: 4; } }
+  @media (min-width: 1100px) { .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
 
 <section class="hb-rv-{{ sid }}" data-hb-rv data-url="{{ s.script_url | strip | escape }}" data-per="{{ s.per_page }}" data-design="{{ request.design_mode }}" data-count-label="{{ s.reviews_label | escape }}" data-more-label="{{ s.more_label | escape }}" data-thanks="{{ s.thanks_text | escape }}" data-reply-label="{{ s.reply_label | escape }}" data-verified-label="{{ s.verified_label | escape }}" id="reviews">
@@ -206,9 +207,27 @@
     return c;
   }
 
+  var cardEls = [], colCount = 0;
+  function nCols() { return window.innerWidth >= 1100 ? 4 : window.innerWidth >= 750 ? 3 : 2; }
+  function layout(force) {
+    var n = nCols();
+    if (!force && n === colCount && cols.children.length === n) return;
+    colCount = n;
+    cols.innerHTML = '';
+    var cs = [];
+    for (var i = 0; i < n; i++) { var d = document.createElement('div'); d.className = 'hb-col'; cols.appendChild(d); cs.push(d); }
+    cardEls.forEach(function (c) {
+      var low = cs[0];
+      cs.forEach(function (d) { if (d.offsetHeight < low.offsetHeight) low = d; });
+      low.appendChild(c);
+    });
+  }
+  window.addEventListener('resize', function () { layout(false); });
+
   function render() {
     var next = all.slice(shown, shown + per);
-    next.forEach(function (r) { cols.appendChild(card(r)); });
+    next.forEach(function (r) { cardEls.push(card(r)); });
+    layout(true);
     shown += next.length;
     moreBtn.hidden = shown >= all.length;
     var n = all.length;
@@ -223,7 +242,7 @@
   // reviews with photos first, original order kept inside each group
   function hasMedia(r) { return ((r && r.photos) || []).filter(Boolean).length > 0 ? 1 : 0; }
   function load(list) {
-    cols.innerHTML = ''; shown = 0;
+    cols.innerHTML = ''; cardEls = []; colCount = 0; shown = 0;
     all = (list || []).map(function (r, i) { return { r: r, i: i }; })
       .sort(function (a, b) { return (hasMedia(b.r) - hasMedia(a.r)) || (a.i - b.i); })
       .map(function (x) { return x.r; });

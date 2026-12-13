@@ -55,11 +55,11 @@
             "benefit": "",
             "badge": "Christmas sale",
             "badge_bold": "BUY 2 GET 4",
-            "price_each": "$19.50",
+            "price_each": "$29.50",
             "price_unit": "/band",
-            "price_total": "$78",
+            "price_total": "$118",
             "total_word": "total",
-            "price_compare": "$156",
+            "price_compare": "$236",
             "footer_text": "",
             "gift_rich": "<p><strong>Free </strong>&nbsp;NoBounceSwear Sweat Bra Liner - 10 PACK</p>",
             "footer_style": "grey"
@@ -73,14 +73,14 @@
             "free_gift": false,
             "title": "2 bands",
             "caption": "",
-            "benefit": "Save $9 + free shipping",
+            "benefit": "Save $13 + free shipping",
             "badge": "",
             "badge_bold": "",
-            "price_each": "$34.50",
+            "price_each": "$21",
             "price_unit": "/band",
-            "price_total": "$69",
+            "price_total": "$105",
             "total_word": "total",
-            "price_compare": "$78",
+            "price_compare": "$118",
             "footer_text": "<p>$9 more gets you extra bands and the liner.</p>",
             "gift_rich": "",
             "footer_style": "green"
@@ -97,7 +97,7 @@
             "benefit": "Try it on one run",
             "badge": "",
             "badge_bold": "",
-            "price_each": "$39",
+            "price_each": "$59",
             "price_unit": "",
             "price_total": "",
             "total_word": "total",
@@ -233,8 +233,8 @@
         "acc_3"
       ],
       "settings": {
-        "promo_text": "Christmas Sale",
-        "promo_badge": "-00%",
+        "promo_text": "",
+        "promo_badge": "",
         "promo_bg": "#c8221c",
         "rating_text": "4.7/5 by 2.6K+ Active Women",
         "avatar_1": "shopify://shop_images/ub-face-carla-k.avif",
@@ -575,6 +575,14 @@
         "text": "You invented this.",
         "text_bold": "We engineered it.",
         "image": "shopify://shop_images/exec-6c1d36c5-c8a5-415d-bf4b-4b101cc51d9c.webp",
+        "callout_title": "The Two-Bra Hack",
+        "callout_text": "You've tried it. Bounce or suffocate. Unbounced is one band, over what you already own.",
+        "callout_x": 13,
+        "callout_y": 9.5,
+        "callout_line_y": 13.5,
+        "callout_text_gap": 4,
+        "callout_dot_x": 82,
+        "callout_dot_y": 19.5,
         "bg_color": "#ffffff",
         "panel_color": "#faf6ea",
         "text_color": "#50514f",
@@ -702,7 +710,7 @@
           "type": "row",
           "settings": {
             "label": "Cost",
-            "values": "$39, $68-90, $40 , $75+"
+            "values": "$59, $68-90, $40 , $75+"
           }
         }
       },
