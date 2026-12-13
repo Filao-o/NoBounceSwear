@@ -28,6 +28,22 @@
 {{ 'hb-cart-drawer.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'hb-cart-hold.js' | asset_url }}" defer="defer"></script>
 {% render 'hb-fonts' %}
+{% comment %} HB reference drawer values {% endcomment %}
+{%- liquid
+  assign hb_month = 'now' | date: '%B'
+  assign hb_regular = 0
+  for item in cart.items
+    assign hb_unit = item.original_price
+    if item.variant.compare_at_price > hb_unit
+      assign hb_unit = item.variant.compare_at_price
+    endif
+    assign hb_line_regular = hb_unit | times: item.quantity
+    assign hb_regular = hb_regular | plus: hb_line_regular
+  endfor
+  assign hb_savings = hb_regular | minus: cart.total_price
+  assign hb_threshold = section.settings.hb_ship_threshold | default: 50 | times: 100
+  assign hb_missing = hb_threshold | minus: cart.total_price
+-%}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
@@ -172,7 +188,35 @@
         {% render 'cart-header' %}
       {%- endif -%}
       <div class="cart-drawer-header-blocks">
-        {% if cart != empty %}{% render 'hb-cart-extras', part: 'top', s: section.settings %}{% endif %}
+        {% if cart != empty %}
+  {%- if section.settings.hb_timer_minutes > 0 -%}
+    <div class="hb-hold" data-hb-hold data-minutes="{{ section.settings.hb_timer_minutes }}" data-state="on">
+      <span class="hb-hold__time" data-hb-hold-time role="timer" aria-live="off">{{ section.settings.hb_timer_minutes | prepend: '0' | slice: -2, 2 }}:00</span>
+      <span class="hb-hold__txt">
+        <strong class="hb-hold__title hb-hold__on">{{ section.settings.hb_timer_title | default: 'Your size is saved' | escape }}</strong>
+        <span class="hb-hold__sub hb-hold__on">{{ section.settings.hb_timer_sub | default: 'Popular sizes are low in the {month} batch' | replace: '{month}', hb_month | escape }}</span>
+        <strong class="hb-hold__title hb-hold__off">{{ section.settings.hb_timer_title_off | default: "Your size isn't saved anymore" | escape }}</strong>
+        <span class="hb-hold__sub hb-hold__off">{{ section.settings.hb_timer_sub_off | default: 'Check out before the {month} batch runs out.' | replace: '{month}', hb_month | escape }}</span>
+      </span>
+    </div>
+  {%- endif -%}
+  {%- if section.settings.hb_ship_threshold > 0 -%}
+    {%- liquid
+      assign hb_fill = cart.total_price | times: 100.0 | divided_by: hb_threshold
+      if hb_fill > 100
+        assign hb_fill = 100
+      endif
+    -%}
+    <div class="hb-fsbar" data-state="{% if hb_missing > 0 %}below{% else %}reached{% endif %}" style="--hb-fill: {{ hb_fill | round: 1 }}%;">
+      {%- if hb_missing > 0 -%}
+        {%- assign hb_missing_money = hb_missing | money -%}
+        <p class="hb-fsbar__msg">{{ section.settings.hb_ship_below | default: "You're {amount} away from free shipping" | replace: '{amount}', hb_missing_money | escape }}</p>
+      {%- else -%}
+        <p class="hb-fsbar__msg">{{ section.settings.hb_ship_reached | default: "You've unlocked free shipping" | escape }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{% endif %}
         {% for block in section.blocks %}
           {% case block.type %}
               {% comment %} Discount Banner - Start {% endcomment %}
@@ -751,7 +795,16 @@
           {% endcase %}
         {% endfor %}
 
-        {% if cart != empty %}{% render 'hb-cart-extras', part: 'summary', s: section.settings %}{% endif %}
+        {% if cart != empty %}
+  <div class="hb-sum" role="status">
+    <p class="hb-sum__row"><span>{{ section.settings.hb_sum_regular | default: 'Regular price' | escape }}</span><span>{{ hb_regular | money }}</span></p>
+    {%- if hb_savings > 0 -%}
+      <p class="hb-sum__row hb-sum__save"><span>{{ section.settings.hb_sum_savings | default: 'Savings' | escape }}</span><span>&minus;{{ hb_savings | money }}</span></p>
+    {%- endif -%}
+    <p class="hb-sum__row"><span>{{ section.settings.hb_sum_shipping | default: 'Shipping' | escape }}</span><span>{% if hb_missing > 0 %}{{ section.settings.hb_sum_ship_below | default: 'Free Today' | escape }}{% else %}{{ section.settings.hb_sum_ship_reached | default: 'Free' | escape }}{% endif %}</span></p>
+    <p class="hb-sum__row hb-sum__total"><span><strong>{{ section.settings.hb_sum_subtotal | default: 'Subtotal' | escape }}</strong></span><span><strong>{{ cart.total_price | money }}</strong></span></p>
+  </div>
+{% endif %}
         <div
           class="totals gb-discounts-cart-values"
           role="status"
@@ -832,7 +885,17 @@
             </span>
           </button>
         </div>
-        {% if cart != empty %}{% render 'hb-cart-extras', part: 'guarantee', s: section.settings %}{% endif %}
+        {% if cart != empty %}
+  {%- assign hb_checks = section.settings.hb_checks | split: '|' -%}
+  <ul class="hb-checks">
+    {%- for c in hb_checks -%}
+      {%- assign hb_label = c | strip -%}
+      {%- if hb_label != blank -%}
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M7.8 12.4l3 3 5.6-6.2"/></svg><span>{{ hb_label | escape }}</span></li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{% endif %}
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'cart_money_back_guarantee' %}
