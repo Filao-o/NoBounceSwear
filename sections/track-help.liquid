@@ -1,0 +1,64 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+-%}
+{% render 'hb-fonts' %}
+<style>
+  .trk-help-{{ sid }} { padding: 8px 20px {{ s.padding_bottom }}px; font-family: "DM Sans", sans-serif; }
+  .trk-help-{{ sid }} .trk-card { max-width: {{ s.max_width }}px; margin: 0 auto; box-sizing: border-box; background: #f3f5f2; border: 1.5px solid #d1e357; border-radius: 14px; padding: 18px 20px 16px; color: #50514f; letter-spacing: .2px; }
+  .trk-help-{{ sid }} .trk-card, .trk-help-{{ sid }} .trk-card * { font-family: "DM Sans", sans-serif; }
+  .trk-help-{{ sid }} .trk-heading { margin: 0 0 10px; font-size: 14px; line-height: 1.3; font-weight: 700; color: #17161a; }
+  .trk-help-{{ sid }} .trk-item { padding: 10px 0; border-top: 1px solid #e0e3dc; }
+  .trk-help-{{ sid }} .trk-item:first-of-type { border-top: 0; padding-top: 0; }
+  .trk-help-{{ sid }} .trk-q { margin: 0 0 4px; font-size: 13px; line-height: 1.35; font-weight: 700; color: #17161a; }
+  .trk-help-{{ sid }} .trk-a { margin: 0; font-size: 13px; line-height: 1.55; color: #50514f; }
+  .trk-help-{{ sid }} .trk-a a, .trk-help-{{ sid }} .trk-foot a { color: #17161a; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .trk-help-{{ sid }} .trk-foot { margin: 8px 0 0; padding-top: 10px; border-top: 1px solid #e0e3dc; text-align: center; font-size: 13px; line-height: 1.5; color: #50514f; }
+</style>
+
+<div class="trk-help-{{ sid }}" {{ section.shopify_attributes }}>
+  <div class="trk-card">
+    {%- if s.heading != blank -%}<p class="trk-heading">{{ s.heading | escape }}</p>{%- endif -%}
+    {%- for block in section.blocks -%}
+      <div class="trk-item" {{ block.shopify_attributes }}>
+        <p class="trk-q">{{ block.settings.question | escape }}</p>
+        <p class="trk-a">
+          {{- block.settings.answer | escape -}}
+          {%- if block.settings.link_label != blank and block.settings.link_url != blank %} <a href="{{ block.settings.link_url }}">{{ block.settings.link_label | escape }}</a>{{ block.settings.after_link | escape }}{%- endif -%}
+        </p>
+      </div>
+    {%- endfor -%}
+    {%- if s.footer_text != blank -%}
+      <p class="trk-foot">{{ s.footer_text | escape }}{%- if s.footer_link_label != blank %} <a href="{{ s.footer_link_url }}">{{ s.footer_link_label | escape }}</a>{{ s.footer_after_link | escape }}{%- endif -%}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Track order help",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Before you worry" },
+    { "type": "text", "id": "footer_text", "label": "Footer text", "default": "Still stuck?" },
+    { "type": "text", "id": "footer_link_label", "label": "Footer link text", "default": "Message us" },
+    { "type": "url", "id": "footer_link_url", "label": "Footer link" },
+    { "type": "text", "id": "footer_after_link", "label": "Text after footer link", "default": "and we will look it up for you." },
+    { "type": "range", "id": "max_width", "label": "Box width", "min": 320, "max": 700, "step": 10, "unit": "px", "default": 460 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Answer" },
+        { "type": "text", "id": "link_label", "label": "Link text (optional)" },
+        { "type": "url", "id": "link_url", "label": "Link" },
+        { "type": "text", "id": "after_link", "label": "Text right after the link (e.g. a period)", "default": "." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Track order help" }]
+}
+{% endschema %}

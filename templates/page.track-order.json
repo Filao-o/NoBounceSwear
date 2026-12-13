@@ -7,10 +7,60 @@
     "apps": {
       "type": "apps",
       "settings": {}
+    },
+    "help": {
+      "type": "track-help",
+      "blocks": {
+        "q1": {
+          "type": "item",
+          "settings": {
+            "question": "Tracking has not moved in days",
+            "answer": "That is normal on this route. Scans can take several days to appear after dispatch, and some carriers only scan once the parcel reaches your country. A quiet tracking page is not a lost parcel.",
+            "link_label": "",
+            "link_url": "",
+            "after_link": ""
+          }
+        },
+        "q2": {
+          "type": "item",
+          "settings": {
+            "question": "How long should it take?",
+            "answer": "7 to 15 business days, counted from the date you place your order (preparation included), not from dispatch.",
+            "link_label": "Full delivery times",
+            "link_url": "shopify://pages/shipping-policy",
+            "after_link": "."
+          }
+        },
+        "q3": {
+          "type": "item",
+          "settings": {
+            "question": "It arrived and the fit is wrong",
+            "answer": "You can request a return within 14 days of receiving your order.",
+            "link_label": "See returns",
+            "link_url": "shopify://pages/refund-policy",
+            "after_link": "."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "heading": "Before you worry",
+        "footer_text": "Still stuck?",
+        "footer_link_label": "Message us",
+        "footer_link_url": "shopify://pages/contact",
+        "footer_after_link": "and we will look it up for you.",
+        "max_width": 460,
+        "padding_bottom": 48
+      }
     }
   },
   "order": [
     "main",
-    "apps"
+    "apps",
+    "help"
   ]
 }
