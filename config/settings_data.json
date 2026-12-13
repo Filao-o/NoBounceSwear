@@ -366,10 +366,12 @@
             "type": "cart_upsell",
             "settings": {
               "upsell_product_1": "liner10pack",
-              "show_upsell_description": false,
+              "upsell_title_override": "Sweat Delaying Bra Liner 10-Pack",
+              "show_upsell_description": true,
+              "upsell_description_text": "Stay dry for 90+ minutes longer!",
               "show_upsell_best_seller_tag": false,
-              "upsell_show_price": true,
-              "upsell_button_text": "Add +",
+              "upsell_show_price": false,
+              "upsell_button_text": "+ Add",
               "upsell_button_success_text": "Added!"
             }
           }
