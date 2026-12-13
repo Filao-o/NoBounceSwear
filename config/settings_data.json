@@ -355,8 +355,29 @@
       },
       "cart-drawer": {
         "type": "cart-drawer",
-        "blocks": {},
-        "block_order": [],
+        "blocks": {
+          "upsell_header_liner": {
+            "type": "upsell_header",
+            "settings": {
+              "header_text": "<p>Customers also add ...</p>"
+            }
+          },
+          "cart_upsell_liner": {
+            "type": "cart_upsell",
+            "settings": {
+              "upsell_product_1": "liner10pack",
+              "show_upsell_description": false,
+              "show_upsell_best_seller_tag": false,
+              "upsell_show_price": true,
+              "upsell_button_text": "Add +",
+              "upsell_button_success_text": "Added!"
+            }
+          }
+        },
+        "block_order": [
+          "upsell_header_liner",
+          "cart_upsell_liner"
+        ],
         "custom_css": [],
         "settings": {
           "cart_customization_mode": false,

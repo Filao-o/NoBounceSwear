@@ -1,0 +1,364 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hb_product_01": {
+      "type": "hb-product",
+      "blocks": {
+        "ben_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "text": "Stay Completely Dry –",
+            "text_italic": " Get up to 90 extra minutes before sweat breaks through."
+          }
+        },
+        "ben_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "text": "Maximize Stabilization –",
+            "text_italic": " Get more from your NoBounce band. Workout for longer with sweat control."
+          }
+        },
+        "ben_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "text": "Built for Any Impact –",
+            "text_italic": " Running, lifting, HIIT, horseback, pilates — sweat stays gone."
+          }
+        },
+        "ben_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "text": "Fits All Bras –",
+            "text_italic": " Compatible with your existing bras."
+          }
+        },
+        "off_1": {
+          "type": "offer",
+          "settings": {
+            "quantity": 1,
+            "default_on": true,
+            "free_gift": false,
+            "title": "10 Pack",
+            "caption": "30 WORKOUTS",
+            "benefit": "",
+            "badge": "Limited time",
+            "badge_bold": "60% OFF",
+            "price_each": "$0.79",
+            "price_unit": " each",
+            "price_total": "$9.98",
+            "total_word": "total",
+            "price_compare": "$19.99",
+            "footer_text": "",
+            "gift_rich": "",
+            "footer_style": "grey"
+          }
+        },
+        "acc_1": {
+          "type": "accordion",
+          "settings": {
+            "title": "Description",
+            "text": "Stay dry. Stay supported. Stay in the workout.\n\nThe NoBounceSwear Sweat Delaying Bra Liner is a thin, ultra-absorbent liner that sits under your band and stops sweat before it ever reaches your skin or your bra. A soft wicking layer pulls moisture away, a micro cooling sheet keeps you fresh, and a sweat-locking light-foam core traps it for good.\n\nDelays sweating for 90+ minutes. Fits all bras. No sweat marks. 10 liners per pack (about 30 workouts)."
+          }
+        },
+        "acc_2": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping",
+            "text": "Orders ship within 24 hours with a tracking link by email. Free shipping on orders over $104.\n\nStandard delivery: 4 to 7 days (US), 7 to 11 days (everywhere else)."
+          }
+        },
+        "acc_3": {
+          "type": "accordion",
+          "settings": {
+            "title": "Returns & Exchange",
+            "text": "60-day free exchanges and returns. Try it on your workouts and if it isn't for you, send it back and we'll make it right."
+          }
+        }
+      },
+      "block_order": [
+        "ben_1",
+        "ben_2",
+        "ben_3",
+        "ben_4",
+        "off_1",
+        "acc_1",
+        "acc_2",
+        "acc_3"
+      ],
+      "settings": {
+        "promo_text": "",
+        "promo_badge": "",
+        "promo_bg": "#c8221c",
+        "rating_text": "Rated 4.7/5 by 2,615 Active Women",
+        "avatar_1": "shopify://shop_images/ub-face-carla-k.avif",
+        "avatar_2": "shopify://shop_images/ub-face-kaila-r.avif",
+        "avatar_3": "shopify://shop_images/ub-face-video-review-b.avif",
+        "title_prefix": "NoBounceSwear® Sweat Delaying Bra Liner - 10 PACK",
+        "rotating_words": "",
+        "title_suffix": "",
+        "title_word_color": "#17161a",
+        "title_highlight_color": "#d1e357",
+        "title_highlight_height": 32,
+        "size_option_index": 1,
+        "size_label": "Your bra size",
+        "show_band_cup": false,
+        "bands_us": "28,30,32,34,36,38,40,42,44",
+        "cups_us": "A,B,C,D,DD,DDD/E,F,G,H,I,J,K",
+        "bands_uk": "28,30,32,34,36,38,40,42,44",
+        "cups_uk": "A,B,C,D,DD,E,F,FF,G,GG,H,HH",
+        "bands_au": "8,10,12,14,16,18,20,22,24",
+        "cups_au": "A,B,C,D,DD,E,F,FF,G,GG,H,HH",
+        "size_map": "XS: 28 B-DDD/E\nS: 30 B-G\nM: 32 C-G\nL: 34-36 C-H\nXL: 38-40 D-J\nXXL: 42-44 D-J",
+        "fit_text": "**Size {size}.** **Adaptive Cup System** fits your cup.",
+        "guide_link_label": "Size guide",
+        "guide_text": "",
+        "guide_image": "",
+        "show_measure": false,
+        "measure_link_label": "Not sure? Measure your underband",
+        "measure_title": "Find my size",
+        "measure_label": "Your underband measurement",
+        "measure_button": "Get my size",
+        "measure_hint": "Measure snugly right under your bust, in inches.",
+        "measure_first_band": "28",
+        "tick_1": "",
+        "tick_2": "",
+        "divider_text": "",
+        "divider_link": "",
+        "band_word": "Band",
+        "need_size_text": "Choose your size first",
+        "gift_product": "",
+        "gift_word": "Free",
+        "gift_text": "",
+        "gift_free_label": "FREE",
+        "button_label": "Add to Cart",
+        "guarantee_line": "↪ 60-day free exchanges and returns",
+        "after_add_url": "/cart",
+        "pill_fb": "Over 87M Views",
+        "pill_ig": "Over 169M Views",
+        "comment_avatar": "shopify://shop_images/ub-cmt-kristen-w.avif",
+        "comment_name": "Bonnie D.",
+        "comment_text": "The only thing that works for running with a large chest! Can't wait to try it in my yoga class too. No more awkward readjusting during downward dog or forward folds!",
+        "comment_likes": "",
+        "comment_time": "",
+        "gc_number": "60",
+        "gc_unit": "DAYS",
+        "gc_title": "Try It Risk-Free for",
+        "gc_title_accent": "60 Days",
+        "gc_text": "Run in it for two full months. Wrong size? Free exchange. Doesn't hold? Send it back for a refund.",
+        "title_color": "#17161a",
+        "offer_title_color": "#121212",
+        "bg_color": "#ffffff",
+        "accent_color": "#d1e357",
+        "button_bg": "#1f201e",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "hb_videos_watch": {
+      "type": "hb-video-cards",
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "video_1"
+      ],
+      "settings": {
+        "title": "Watch. In.",
+        "title_accent": "Action",
+        "bg_color": "#ffffff",
+        "text_color": "#323031",
+        "title_color": "",
+        "accent_color": "#d1e357"
+      }
+    },
+    "hb_videos_run": {
+      "type": "hb-video-cards",
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "video_1"
+      ],
+      "settings": {
+        "title": "Run. Without.",
+        "title_accent": "Pain",
+        "bg_color": "#ffffff",
+        "text_color": "#323031",
+        "title_color": "",
+        "accent_color": "#d1e357"
+      }
+    },
+    "hb_slider_01": {
+      "type": "hb-image-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/zeoob.com_fdsc9pjnts_photo.webp"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-05-08_at_3.37.00_PM.webp"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/zeoob.com_5czhf9eq3k_photo.webp"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {
+        "title": "What Other Girlies",
+        "title_accent": "Are Saying",
+        "image_radius": 0,
+        "bg_color": "#ffffff",
+        "text_color": "#50514f",
+        "title_color": ""
+      }
+    },
+    "hb_faq_grid_01": {
+      "type": "hb-faq-grid",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Will this work with my bra?",
+            "answer": "Yes. The liner is thin and flexible, so it fits under any sports bra, everyday bra or tank, and it is made to sit under your NoBounceSwear band for extra stabilization."
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "How do you put it on?",
+            "answer": "Place the liner against your skin along your underbust, where sweat builds up, then put on your bra and your band as usual. Wear it through your workout and throw it away after."
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "How many workouts does one pack last?",
+            "answer": "One pack has 10 liners, about 30 workouts. Each liner is single-use and lasts up to 90+ minutes of sweating."
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need to pick a size?",
+            "answer": "No. One size fits all bras and all bodies, there is nothing to measure."
+          }
+        },
+        "q_5": {
+          "type": "question",
+          "settings": {
+            "question": "Will it ride up mid-workout?",
+            "answer": "No. Its shape follows your underbust and it stays put under your band and bra, even through running, jumping and HIIT."
+          }
+        },
+        "q_6": {
+          "type": "question",
+          "settings": {
+            "question": "Does it work for yoga and low-impact too?",
+            "answer": "Absolutely. Anywhere you sweat, running, lifting, pilates, yoga or horseback, it keeps you dry and sweat marks off your top."
+          }
+        },
+        "q_7": {
+          "type": "question",
+          "settings": {
+            "question": "Can I wear it while pregnant or breastfeeding?",
+            "answer": "The liner is soft and skin-friendly, but we recommend checking with your doctor if you are pregnant, breastfeeding or have sensitive skin."
+          }
+        },
+        "q_8": {
+          "type": "question",
+          "settings": {
+            "question": "How do I dispose of it?",
+            "answer": "The liners are single-use. Simply throw it away after your workout. Do not wash or reuse it."
+          }
+        },
+        "q_9": {
+          "type": "question",
+          "settings": {
+            "question": "Can I exchange if I don't love it?",
+            "answer": "Yes. Every order is covered by our 60-day free exchanges and returns."
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4",
+        "q_5",
+        "q_6",
+        "q_7",
+        "q_8",
+        "q_9"
+      ],
+      "settings": {
+        "title": "Pre-Run",
+        "title_accent": "Questions",
+        "bg_color": "#f4f6f5",
+        "text_color": "#17161a",
+        "title_color": "",
+        "accent_color": "#d1e357"
+      }
+    },
+    "hb_reviews_01": {
+      "type": "hb-reviews",
+      "settings": {
+        "script_url": "https://script.google.com/macros/s/AKfycbzdPTgoEnXK0HLfIS0rU390wASVyg6BXd7FmzeWs3Che223IdkrJzkpv0bO10vE78e_fA/exec",
+        "per_page": 28,
+        "reviews_label": "Reviews",
+        "write_label": "Write a review",
+        "more_label": "Load more reviews",
+        "verified_label": "Verified",
+        "reply_label": "NoBounce replied:",
+        "empty_text": "Be the first to leave a review.",
+        "form_title": "Write a review",
+        "form_intro": "Tell us how it fits and how it feels. Photos are welcome.",
+        "submit_label": "Submit review",
+        "thanks_text": "Thank you! Your review will appear once we have approved it.",
+        "bg_color": "#ffffff",
+        "card_bg": "#ffffff",
+        "text_color": "#50514f",
+        "highlight_color": "#fdf3d0",
+        "star_color": "#f6b800",
+        "button_bg": "#17161a",
+        "button_text": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "hb_product_01",
+    "hb_videos_watch",
+    "hb_videos_run",
+    "hb_slider_01",
+    "hb_faq_grid_01",
+    "hb_reviews_01"
+  ]
+}
