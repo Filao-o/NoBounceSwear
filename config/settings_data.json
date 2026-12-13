@@ -356,12 +356,6 @@
       "cart-drawer": {
         "type": "cart-drawer",
         "blocks": {
-          "upsell_header_liner": {
-            "type": "upsell_header",
-            "settings": {
-              "header_text": "<p>Customers also add ...</p>"
-            }
-          },
           "cart_upsell_liner": {
             "type": "cart_upsell",
             "settings": {
@@ -377,7 +371,6 @@
           }
         },
         "block_order": [
-          "upsell_header_liner",
           "cart_upsell_liner"
         ],
         "custom_css": [],
