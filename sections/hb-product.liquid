@@ -506,6 +506,7 @@
       "sizes": [{%- for v in size_opt.values -%}{{ v | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
       "variants": [{%- for v in product.variants -%}{ "id": {{ v.id }}, "size": {{ v.options[sidx] | json }}, "available": {{ v.available }} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
       "gift": {% if gift_variant %}{{ gift_variant.id }}{% else %}0{% endif %},
+      "drawer": {% if settings.cart_type == 'drawer' %}true{% else %}false{% endif %},
       "redirect": {{ s.after_add_url | default: '/cart' | json }},
       "systems": {
         "us": { "bands": {{ s.bands_us | json }}, "cups": {{ s.cups_us | json }} },
@@ -681,9 +682,15 @@
         if (upId) payload.push({ id: upId, quantity: 1 });
       }
       btn.disabled = true;
-      fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ items: payload }) })
+      fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ items: payload, sections: ['cart-drawer', 'cart-icon-bubble'], sections_url: window.location.pathname }) })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.description || j.message || 'Error'); return j; }); })
-        .then(function () { window.location.href = cfg.redirect; })
+        .then(function (j) {
+          var drawer = document.querySelector('cart-drawer');
+          if (cfg.drawer && drawer && j && j.sections && typeof drawer.renderContents === 'function') {
+            drawer.renderContents({ id: payload[0].id, sections: j.sections, item_count: payload.reduce(function (n, i) { return n + i.quantity; }, 0) });
+            btn.disabled = false;
+          } else { window.location.href = cfg.redirect; }
+        })
         .catch(function (ex) { btn.disabled = false; err.hidden = false; err.textContent = ex.message; });
     });
 
@@ -757,7 +764,7 @@
     { "type": "select", "id": "button_icon", "label": "Button icon", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "cart", "label": "Cart" }, { "value": "bag", "label": "Bag" }, { "value": "bolt", "label": "Bolt" }, { "value": "arrow", "label": "Arrow" }, { "value": "check", "label": "Check" }, { "value": "lock", "label": "Lock" } ] },
     { "type": "select", "id": "button_icon_position", "label": "Icon position", "default": "left", "options": [ { "value": "left", "label": "Left of the text" }, { "value": "right", "label": "Right of the text" } ] },
     { "type": "text", "id": "guarantee_line", "label": "Line under the button", "default": "↪ 60-day free exchanges and returns" },
-    { "type": "text", "id": "after_add_url", "label": "Go to after adding", "default": "/cart" },
+    { "type": "text", "id": "after_add_url", "label": "Go to after adding (only without cart drawer)", "default": "/cart" },
     { "type": "header", "content": "Social proof" },
     { "type": "text", "id": "pill_fb", "label": "Facebook pill", "default": "Over 0M Views" },
     { "type": "text", "id": "pill_ig", "label": "Instagram pill", "default": "Over 0M Views" },
