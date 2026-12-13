@@ -17,7 +17,7 @@
           "settings": {
             "icon": "check",
             "text": "Stay Completely Dry –",
-            "text_italic": " Get up to 90 extra minutes before sweat breaks through."
+            "text_italic": "Get up to 90 extra minutes before sweat breaks through."
           }
         },
         "ben_2": {
@@ -25,7 +25,7 @@
           "settings": {
             "icon": "check",
             "text": "Maximize Stabilization –",
-            "text_italic": " Get more from your NoBounce band. Workout for longer with sweat control."
+            "text_italic": "Get more from your NoBounce band. Workout for longer with sweat control."
           }
         },
         "ben_3": {
@@ -33,7 +33,7 @@
           "settings": {
             "icon": "check",
             "text": "Built for Any Impact –",
-            "text_italic": " Running, lifting, HIIT, horseback, pilates — sweat stays gone."
+            "text_italic": "Running, lifting, HIIT, horseback, pilates — sweat stays gone."
           }
         },
         "ben_4": {
@@ -41,7 +41,7 @@
           "settings": {
             "icon": "check",
             "text": "Fits All Bras –",
-            "text_italic": " Compatible with your existing bras."
+            "text_italic": "Compatible with your existing bras."
           }
         },
         "off_1": {
@@ -50,13 +50,18 @@
             "quantity": 1,
             "default_on": true,
             "free_gift": false,
+            "has_upsell": false,
+            "upsell_product": "",
+            "upsell_default_on": false,
+            "upsell_label": "Add",
+            "upsell_price": "",
             "title": "10 Pack",
             "caption": "30 WORKOUTS",
             "benefit": "",
             "badge": "Limited time",
             "badge_bold": "60% OFF",
             "price_each": "$0.79",
-            "price_unit": " each",
+            "price_unit": "each",
             "price_total": "$9.98",
             "total_word": "total",
             "price_compare": "$19.99",
@@ -69,21 +74,63 @@
           "type": "accordion",
           "settings": {
             "title": "Description",
-            "text": "Stay dry. Stay supported. Stay in the workout.\n\nThe NoBounceSwear Sweat Delaying Bra Liner is a thin, ultra-absorbent liner that sits under your band and stops sweat before it ever reaches your skin or your bra. A soft wicking layer pulls moisture away, a micro cooling sheet keeps you fresh, and a sweat-locking light-foam core traps it for good.\n\nDelays sweating for 90+ minutes. Fits all bras. No sweat marks. 10 liners per pack (about 30 workouts)."
+            "text": "Stay dry. Stay supported. Stay in the workout.\n\nThe NoBounceSwear Sweat Delaying Bra Liner is a thin, ultra-absorbent liner that sits under your band and stops sweat before it ever reaches your skin or your bra. A soft wicking layer pulls moisture away, a micro cooling sheet keeps you fresh, and a sweat-locking light-foam core traps it for good.\n\nDelays sweating for 90+ minutes. Fits all bras. No sweat marks. 10 liners per pack (about 30 workouts).",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "acc_2": {
           "type": "accordion",
           "settings": {
             "title": "Shipping",
-            "text": "Orders ship within 24 hours with a tracking link by email. Free shipping on orders over $104.\n\nStandard delivery: 4 to 7 days (US), 7 to 11 days (everywhere else)."
+            "text": "Orders ship within 24 hours with a tracking link by email. Free shipping on orders over $104.\n\nStandard delivery: 4 to 7 days (US), 7 to 11 days (everywhere else).",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "acc_3": {
           "type": "accordion",
           "settings": {
             "title": "Returns & Exchange",
-            "text": "60-day free exchanges and returns. Try it on your workouts and if it isn't for you, send it back and we'll make it right."
+            "text": "60-day free exchanges and returns. Try it on your workouts and if it isn't for you, send it back and we'll make it right.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         }
       },
@@ -122,9 +169,9 @@
         "cups_au": "A,B,C,D,DD,E,F,FF,G,GG,H,HH",
         "size_map": "XS: 28 B-DDD/E\nS: 30 B-G\nM: 32 C-G\nL: 34-36 C-H\nXL: 38-40 D-J\nXXL: 42-44 D-J",
         "fit_text": "**Size {size}.** **Adaptive Cup System** fits your cup.",
+        "fit_up_text": "**Size {size}.** Your {cup} cup is past {from}'s range, so we went up one size. **Adaptive Cup System** fits your cup.",
         "guide_link_label": "Size guide",
         "guide_text": "",
-        "guide_image": "",
         "show_measure": false,
         "measure_link_label": "Not sure? Measure your underband",
         "measure_title": "Find my size",
@@ -143,6 +190,8 @@
         "gift_text": "",
         "gift_free_label": "FREE",
         "button_label": "Add to Cart",
+        "button_icon": "none",
+        "button_icon_position": "left",
         "guarantee_line": "↪ 60-day free exchanges and returns",
         "after_add_url": "/cart",
         "pill_fb": "Over 87M Views",
@@ -170,7 +219,9 @@
       "blocks": {
         "video_1": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/034_392dd0b2c1b74cb4ac6cd35ff882795b.HD-1080p-2.5Mbps-81013207.mp4"
+          }
         }
       },
       "block_order": [
@@ -179,6 +230,7 @@
       "settings": {
         "title": "Watch. In.",
         "title_accent": "Action",
+        "subtitle": "",
         "bg_color": "#ffffff",
         "text_color": "#323031",
         "title_color": "",
@@ -187,16 +239,14 @@
     },
     "hb_videos_run": {
       "type": "hb-video-cards",
-      "blocks": {},
-      "block_order": [],
       "settings": {
         "title": "Run. Without.",
         "title_accent": "Pain",
+        "subtitle": "Built for the women already stacking two bras to survive cardio. Engineered to hold where every other bra fails.",
         "bg_color": "#ffffff",
         "text_color": "#323031",
         "title_color": "",
-        "accent_color": "#d1e357",
-        "subtitle": "Built for the women already stacking two bras to survive cardio. Engineered to hold where every other bra fails."
+        "accent_color": "#d1e357"
       }
     },
     "hb_slider_01": {
@@ -242,63 +292,189 @@
           "type": "question",
           "settings": {
             "question": "Will this work with my bra?",
-            "answer": "Yes. The liner is thin and flexible, so it fits under any sports bra, everyday bra or tank, and it is made to sit under your NoBounceSwear band for extra stabilization."
+            "answer": "Yes. The liner is thin and flexible, so it fits under any sports bra, everyday bra or tank, and it is made to sit under your NoBounceSwear band for extra stabilization.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
             "question": "How do you put it on?",
-            "answer": "Place the liner against your skin along your underbust, where sweat builds up, then put on your bra and your band as usual. Wear it through your workout and throw it away after."
+            "answer": "Place the liner against your skin along your underbust, where sweat builds up, then put on your bra and your band as usual. Wear it through your workout and throw it away after.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
             "question": "How many workouts does one pack last?",
-            "answer": "One pack has 10 liners, about 30 workouts. Each liner is single-use and lasts up to 90+ minutes of sweating."
+            "answer": "One pack has 10 liners, about 30 workouts. Each liner is single-use and lasts up to 90+ minutes of sweating.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
             "question": "Do I need to pick a size?",
-            "answer": "No. One size fits all bras and all bodies, there is nothing to measure."
+            "answer": "No. One size fits all bras and all bodies, there is nothing to measure.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_5": {
           "type": "question",
           "settings": {
             "question": "Will it ride up mid-workout?",
-            "answer": "No. Its shape follows your underbust and it stays put under your band and bra, even through running, jumping and HIIT."
+            "answer": "No. Its shape follows your underbust and it stays put under your band and bra, even through running, jumping and HIIT.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_6": {
           "type": "question",
           "settings": {
             "question": "Does it work for yoga and low-impact too?",
-            "answer": "Absolutely. Anywhere you sweat, running, lifting, pilates, yoga or horseback, it keeps you dry and sweat marks off your top."
+            "answer": "Absolutely. Anywhere you sweat, running, lifting, pilates, yoga or horseback, it keeps you dry and sweat marks off your top.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_7": {
           "type": "question",
           "settings": {
             "question": "Can I wear it while pregnant or breastfeeding?",
-            "answer": "The liner is soft and skin-friendly, but we recommend checking with your doctor if you are pregnant, breastfeeding or have sensitive skin."
+            "answer": "The liner is soft and skin-friendly, but we recommend checking with your doctor if you are pregnant, breastfeeding or have sensitive skin.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_8": {
           "type": "question",
           "settings": {
             "question": "How do I dispose of it?",
-            "answer": "The liners are single-use. Simply throw it away after your workout. Do not wash or reuse it."
+            "answer": "The liners are single-use. Simply throw it away after your workout. Do not wash or reuse it.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         },
         "q_9": {
           "type": "question",
           "settings": {
             "question": "Can I exchange if I don't love it?",
-            "answer": "Yes. Every order is covered by our 60-day free exchanges and returns."
+            "answer": "Yes. Every order is covered by our 60-day free exchanges and returns.",
+            "rich_title": "",
+            "rich_intro": "",
+            "item_1_icon": "check",
+            "item_1_title": "",
+            "item_1_text": "",
+            "item_2_icon": "check",
+            "item_2_title": "",
+            "item_2_text": "",
+            "item_3_icon": "check",
+            "item_3_title": "",
+            "item_3_text": "",
+            "item_4_icon": "check",
+            "item_4_title": "",
+            "item_4_text": ""
           }
         }
       },
