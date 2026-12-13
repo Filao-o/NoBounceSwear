@@ -55,9 +55,9 @@
             "benefit": "",
             "badge": "Christmas sale",
             "badge_bold": "BUY 2 GET 4",
-            "price_each": "$19.50",
+            "price_each": "$29.50",
             "price_unit": "/band",
-            "price_total": "$78",
+            "price_total": "$118",
             "total_word": "total",
             "price_compare": "$156",
             "footer_text": "",
@@ -76,9 +76,9 @@
             "benefit": "Save $9 + free shipping",
             "badge": "",
             "badge_bold": "",
-            "price_each": "$34.50",
+            "price_each": "$21",
             "price_unit": "/band",
-            "price_total": "$69",
+            "price_total": "$105",
             "total_word": "total",
             "price_compare": "$78",
             "footer_text": "<p>$9 more gets you extra bands and the liner.</p>",
@@ -97,7 +97,7 @@
             "benefit": "Try it on one run",
             "badge": "",
             "badge_bold": "",
-            "price_each": "$39",
+            "price_each": "$59",
             "price_unit": "",
             "price_total": "",
             "total_word": "total",
@@ -710,7 +710,7 @@
           "type": "row",
           "settings": {
             "label": "Cost",
-            "values": "$39, $68-90, $40 , $75+"
+            "values": "$59, $68-90, $40 , $75+"
           }
         }
       },
