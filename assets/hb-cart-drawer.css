@@ -23,12 +23,12 @@ cart-drawer .drawer__close svg { width: 14px; height: 14px; }
 .hb-hold__sub { display: block; font: 400 12px/15px "DM Sans", sans-serif !important; letter-spacing: .96px; color: #7a3b36 !important; }
 .hb-hold[data-state="on"] .hb-hold__off, .hb-hold[data-state="off"] .hb-hold__on { display: none; }
 .hb-hold[data-state="off"] .hb-hold__time { opacity: .45; }
-.hb-fsbar { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; padding: 12px 14px; border-radius: 12px; background: #f4f6f5; color: #17161a; font: 400 13px/17.55px "DM Sans", sans-serif; letter-spacing: .96px; }
+.hb-fsbar { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 0; padding: 12px 14px; border-radius: 12px; background: #f4f6f5; color: #17161a; font: 400 13px/17.55px "DM Sans", sans-serif; letter-spacing: .96px; }
 .hb-fsbar__msg { margin: 0; font-weight: 600; color: #17161a; }
 .hb-fsbar::after { content: ""; display: block; height: 6px; border-radius: 99px; background: linear-gradient(90deg, #d1e357 var(--hb-fill, 0%), #e2e5e1 0); }
 
 /* body + items */
-cart-drawer cart-drawer-items { display: block; margin: 21px 0 27px; }
+cart-drawer cart-drawer-items { display: block; margin: 10px 0 6px; }
 cart-drawer .drawer__cart-items-wrapper { padding: 0; }
 cart-drawer .cart-items { display: flex; flex-direction: column; gap: 25px; margin: 0; padding: 0; list-style: none; }
 cart-drawer .cart-item { position: relative; display: flex; align-items: flex-start; gap: 0; width: 100%; padding: 0; margin: 0; border: 0; background: none; }
