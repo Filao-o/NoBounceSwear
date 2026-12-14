@@ -1,10 +1,81 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "main": { "type": "hb-sizing", "blocks": {
-      "a": { "type": "row", "settings": { "title": "Goes over what you own", "text": "Sports bra, tank, t-shirt." } },
-      "b": { "type": "row", "settings": { "title": "One number, not two", "text": "No cup to size. Just your underband." } },
-      "c": { "type": "row", "settings": { "title": "Between sizes? Size down", "text": "A snug band holds. A loose one slides." } }
-    }, "block_order": ["a","b","c"], "settings": {} }
+    "main": {
+      "type": "hb-sizing",
+      "blocks": {
+        "a": {
+          "type": "row",
+          "settings": {
+            "title": "Goes over what you own",
+            "text": "Sports bra, tank, t-shirt."
+          }
+        },
+        "b": {
+          "type": "row",
+          "settings": {
+            "title": "One number, not two",
+            "text": "No cup to size. Just your underband."
+          }
+        },
+        "c": {
+          "type": "row",
+          "settings": {
+            "title": "Between sizes? Size down",
+            "text": "A snug band holds. A loose one slides."
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "settings": {
+        "hl": "#d1e357",
+        "accent": "#ef5b53",
+        "hero_image": "shopify://shop_images/UnbouncedModel1.jpg",
+        "hero_title": "You were never buying",
+        "hero_hl": "the wrong size.",
+        "hero_sub": "Fitted. Sister-sized. Eighty dollars a bra. It still hurts on the third mile.",
+        "hero_btn": "Shop NoBounce",
+        "hero_url": "",
+        "hero_rate": "4.7 from 2,615 women · free size exchanges",
+        "intro_title": "Tight hurts. Loose bounces.",
+        "intro_text": "Tight enough to stop the bounce is tight enough to leave marks. Loose enough to breathe is loose enough to move. Every bra you own sits somewhere on that line.",
+        "intro_bold": "A properly fitted $80 bra still gave her no support.",
+        "intro_rest": "The size was never the problem.",
+        "find_eyebrow": "Your size",
+        "find_title": "One measurement.",
+        "find_hl": "Ten seconds.",
+        "find_text": "Tape snug around your ribcage, right under your bust. That is the only number.",
+        "in_label": "Your underband, in inches",
+        "in_ph": "e.g. 34",
+        "in_btn": "Get my size",
+        "in_hint": "Measure snugly, right under your bust. That is the only number that matters.",
+        "res_ok": "Your size is [size]. Free size exchanges if it is not right.",
+        "res_bad": "Please enter a measurement between 27 and 44 inches.",
+        "chip1": "Adaptive cup, B through J",
+        "chip2": "Between sizes? Size down",
+        "chip3": "Free size exchanges",
+        "chart_link": "See the full chart",
+        "dark_eyebrow": "What changes",
+        "dark_title": "There is no cup to fit.",
+        "dark_text": "A band that goes over the bra you already own, holding from above and below. Nothing crushes your ribs.",
+        "dark_quote": "Nothing has to fit your bust. Nothing is holding it.",
+        "dark_btn": "Shop NoBounce"
+      }
+    }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
