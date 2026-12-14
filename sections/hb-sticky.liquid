@@ -21,13 +21,11 @@
   #hb-st-{{ sid }} .th { display: none; flex: none; width: 52px; height: 52px; border-radius: 4px; object-fit: cover; }
   #hb-st-{{ sid }} .tx { min-width: 0; line-height: 1.25; }
   #hb-st-{{ sid }} .rt { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; font-size: 11px; letter-spacing: .3px; color: #50514f; white-space: nowrap; }
-  #hb-st-{{ sid }} .rt i { font-style: normal; letter-spacing: 1px; color: {{ s.star_color }}; font-size: 12px; }
+  #hb-st-{{ sid }} .rt i { font-style: normal; letter-spacing: 1px; color: {{ s.star_color }}; font-size: 14px; }
+  #hb-st-{{ sid }} .rt span { font-weight: 700; color: #17161a; }
   #hb-st-{{ sid }} .nm { display: block; font: 400 16px/1.25 "DM Sans", sans-serif; letter-spacing: .6px; color: #50514f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #hb-st-{{ sid }} .pp { display: flex; align-items: center; gap: 8px; font: 700 16px/1.3 "DM Sans", sans-serif; letter-spacing: .6px; color: #17161a; }
   #hb-st-{{ sid }} .pp s { font-weight: 400; color: #50514f; }
-  #hb-st-{{ sid }} .sv { display: none; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: 6px; background: {{ s.save_bg }}; color: #fff; font: 700 11px/1.5 "DM Sans", sans-serif; letter-spacing: .8px; text-transform: uppercase; white-space: nowrap; }
-  #hb-st-{{ sid }} .sv svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
-  #hb-st-{{ sid }} .sv.on { display: inline-flex; }
   #hb-st-{{ sid }} .ac { display: flex; align-items: center; gap: 14px; flex: none; }
   #hb-st-{{ sid }} select { display: none; width: 200px; height: 44px; padding: 0 36px 0 16px; border: 1px solid #d9d9d6; border-radius: 6px; background: #f1f1ef; color: #50514f; font: 400 14px "DM Sans", sans-serif; }
   #hb-st-{{ sid }} button { height: 48px; padding: 0 22px; border: 0; border-radius: 8px; background: {{ s.button_bg }}; color: {{ s.button_text }}; font: 700 15px/1 "DM Sans", sans-serif; letter-spacing: 1px; cursor: pointer; white-space: nowrap; }
@@ -50,7 +48,7 @@
       <div class="tx">
         {%- if s.rating_text != blank -%}<div class="rt"><i aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</i><span>{{ s.rating_text | escape }}</span></div>{%- endif -%}
         <span class="nm">{{ nm | escape }}</span>
-        <div class="pp"><strong data-p>{{ price | money_without_trailing_zeros }}</strong>{% if compare > price %}<s data-c>{{ compare | money_without_trailing_zeros }}</s>{% else %}<s data-c hidden></s>{% endif %}<span class="sv{% if pct > 0 %} on{% endif %}" data-sv><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg><span data-pct>{{ s.save_word }} {{ pct }}%</span></span></div>
+        <div class="pp"><strong data-p>{{ price | money_without_trailing_zeros }}</strong>{% if compare > price %}<s data-c>{{ compare | money_without_trailing_zeros }}</s>{% else %}<s data-c hidden></s>{% endif %}</div>
       </div>
     </div>
     <div class="ac">
@@ -66,7 +64,7 @@
   var prod = document.querySelector('[data-hb-product]'); if (!prod) return;
   var atc = prod.querySelector('.hb-atc-wrap'), topSize = prod.querySelector('[data-hb-size]'), picker = prod.querySelector('[data-hb-picker]');
   var sel = bar.querySelector('[data-sel]'), btn = bar.querySelector('[data-btn]');
-  var L1 = {{ s.button_label | json }}, L2 = {{ s.button_label_ready | json }}, SAVE = {{ s.save_word | json }};
+  var L1 = {{ s.button_label | json }}, L2 = {{ s.button_label_ready | json }};
   if (topSize) { Array.prototype.forEach.call(topSize.options, function (o) { if (o.value) { var n = document.createElement('option'); n.value = o.value; n.textContent = o.textContent; sel.appendChild(n); } }); }
   else { sel.style.display = 'none'; }
   function num(t) { var m = (t || '').replace(',', '.').match(/[\d.]+/); return m ? parseFloat(m[0]) : 0; }
@@ -76,11 +74,13 @@
     var o = prod.querySelector('.hb-offer.is-on'), mix = o && o.classList.contains('is-mix');
     btn.textContent = (!topSize || chosen || mix) ? L2 : L1;
     if (o) {
-      var t = o.querySelector('.hb-each b'), c = o.querySelector('.hb-each s'), p = bar.querySelector('[data-p]'), cs = bar.querySelector('[data-c]'), sv = bar.querySelector('[data-sv]');
+      var ot = o.querySelector('.hb-o-title');
+      if (ot) { var tn = ''; Array.prototype.forEach.call(ot.childNodes, function (n) { if (n.nodeType === 3) tn += n.textContent; }); tn = tn.trim(); if (tn) bar.querySelector('.nm').textContent = tn; }
+      var t = o.querySelector('.hb-each b'), c = o.querySelector('.hb-each s'), p = bar.querySelector('[data-p]'), cs = bar.querySelector('[data-c]');
       if (t) {
         p.textContent = t.textContent.trim();
-        if (c) { cs.hidden = false; cs.textContent = c.textContent.trim(); var a = num(t.textContent), b = num(c.textContent); if (b > a && a > 0) { sv.classList.add('on'); bar.querySelector('[data-pct]').textContent = SAVE + ' ' + Math.round((1 - a / b) * 100) + '%'; } else sv.classList.remove('on'); }
-        else { cs.hidden = true; sv.classList.remove('on'); }
+        if (c) { cs.hidden = false; cs.textContent = c.textContent.trim();}
+        else { cs.hidden = true; }
       }
     }
   }
@@ -106,17 +106,15 @@
   "name": "HB Sticky Add to Cart",
   "tag": "div",
   "settings": [
-    { "type": "text", "id": "name", "label": "Name shown (empty = product title)", "default": "NoBounce" },
+    { "type": "text", "id": "name", "label": "Name before an offer is read (empty = product title)", "default": "NoBounce" },
     { "type": "text", "id": "rating_text", "label": "Rating text (mobile, empty = hidden)", "default": "4.9 | 1,422 reviews" },
-    { "type": "text", "id": "save_word", "label": "Discount badge word", "default": "Save" },
     { "type": "text", "id": "select_label", "label": "Size dropdown placeholder (desktop)", "default": "Size" },
     { "type": "text", "id": "button_label", "label": "Button text (no size chosen)", "default": "Choose your size" },
     { "type": "text", "id": "button_label_ready", "label": "Button text (size chosen)", "default": "Add to cart" },
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "button_bg", "label": "Button", "default": "#2f2d2e" },
     { "type": "color", "id": "button_text", "label": "Button text", "default": "#ffffff" },
-    { "type": "color", "id": "save_bg", "label": "Discount badge", "default": "#f25f5c" },
-    { "type": "color", "id": "star_color", "label": "Stars", "default": "#444444" }
+    { "type": "color", "id": "star_color", "label": "Stars", "default": "#f5b301" }
   ],
   "presets": [ { "name": "HB Sticky Add to Cart" } ]
 }
