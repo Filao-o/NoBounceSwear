@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": { "type": "hb-sizing", "blocks": {
+      "a": { "type": "row", "settings": { "title": "Goes over what you own", "text": "Sports bra, tank, t-shirt." } },
+      "b": { "type": "row", "settings": { "title": "One number, not two", "text": "No cup to size. Just your underband." } },
+      "c": { "type": "row", "settings": { "title": "Between sizes? Size down", "text": "A snug band holds. A loose one slides." } }
+    }, "block_order": ["a","b","c"], "settings": {} }
+  },
+  "order": ["main"]
+}

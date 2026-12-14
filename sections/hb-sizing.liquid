@@ -1,0 +1,206 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+-%}
+{% render 'hb-fonts' %}
+<style>
+  .hbz-{{ sid }}, .hbz-{{ sid }} * { box-sizing: border-box; }
+  .hbz-{{ sid }} { font-family: "DM Sans", sans-serif; color: #50514f; letter-spacing: .4px; line-height: 1.6; }
+  .hbz-{{ sid }} h1, .hbz-{{ sid }} h2, .hbz-{{ sid }} h3, .hbz-{{ sid }} p { margin: 0; }
+  .hbz-{{ sid }} .pop { font-family: Poppins, sans-serif; }
+  .hbz-{{ sid }} mark { background: {{ s.hl }}; color: #17161a; padding: 0 .2em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .hbz-{{ sid }} .eb { display: block; margin-bottom: 14px; font: 700 11px/1 "DM Sans", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: {{ s.accent }}; }
+  .hbz-{{ sid }} .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  /* hero */
+  .hbz-{{ sid }} .hero { position: relative; display: flex; align-items: center; min-height: 460px; padding: 60px 0; color: #fff; background: #1b1a1c center / cover no-repeat; }
+  .hbz-{{ sid }} .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.25)); }
+  .hbz-{{ sid }} .hero .wrap { position: relative; width: 100%; }
+  .hbz-{{ sid }} .hero h1 { max-width: 460px; font: 400 40px/1.15 Poppins, sans-serif; letter-spacing: .5px; color: #fff; }
+  .hbz-{{ sid }} .hero h1 mark { display: inline-block; margin-top: 6px; font-weight: 600; padding: 2px 14px; }
+  .hbz-{{ sid }} .hero .sub { margin-top: 16px; font-size: 13px; color: #fff; opacity: .95; }
+  .hbz-{{ sid }} .hero .btn { display: inline-block; margin-top: 14px; padding: 13px 26px; border-radius: 8px; background: #fff; color: #17161a; font: 700 13px/1 "DM Sans", sans-serif; letter-spacing: 1px; text-decoration: none; }
+  .hbz-{{ sid }} .hero .rate { margin-top: 18px; font-size: 13px; color: #fff; }
+  .hbz-{{ sid }} .hero .rate i { color: #f5c518; font-style: normal; letter-spacing: 2px; margin-right: 6px; }
+  /* intro */
+  .hbz-{{ sid }} .intro { padding: 60px 0 50px; text-align: center; background: #fff; }
+  .hbz-{{ sid }} .intro h2 { font: 400 32px/1.2 Poppins, sans-serif; color: #50514f; letter-spacing: .5px; }
+  .hbz-{{ sid }} .intro p { max-width: 1000px; margin: 18px auto 0; font-size: 14px; }
+  .hbz-{{ sid }} .intro strong { color: #17161a; }
+  /* finder */
+  .hbz-{{ sid }} .find { padding: 54px 0 60px; text-align: center; background: #f4f6f5; }
+  .hbz-{{ sid }} .find h2 { font: 700 32px/1.2 Poppins, sans-serif; letter-spacing: -.5px; color: #17161a; }
+  .hbz-{{ sid }} .find .lead { max-width: 340px; margin: 14px auto 28px; font-size: 14px; }
+  .hbz-{{ sid }} .card { max-width: 440px; margin: 0 auto; padding: 14px 16px 18px; border: 1px solid #ebebeb; border-radius: 16px; background: #fff; text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,.03); }
+  .hbz-{{ sid }} .card label { display: block; margin-bottom: 6px; font: 700 11px/1.4 "DM Sans", sans-serif; letter-spacing: .5px; color: #17161a; }
+  .hbz-{{ sid }} .row { display: flex; gap: 8px; }
+  .hbz-{{ sid }} .row input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; border: 1px solid #e3e3e3; border-radius: 8px; font: 400 13px "DM Sans", sans-serif; color: #17161a; background: #fff; }
+  .hbz-{{ sid }} .row button { height: 42px; padding: 0 16px; border: 0; border-radius: 8px; background: #2f2d2e; color: #fff; font: 700 12px "DM Sans", sans-serif; letter-spacing: .5px; cursor: pointer; white-space: nowrap; }
+  .hbz-{{ sid }} .hint { margin-top: 8px; font-size: 10.5px; }
+  .hbz-{{ sid }} .res { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #f4f6f5; font-size: 13px; color: #17161a; }
+  .hbz-{{ sid }} .res.on { display: block; }
+  .hbz-{{ sid }} .res b { font: 700 20px Poppins, sans-serif; }
+  .hbz-{{ sid }} .card img { display: block; width: 100%; max-width: 280px; height: auto; margin: 14px auto 0; }
+  .hbz-{{ sid }} .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 480px; margin: 22px auto 0; }
+  .hbz-{{ sid }} .chips span { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border: 1px solid #ebebeb; border-radius: 99px; background: #fff; font: 700 10.5px/1 "DM Sans", sans-serif; letter-spacing: .6px; color: #17161a; }
+  .hbz-{{ sid }} .chips span::before { content: "\2713"; color: #3b7a2a; font-size: 11px; }
+  .hbz-{{ sid }} .full { display: inline-block; margin-top: 22px; font: 700 10.5px "DM Sans", sans-serif; letter-spacing: .6px; color: #17161a; text-decoration: underline; text-underline-offset: 3px; }
+  .hbz-{{ sid }} .chart { display: block; max-width: 440px; width: 100%; height: auto; margin: 22px auto 0; }
+  /* dark */
+  .hbz-{{ sid }} .dark { padding: 70px 0; background: #302d2e; color: #cfd0ce; }
+  .hbz-{{ sid }} .dark .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; max-width: 1060px; }
+  .hbz-{{ sid }} .dark .ph { width: 100%; aspect-ratio: 4/5; border-radius: 16px; object-fit: cover; background: #444; }
+  .hbz-{{ sid }} .dark h2 { font: 700 34px/1.15 Poppins, sans-serif; letter-spacing: -.8px; color: #fff; }
+  .hbz-{{ sid }} .dark .lead { margin-top: 12px; font-size: 14px; color: #a9aaa8; }
+  .hbz-{{ sid }} .dark ul { list-style: none; margin: 22px 0 0; padding: 0; }
+  .hbz-{{ sid }} .dark li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.12); }
+  .hbz-{{ sid }} .dark li:last-child { border-bottom: 1px solid rgba(255,255,255,.12); }
+  .hbz-{{ sid }} .dark li .ic { flex: none; width: 18px; height: 18px; margin-top: 2px; border: 2px solid {{ s.hl }}; border-radius: 4px; }
+  .hbz-{{ sid }} .dark li b { display: block; font: 700 13px "DM Sans", sans-serif; color: #fff; }
+  .hbz-{{ sid }} .dark li span { display: block; font-size: 12px; color: #a9aaa8; }
+  .hbz-{{ sid }} .dark .quote { margin-top: 18px; padding-left: 12px; border-left: 3px solid {{ s.hl }}; font: 700 13px "DM Sans", sans-serif; color: #fff; }
+  .hbz-{{ sid }} .dark .btn { display: inline-block; margin-top: 18px; padding: 12px 20px; border-radius: 8px; background: {{ s.accent }}; color: #fff; font: 700 12px "DM Sans", sans-serif; letter-spacing: .5px; text-decoration: none; }
+  @media (max-width: 749px) {
+    .hbz-{{ sid }} .hero { min-height: 400px; padding: 40px 0; }
+    .hbz-{{ sid }} .hero h1 { font-size: 30px; }
+    .hbz-{{ sid }} .intro h2 { font-size: 26px; }
+    .hbz-{{ sid }} .find h2 { font-size: 26px; }
+    .hbz-{{ sid }} .dark .wrap { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>
+
+<div class="hbz-{{ sid }}">
+  <section class="hero" style="{% if s.hero_image %}background-image:url({{ s.hero_image | image_url: width: 2000 }}){% endif %}">
+    <div class="wrap">
+      <h1>{{ s.hero_title }}<br><mark>{{ s.hero_hl }}</mark></h1>
+      <p class="sub">{{ s.hero_sub }}</p>
+      {%- if s.hero_btn != blank -%}<a class="btn" href="{{ s.hero_url | default: '/products/nobounce' }}">{{ s.hero_btn }}</a>{%- endif -%}
+      {%- if s.hero_rate != blank -%}<p class="rate"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>{{ s.hero_rate }}</p>{%- endif -%}
+    </div>
+  </section>
+
+  <section class="intro"><div class="wrap">
+    <h2>{{ s.intro_title }}</h2>
+    <p>{{ s.intro_text }}</p>
+    <p><strong>{{ s.intro_bold }}</strong> {{ s.intro_rest }}</p>
+  </div></section>
+
+  <section class="find"><div class="wrap">
+    <span class="eb">{{ s.find_eyebrow }}</span>
+    <h2>{{ s.find_title }} <mark>{{ s.find_hl }}</mark></h2>
+    <p class="lead">{{ s.find_text }}</p>
+    <div class="card">
+      <label for="hbz-in-{{ sid }}">{{ s.in_label }}</label>
+      <div class="row"><input id="hbz-in-{{ sid }}" type="number" inputmode="decimal" min="20" max="60" step="0.5" placeholder="{{ s.in_ph }}"><button type="button" data-go>{{ s.in_btn }}</button></div>
+      <p class="hint">{{ s.in_hint }}</p>
+      <div class="res" data-res></div>
+      {%- if s.find_img -%}<img src="{{ s.find_img | image_url: width: 700 }}" alt="" loading="lazy" width="280">{%- endif -%}
+    </div>
+    <div class="chips">
+      {%- for i in (1..3) -%}{%- assign k = 'chip' | append: i -%}{%- if s[k] != blank -%}<span>{{ s[k] }}</span>{%- endif -%}{%- endfor -%}
+    </div>
+    {%- if s.chart_img -%}<a class="full" href="#hbz-chart-{{ sid }}">{{ s.chart_link }}</a>
+    <img class="chart" id="hbz-chart-{{ sid }}" src="{{ s.chart_img | image_url: width: 900 }}" alt="Size chart" loading="lazy">{%- endif -%}
+  </div></section>
+
+  <section class="dark"><div class="wrap">
+    {%- if s.dark_img -%}<img class="ph" src="{{ s.dark_img | image_url: width: 900 }}" alt="" loading="lazy">{%- else -%}<div class="ph"></div>{%- endif -%}
+    <div>
+      <span class="eb">{{ s.dark_eyebrow }}</span>
+      <h2>{{ s.dark_title }}</h2>
+      <p class="lead">{{ s.dark_text }}</p>
+      <ul>
+        {%- for b in section.blocks -%}
+          <li {{ b.shopify_attributes }}><span class="ic"></span><div><b>{{ b.settings.title }}</b><span>{{ b.settings.text }}</span></div></li>
+        {%- endfor -%}
+      </ul>
+      {%- if s.dark_quote != blank -%}<p class="quote">{{ s.dark_quote }}</p>{%- endif -%}
+      {%- if s.dark_btn != blank -%}<a class="btn" href="{{ s.hero_url | default: '/products/nobounce' }}">{{ s.dark_btn }}</a>{%- endif -%}
+    </div>
+  </div></section>
+</div>
+
+<script>
+(function(){
+  var root=document.querySelector('.hbz-{{ sid }}');if(!root)return;
+  var inp=root.querySelector('input'),res=root.querySelector('[data-res]');
+  var T=[[27,28,'XS'],[29,30,'S'],[31,33,'M'],[34,36,'L'],[37,40,'XL'],[41,44,'XXL']];
+  var okT={{ s.res_ok | json }},bad={{ s.res_bad | json }};
+  function go(){
+    var v=parseFloat(inp.value);if(isNaN(v)){return;}
+    var r=Math.round(v),f=null;
+    for(var i=0;i<T.length;i++){if(r>=T[i][0]&&r<=T[i][1]){f=T[i][2];}}
+    res.classList.add('on');
+    res.innerHTML=f?okT.replace('[size]','<b>'+f+'</b>'):bad;
+  }
+  root.querySelector('[data-go]').addEventListener('click',go);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go();}});
+})();
+</script>
+
+{% schema %}
+{
+  "name": "HB Sizing",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "hl", "label": "Highlight color", "default": "#d1e357" },
+    { "type": "color", "id": "accent", "label": "Accent color (eyebrows, button)", "default": "#ef5b53" },
+    { "type": "header", "content": "Hero" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero background image" },
+    { "type": "text", "id": "hero_title", "label": "Title", "default": "You were never buying" },
+    { "type": "text", "id": "hero_hl", "label": "Highlighted title line", "default": "the wrong size." },
+    { "type": "text", "id": "hero_sub", "label": "Subtitle", "default": "Fitted. Sister-sized. Eighty dollars a bra. It still hurts on the third mile." },
+    { "type": "text", "id": "hero_btn", "label": "Button text", "default": "Shop NoBounce" },
+    { "type": "url", "id": "hero_url", "label": "Button link" },
+    { "type": "text", "id": "hero_rate", "label": "Rating line", "default": "4.7 from 2,615 women · free size exchanges" },
+    { "type": "header", "content": "Intro" },
+    { "type": "text", "id": "intro_title", "label": "Title", "default": "Tight hurts. Loose bounces." },
+    { "type": "textarea", "id": "intro_text", "label": "Text", "default": "Tight enough to stop the bounce is tight enough to leave marks. Loose enough to breathe is loose enough to move. Every bra you own sits somewhere on that line." },
+    { "type": "text", "id": "intro_bold", "label": "Bold sentence", "default": "A properly fitted $80 bra still gave her no support." },
+    { "type": "text", "id": "intro_rest", "label": "Sentence after", "default": "The size was never the problem." },
+    { "type": "header", "content": "Size finder" },
+    { "type": "text", "id": "find_eyebrow", "label": "Eyebrow", "default": "Your size" },
+    { "type": "text", "id": "find_title", "label": "Title", "default": "One measurement." },
+    { "type": "text", "id": "find_hl", "label": "Highlighted words", "default": "Ten seconds." },
+    { "type": "textarea", "id": "find_text", "label": "Text", "default": "Tape snug around your ribcage, right under your bust. That is the only number." },
+    { "type": "text", "id": "in_label", "label": "Input label", "default": "Your underband, in inches" },
+    { "type": "text", "id": "in_ph", "label": "Input placeholder", "default": "e.g. 34" },
+    { "type": "text", "id": "in_btn", "label": "Button", "default": "Get my size" },
+    { "type": "text", "id": "in_hint", "label": "Hint under input", "default": "Measure snugly, right under your bust. That is the only number that matters." },
+    { "type": "text", "id": "res_ok", "label": "Result text ([size] = size)", "default": "Your size is [size]. Free size exchanges if it is not right." },
+    { "type": "text", "id": "res_bad", "label": "Result if out of range", "default": "Please enter a measurement between 27 and 44 inches." },
+    { "type": "image_picker", "id": "find_img", "label": "Illustration in the card" },
+    { "type": "text", "id": "chip1", "label": "Chip 1", "default": "Adaptive cup, B through J" },
+    { "type": "text", "id": "chip2", "label": "Chip 2", "default": "Between sizes? Size down" },
+    { "type": "text", "id": "chip3", "label": "Chip 3", "default": "Free size exchanges" },
+    { "type": "text", "id": "chart_link", "label": "Chart link text", "default": "See the full chart" },
+    { "type": "image_picker", "id": "chart_img", "label": "Size chart image" },
+    { "type": "header", "content": "Dark band" },
+    { "type": "image_picker", "id": "dark_img", "label": "Photo" },
+    { "type": "text", "id": "dark_eyebrow", "label": "Eyebrow", "default": "What changes" },
+    { "type": "text", "id": "dark_title", "label": "Title", "default": "There is no cup to fit." },
+    { "type": "textarea", "id": "dark_text", "label": "Text", "default": "A band that goes over the bra you already own, holding from above and below. Nothing crushes your ribs." },
+    { "type": "textarea", "id": "dark_quote", "label": "Quote", "default": "Nothing has to fit your bust. Nothing is holding it." },
+    { "type": "text", "id": "dark_btn", "label": "Button text", "default": "Shop NoBounce" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Goes over what you own" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Sports bra, tank, t-shirt." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HB Sizing",
+      "blocks": [
+        { "type": "row", "settings": { "title": "Goes over what you own", "text": "Sports bra, tank, t-shirt." } },
+        { "type": "row", "settings": { "title": "One number, not two", "text": "No cup to size. Just your underband." } },
+        { "type": "row", "settings": { "title": "Between sizes? Size down", "text": "A snug band holds. A loose one slides." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="{{ 'component-mega-menu.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- endif -%}
 
+{% render 'hb-fonts' %}
 <style>
   header-drawer {
     justify-self: start;
@@ -99,6 +100,17 @@
     padding-top: 1rem;
     line-height: calc(1 + 0.8 / var(--font-body-scale));
   }
+
+  /* Header links: bolder, more prominent */
+  .header__inline-menu .header__menu-item,
+  .header__inline-menu .header__menu-item span {
+    font-family: "DM Sans", sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    color: #17161a !important;
+  }
+  .header__inline-menu .list-menu--inline > li { margin-right: 2.4rem; }
 
   /* Header menu item spacing and styling fixes */
   .header__inline-menu .list-menu--inline > li {
