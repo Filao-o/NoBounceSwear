@@ -48,7 +48,11 @@
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-f:hover { border-color: #17161a; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-f.on { background: var(--btn); border-color: var(--btn); color: var(--btnt); }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-vph { position: relative; background: #000; }
-  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-vd { display: block; width: 100%; height: auto; max-height: 520px; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-vd { display: block; width: 100%; height: auto; max-height: 560px; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-vf { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 560px; border: 0; background: #000; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-vbtn { position: relative; display: block; width: 100%; min-height: 220px; padding: 0; border: 0; background: #1b1b1d; cursor: pointer; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-play svg { width: 58px; height: 58px; padding: 15px 12px 15px 18px; box-sizing: border-box; fill: #fff; background: rgba(0,0,0,.55); border-radius: 50%; }
   /* top bar: summary + filters */
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-top { padding: 16px 20px; border: 1px solid #ececea; border-radius: 16px; background: #fafaf8; margin-bottom: 24px; gap: 14px 20px; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-sum { gap: 12px; font-size: 18px; font-weight: 500; color: #17161a; }
@@ -222,13 +226,23 @@
     var c = el('article', 'hb-card');
     var m = media(r), photos = m.img;
     if (m.vid.length) {
-      var vb = el('div', 'hb-vph'); var vd = document.createElement('video');
-      vd.className = 'hb-vd'; vd.src = m.vid[0]; vd.controls = true; vd.muted = true; vd.playsInline = true; vd.preload = 'metadata';
-      vd.setAttribute('aria-label', 'Review video'); vb.appendChild(vd); c.appendChild(vb);
+      var vb = el('div', 'hb-vph'), vsrc = videoSrc(m.vid[0]);
+      if (photos.length || vsrc.iframe) {
+        // the image is the thumbnail, the video starts on click
+        var tb = el('button', photos.length ? 'hb-ph' : 'hb-vbtn'); tb.type = 'button'; tb.setAttribute('aria-label', 'Play video');
+        if (photos.length) tb.appendChild(thumbImg(photos[0]));
+        tb.appendChild(playIcon());
+        tb.addEventListener('click', function () { mountVideo(vb, m.vid[0]); });
+        vb.appendChild(tb);
+      } else {
+        var vd = document.createElement('video');
+        vd.className = 'hb-vd'; vd.src = vsrc.file; vd.controls = true; vd.muted = true; vd.playsInline = true; vd.preload = 'metadata';
+        vd.setAttribute('aria-label', 'Review video'); vb.appendChild(vd);
+      }
+      c.appendChild(vb);
     } else if (photos.length) {
       var b = el('button', 'hb-ph'); b.type = 'button'; b.setAttribute('aria-label', 'Open photo');
-      var im = el('img'); im.loading = 'lazy'; im.alt = ''; im.width = 400; im.height = 500; im.src = photoUrl(photos[0], 800);
-      im.onerror = function () { im.onerror = null; if (!/^https?:/i.test(photos[0])) im.src = 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(photos[0]) + '=w800'; };
+      var im = thumbImg(photos[0]);
       b.appendChild(im);
       if (photos.length > 1) b.appendChild(el('span', 'hb-badge', '+' + (photos.length - 1)));
       b.addEventListener('click', function () { openLb(photos, 0); });
@@ -286,12 +300,39 @@
   function isVideo(p) { p = String(p); return /^https?:\/\/\S+\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(p) || /^https?:\/\/cdn\.shopify\.com\/videos\//i.test(p); }
   function media(r) {
     var m = ((r && r.photos) || []).filter(Boolean);
-    return { img: m.filter(function (p) { return !isVideo(p); }), vid: m.filter(isVideo) };
+    var extra = String((r && r.video) || '').split(/[\s,]+/).filter(Boolean);
+    return { img: m.filter(function (p) { return !isVideo(p); }), vid: m.filter(isVideo).concat(extra) };
+  }
+  // how to play a video link: a direct file, a YouTube embed or a Google Drive preview
+  function videoSrc(u) {
+    u = String(u).trim();
+    var m = u.match(/(?:youtube\.com\/(?:watch\?(?:\S*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/i);
+    if (m) return { iframe: 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0&playsinline=1' };
+    m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:\S*&)?id=)([\w-]+)/i);
+    if (m) return { iframe: 'https://drive.google.com/file/d/' + m[1] + '/preview' };
+    if (/^https?:\/\//i.test(u)) return { file: u };
+    return { iframe: 'https://drive.google.com/file/d/' + encodeURIComponent(u) + '/preview' };
+  }
+  function playIcon() { var sp = el('span', 'hb-play'); sp.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg>'; return sp; }
+  function mountVideo(box, u) {
+    var src = videoSrc(u); box.innerHTML = '';
+    if (src.iframe) {
+      var f = document.createElement('iframe'); f.className = 'hb-vf'; f.src = src.iframe; f.allowFullscreen = true;
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); f.setAttribute('title', 'Review video'); box.appendChild(f);
+    } else {
+      var v = document.createElement('video'); v.className = 'hb-vd'; v.src = src.file; v.controls = true; v.autoplay = true; v.playsInline = true; box.appendChild(v);
+      var pr = v.play && v.play(); if (pr && pr.catch) pr.catch(function () {});
+    }
+  }
+  function thumbImg(p) {
+    var im = el('img'); im.loading = 'lazy'; im.alt = ''; im.width = 400; im.height = 500; im.src = photoUrl(p, 800);
+    im.onerror = function () { im.onerror = null; if (!/^https?:/i.test(p)) im.src = 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(p) + '=w800'; };
+    return im;
   }
   // reviews with photos or videos first, original order kept inside each group
   function hasMedia(r) { var m = media(r); return (m.img.length || m.vid.length) ? 1 : 0; }
   function matches(r, f) {
-    if (f === 'photos') return media(r).img.length > 0;
+    if (f === 'photos') { var mm = media(r); return mm.img.length > 0 && mm.vid.length === 0; }
     if (f === 'videos') return media(r).vid.length > 0;
     if (f === 'five') return (Number(r.stars) || 5) === 5;
     return true;
