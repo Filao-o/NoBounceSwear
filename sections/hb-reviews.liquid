@@ -49,10 +49,21 @@
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-f.on { background: var(--btn); border-color: var(--btn); color: var(--btnt); }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-vph { position: relative; background: #000; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-vd { display: block; width: 100%; height: auto; max-height: 520px; }
+  /* top bar: summary + filters */
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-top { padding: 16px 20px; border: 1px solid #ececea; border-radius: 16px; background: #fafaf8; margin-bottom: 24px; gap: 14px 20px; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-sum { gap: 12px; font-size: 18px; font-weight: 500; color: #17161a; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-sum .hb-stars svg { width: 22px; height: 22px; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-filters { gap: 4px; flex-wrap: nowrap; background: #fff; border: 1px solid #e6e6e3; border-radius: 999px; padding: 4px; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-f { border: 0; background: transparent; padding: 10px 18px; font-size: 15px; white-space: nowrap; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-f:hover { background: #f1f1ef; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-f.on { background: var(--btn); color: var(--btnt); }
   @media (max-width: 749px) {
-    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-right { width: 100%; justify-content: flex-start; }
-    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-filters { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
-    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-f { flex: 0 0 auto; }
+    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-top { flex-direction: column; align-items: stretch; padding: 14px; gap: 12px; margin-bottom: 18px; }
+    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-sum { width: 100%; justify-content: center; font-size: 17px; }
+    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-right { display: block; width: 100%; }
+    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-filters { display: flex; width: 100%; gap: 4px; }
+    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-f { flex: 1 1 0; min-width: 0; padding: 11px 4px; font-size: 14px; text-align: center; }
+    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-write { width: 100%; margin-top: 10px; }
   }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-col { min-width: 0; }
