@@ -76,3 +76,12 @@ cart-drawer .cart__checkout-button .icon-lock { display: none; }
 .hb-checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4.8px 10px; margin: 0 0 4px; padding: 0; list-style: none; font: 400 12px/15.6px "DM Sans", sans-serif; letter-spacing: .96px; color: #50514f; }
 .hb-checks li { display: flex; align-items: center; justify-content: center; white-space: nowrap; }
 .hb-checks svg { flex: none; width: 15px; height: 15px; margin-right: 3.75px; fill: none; stroke: #3b7a2a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* trash icon: pinned top-right of each line, independent of other theme rules */
+cart-drawer .cart-drawer-item__right { position: relative; }
+cart-drawer .cart-drawer-item__cart-remove-button { position: absolute !important; top: -1px; right: 0; z-index: 3; width: 22px !important; height: 22px !important; }
+cart-drawer .cart-drawer-item__cart-remove-button button.cart-remove-button { display: flex !important; align-items: center; justify-content: center; width: 22px !important; height: 22px !important; min-width: 22px !important; min-height: 22px !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; color: #50514f !important; opacity: 1 !important; visibility: visible !important; cursor: pointer; }
+cart-drawer .cart-drawer-item__cart-remove-button button.cart-remove-button svg { display: block !important; width: 16px !important; height: 16px !important; stroke: #50514f !important; fill: none !important; opacity: 1 !important; }
+cart-drawer .cart-drawer-item__cart-remove-button button.cart-remove-button:hover svg { stroke: #d92d27 !important; }
+cart-drawer .cart-drawer-item__cart-remove-button .spin-animation { display: none !important; }
+cart-drawer .cart-drawer-item__cart-remove-button button.cart-remove-button::before, cart-drawer .cart-drawer-item__cart-remove-button button.cart-remove-button::after { content: none !important; }
