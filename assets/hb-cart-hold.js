@@ -14,6 +14,17 @@
     });
   }
   function start() { tick(); if (!timer) timer = setInterval(tick, 1000); }
+  /* every successful add to cart restarts the countdown */
+  if (window.fetch && !window.__hbHoldFetch) {
+    window.__hbHoldFetch = true;
+    var of = window.fetch;
+    window.fetch = function (input) {
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      var p = of.apply(this, arguments);
+      if (/\/cart\/add(\.js)?(\?|$)/.test(url)) p.then(function (r) { if (r && r.ok) { try { sessionStorage.removeItem(KEY); } catch (e) {} start(); } }).catch(function () {});
+      return p;
+    };
+  }
   document.addEventListener('cart-drawer:render', start);
   document.addEventListener('cart-drawer:open', start);
   document.addEventListener('cart-drawer:update', start);

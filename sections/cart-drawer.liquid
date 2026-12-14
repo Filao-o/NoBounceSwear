@@ -297,6 +297,7 @@
             <div id="CartDrawer-CartErrors" role="alert"></div>
           </form>
 
+          {%- capture hb_upsell_html -%}
           {%- assign upsell_count = 0 -%}
 
           {%- comment -%} Render upsell header if exists {%- endcomment -%}
@@ -533,6 +534,7 @@
               </div>
             {%- endif -%}
           {%- endif -%}
+          {%- endcapture -%}
         </div>
       </cart-drawer-items>
 
@@ -799,6 +801,7 @@
         {% endfor %}
 
         {% if cart != empty %}
+  {%- if hb_upsell_html != blank -%}<div class="hb-upsell-slot">{{ hb_upsell_html }}</div>{%- endif -%}
   <div class="hb-sum" role="status">
     <p class="hb-sum__row"><span>{{ section.settings.hb_sum_regular | default: 'Regular price' | escape }}</span><span>{{ hb_regular | money }}</span></p>
     {%- if hb_savings > 0 -%}

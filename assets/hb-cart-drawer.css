@@ -96,3 +96,34 @@ cart-drawer .drawer__inner-empty .button { display: inline-flex; align-items: ce
 cart-drawer .drawer__inner-empty .button::before, cart-drawer .drawer__inner-empty .button::after { content: none; }
 cart-drawer .drawer__inner-empty .drawer__close { position: absolute; top: 10px; right: 10px; margin: 0; }
 cart-drawer .drawer__inner-empty .cart__login-title, cart-drawer .drawer__inner-empty .cart__login-paragraph { display: none; }
+
+/* line items: bigger price on the left, struck price on the right, larger badge and option */
+cart-drawer .cart-item__price-wrapper { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 8px; }
+cart-drawer .cart-item__final-price { font-size: 19px !important; }
+cart-drawer .cart-item__old-price { font-size: 14px; color: #8a8b89; }
+cart-drawer .cart-item__details .product-option { font-size: 15px; line-height: 22px; }
+cart-drawer .cart-drawer__discounts .badge { height: 21px; padding: 0 8px; gap: 5px; font-size: 11px; line-height: 19px; border-radius: 7px; }
+cart-drawer .cart-drawer__discounts .badge svg { width: 11px; height: 11px; }
+cart-drawer .cart-drawer__discounts { margin-top: 5px; }
+
+/* upsell: sits just above the summary, laid out in one row */
+cart-drawer .hb-upsell-slot { margin: 0 0 12px; }
+cart-drawer .hb-upsell-slot .upsell-product-container { margin: 0 !important; padding: 0 !important; }
+cart-drawer .hb-upsell-slot [class^="upsell-product-card-"] { min-height: 0 !important; padding: 10px 12px !important; overflow: hidden; }
+cart-drawer .hb-upsell-slot .upsell-form { display: flex !important; align-items: center !important; gap: 12px; position: static !important; padding: 0 !important; }
+cart-drawer .hb-upsell-slot [class^="upsell-product-image-column-"] { position: static !important; flex: none; width: 56px !important; min-width: 56px !important; max-width: 56px !important; height: 56px !important; min-height: 56px !important; max-height: 56px !important; border-radius: 12px; overflow: hidden; }
+cart-drawer .hb-upsell-slot .upsell-product-img { width: 100% !important; height: 100% !important; object-fit: cover; }
+cart-drawer .hb-upsell-slot [class^="upsell-product-info-column-"] { flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+cart-drawer .hb-upsell-slot .upsell-product-title { max-width: none !important; font-size: 15px; line-height: 1.25; -webkit-line-clamp: 2; }
+cart-drawer .hb-upsell-slot .upsell-product-action-column { position: static !important; flex: none; width: auto !important; margin: 0; padding: 0; }
+cart-drawer .hb-upsell-slot .upsell-button { position: static !important; width: auto !important; min-height: 0 !important; height: auto !important; padding: 8px 14px !important; white-space: nowrap; line-height: 1.2; }
+
+/* hardening: these rules must beat the theme's !important colors and fonts */
+html body cart-drawer .drawer__heading { font-family: Poppins, sans-serif !important; font-weight: 400 !important; color: #50514f !important; }
+html body cart-drawer .cart-item__name, html body cart-drawer .cart-item__final-price { font-family: Poppins, sans-serif !important; }
+html body cart-drawer .hb-sum, html body cart-drawer .hb-sum__row, html body cart-drawer .hb-checks { font-family: "DM Sans", sans-serif !important; }
+html body cart-drawer .hb-sum__total { font-size: 23px !important; color: #50514f !important; }
+html body cart-drawer .hb-sum__total strong { font-weight: 700 !important; }
+html body cart-drawer .hb-sum__save { color: #3b7a2a !important; }
+html body cart-drawer #CartDrawer-Checkout, html body cart-drawer .cart__checkout-button { background: #1f201e !important; background-color: #1f201e !important; color: #fff !important; font-family: "DM Sans", sans-serif !important; font-weight: 700 !important; letter-spacing: .06em !important; border-radius: 12px !important; text-transform: none !important; }
+html body cart-drawer #CartDrawer-Checkout *, html body cart-drawer .cart__checkout-button * { color: #fff !important; font-family: "DM Sans", sans-serif !important; text-transform: none !important; }
