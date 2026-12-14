@@ -318,49 +318,6 @@
         "button_text_color": "#ffffff"
       }
     },
-    "sticky_add_to_cart_NJqgUd": {
-      "type": "sticky-add-to-cart",
-      "settings": {
-        "trigger_behavior": "atc_button",
-        "scroll_percentage_trigger": 25,
-        "select_button_behavior": "atc",
-        "show_section_numbers": false,
-        "scroll_offset": 100,
-        "scroll_to_percentage": 50,
-        "button_link": "",
-        "button_text": "SHOP NOW",
-        "satc_toggle_variant": false,
-        "delivery_days": 5,
-        "title_color": "#333030",
-        "title_desktop_font_size": 16,
-        "title_letter_spacing": 0,
-        "rating_text": "Excellent 4.9 | 1,422",
-        "use_theme_colors": false,
-        "use_global_button_styling": false,
-        "custom_button_padding_y": 14,
-        "custom_button_font_size": 16,
-        "button_bg_color": "#d1e357",
-        "button_hover_color": "#c3d64b",
-        "button_text_color": "#17161a",
-        "star_color": "#444444",
-        "background_color": "#ffffff",
-        "border_radius": 12,
-        "transparent_background": true,
-        "z_index": 9900,
-        "rating_text_color": "#444444",
-        "rating_text_font_weight": "var(--font-weight-regular)",
-        "rating_text_desktop_font_size": 14,
-        "rating_text_letter_spacing": 0,
-        "delivery_text_color": "#1d3a1d",
-        "delivery_text_font_weight": "var(--font-weight-bold)",
-        "delivery_text_desktop_font_size": 14,
-        "delivery_text_mobile_font_size": 12,
-        "delivery_text_letter_spacing": 0,
-        "delivery_date_display_format": "weekday_month_day",
-        "turn_off_delivery_date": true,
-        "delivery_text_prefix": "Get It By"
-      }
-    },
     "hb_proof_01": {
       "type": "hb-proof-cards",
       "blocks": {
@@ -1083,11 +1040,14 @@
         "button_bg": "#17161a",
         "button_text": "#ffffff"
       }
+    },
+    "hb_sticky_01": {
+      "type": "hb-sticky",
+      "settings": {}
     }
   },
   "order": [
     "hb_product_01",
-    "sticky_add_to_cart_NJqgUd",
     "hb_proof_01",
     "hb_pain_01",
     "hb_videos_01",
@@ -1097,6 +1057,7 @@
     "hb_videos_02",
     "hb_faq_grid_01",
     "hb_score_01",
-    "hb_reviews_01"
+    "hb_reviews_01",
+    "hb_sticky_01"
   ]
 }
