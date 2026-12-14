@@ -50,6 +50,11 @@
             "quantity": 4,
             "default_on": true,
             "free_gift": true,
+            "has_upsell": false,
+            "upsell_product": "",
+            "upsell_default_on": false,
+            "upsell_label": "Add",
+            "upsell_price": "",
             "title": "4 bands + free liner",
             "caption": "One per bra, one in the gym bag, one in the wash.",
             "benefit": "",
@@ -71,6 +76,11 @@
             "quantity": 2,
             "default_on": false,
             "free_gift": false,
+            "has_upsell": false,
+            "upsell_product": "",
+            "upsell_default_on": false,
+            "upsell_label": "Add",
+            "upsell_price": "",
             "title": "2 bands",
             "caption": "",
             "benefit": "Save $13 + free shipping",
@@ -92,6 +102,11 @@
             "quantity": 1,
             "default_on": false,
             "free_gift": false,
+            "has_upsell": false,
+            "upsell_product": "",
+            "upsell_default_on": false,
+            "upsell_label": "Add",
+            "upsell_price": "",
             "title": "1 band",
             "caption": "",
             "benefit": "Try it on one run",
@@ -257,6 +272,7 @@
         "cups_au": "A,B,C,D,DD,E,F,FF,G,GG,H,HH",
         "size_map": "XS: 28 B-DDD/E\nS: 30 B-G\nM: 32 C-G\nL: 34-36 C-H\nXL: 38-40 D-J\nXXL: 42-44 D-J",
         "fit_text": "**Size {size}.** **Adaptive Cup System** fits your cup.",
+        "fit_up_text": "**Size {size}.** Your {cup} cup is past {from}'s range, so we went up one size. **Adaptive Cup System** fits your cup.",
         "guide_link_label": "Size guide",
         "guide_text": "You have been told never to buy a bra sized S through XL. That is right, about bras.\n\nThis is not a bra. There is no cup to fit. The overband stretches, so one band size covers a wide spread of cups.\n\nOne number picks your size: measure right under your bust. Between sizes? Size down.\n\n60-Day Free Exchanges & Returns",
         "guide_image": "shopify://shop_images/Capture_d_ecran_2026-12-12_101926.png",
@@ -278,6 +294,8 @@
         "gift_text": "Gift product name",
         "gift_free_label": "FREE",
         "button_label": "Add to Cart & Save",
+        "button_icon": "none",
+        "button_icon_position": "left",
         "guarantee_line": "↪ 60-day free exchanges and returns",
         "after_add_url": "/cart",
         "pill_fb": "Over 87M Views",
@@ -300,6 +318,49 @@
         "button_text_color": "#ffffff"
       }
     },
+    "sticky_add_to_cart_NJqgUd": {
+      "type": "sticky-add-to-cart",
+      "settings": {
+        "trigger_behavior": "atc_button",
+        "scroll_percentage_trigger": 25,
+        "select_button_behavior": "atc",
+        "show_section_numbers": false,
+        "scroll_offset": 100,
+        "scroll_to_percentage": 50,
+        "button_link": "",
+        "button_text": "SHOP NOW",
+        "satc_toggle_variant": false,
+        "delivery_days": 5,
+        "title_color": "#333030",
+        "title_desktop_font_size": 16,
+        "title_letter_spacing": 0,
+        "rating_text": "Excellent 4.9 | 1,422",
+        "use_theme_colors": false,
+        "use_global_button_styling": false,
+        "custom_button_padding_y": 14,
+        "custom_button_font_size": 16,
+        "button_bg_color": "#d1e357",
+        "button_hover_color": "#c3d64b",
+        "button_text_color": "#17161a",
+        "star_color": "#444444",
+        "background_color": "#ffffff",
+        "border_radius": 12,
+        "transparent_background": true,
+        "z_index": 9900,
+        "rating_text_color": "#444444",
+        "rating_text_font_weight": "var(--font-weight-regular)",
+        "rating_text_desktop_font_size": 14,
+        "rating_text_letter_spacing": 0,
+        "delivery_text_color": "#1d3a1d",
+        "delivery_text_font_weight": "var(--font-weight-bold)",
+        "delivery_text_desktop_font_size": 14,
+        "delivery_text_mobile_font_size": 12,
+        "delivery_text_letter_spacing": 0,
+        "delivery_date_display_format": "weekday_month_day",
+        "turn_off_delivery_date": true,
+        "delivery_text_prefix": "Get It By"
+      }
+    },
     "hb_proof_01": {
       "type": "hb-proof-cards",
       "blocks": {
@@ -308,9 +369,9 @@
           "settings": {
             "image_1": "shopify://shop_images/053_ub-proof-lilith-j_6a1f5e6e-594a-4e04-9115-b789fa459a6c.jpg",
             "tag": "",
-            "quote": "Citation provisoire 1.",
-            "name": "Prénom N.",
-            "detail": "détail"
+            "quote": "I gave up running. The bounce hurt and I'd be sore after even a 5k. Two bras worked but I couldn't breathe. Put this over the one I already own. First run in forever where I didn't think about my chest.",
+            "name": "Lilith J",
+            "detail": ""
           }
         },
         "card_2": {
@@ -318,9 +379,9 @@
           "settings": {
             "image_1": "shopify://shop_images/054_ub-proof-shola-o.jpg",
             "tag": "",
-            "quote": "Citation provisoire 2.",
-            "name": "Prénom N.",
-            "detail": "détail"
+            "quote": "I was skeptical because I'm a 38G... but it's so comfortable. Sports bras, they usually compress you. This, it locks you in.",
+            "name": "Shola O.",
+            "detail": "38G"
           }
         },
         "card_3": {
@@ -328,9 +389,9 @@
           "settings": {
             "image_1": "shopify://shop_images/055_ub-proof-carla-k.jpg",
             "tag": "",
-            "quote": "Citation provisoire 3.",
-            "name": "Prénom N.",
-            "detail": "détail"
+            "quote": "I wear it over my normal sports bra and it holds everything in place without crushing my ribs or digging in. I can finally get through Pilates without constantly adjusting myself or thinking about bounce.",
+            "name": "Carla K",
+            "detail": "Pilates"
           }
         },
         "card_4": {
@@ -338,9 +399,9 @@
           "settings": {
             "image_1": "shopify://shop_images/056_ub-proof-kaila-r.jpg",
             "tag": "",
-            "quote": "Citation provisoire 4.",
-            "name": "Prénom N.",
-            "detail": "détail"
+            "quote": "I'm a 36 Triple D... It supports you under and above, but it doesn't yank on your shoulders or your neck. And it literally makes it so you can run without any bounce.",
+            "name": "Kaila R",
+            "detail": "36DDD, runner"
           }
         },
         "card_5": {
@@ -349,9 +410,9 @@
             "image_1": "shopify://shop_images/057_ub-proof-courtney-c-1f.jpg",
             "image_2": "shopify://shop_images/058_ub-proof-courtney-c-2f.jpg",
             "tag": "",
-            "quote": "Citation provisoire 5.",
-            "name": "Prénom N.",
-            "detail": "détail"
+            "quote": "Did a workout for the first time in years where I didn't have to think about my chest at all... I really did not think this band was going to work for me.",
+            "name": "Courtney C",
+            "detail": "Band on, then under a tee"
           }
         }
       },
@@ -483,6 +544,7 @@
       "settings": {
         "title": "Real women,",
         "title_accent": "real runs",
+        "subtitle": "",
         "bg_color": "#ffffff",
         "text_color": "#323031",
         "title_color": "",
@@ -734,6 +796,7 @@
       "settings": {
         "title": "See what",
         "title_accent": "real women are saying:",
+        "subtitle": "",
         "bg_color": "#ffffff",
         "text_color": "#323031",
         "title_color": "",
@@ -1004,6 +1067,14 @@
         "form_intro": "Tell us how it fits and how it feels. Photos are welcome.",
         "submit_label": "Submit review",
         "thanks_text": "Thank you! Your review will appear once we have approved it.",
+        "show_filters": true,
+        "filter_all_label": "All",
+        "filter_photos_label": "Images",
+        "filter_videos_label": "Videos",
+        "filter_five_label": "5 stars",
+        "hide_empty_filters": false,
+        "empty_filter_text": "No reviews in this category yet.",
+        "show_write_button": false,
         "bg_color": "#ffffff",
         "card_bg": "#ffffff",
         "text_color": "#50514f",
@@ -1012,14 +1083,11 @@
         "button_bg": "#17161a",
         "button_text": "#ffffff"
       }
-    },
-    "hb_sticky_01": {
-      "type": "hb-sticky",
-      "settings": {}
     }
   },
   "order": [
     "hb_product_01",
+    "sticky_add_to_cart_NJqgUd",
     "hb_proof_01",
     "hb_pain_01",
     "hb_videos_01",
@@ -1029,7 +1097,6 @@
     "hb_videos_02",
     "hb_faq_grid_01",
     "hb_score_01",
-    "hb_reviews_01",
-    "hb_sticky_01"
+    "hb_reviews_01"
   ]
 }
