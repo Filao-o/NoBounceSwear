@@ -127,7 +127,7 @@
   @media (min-width: 1100px) { .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
 
-<section class="hb-rv-{{ sid }}" data-hb-rv data-url="{{ s.script_url | strip | escape }}" data-per="{{ s.per_page }}" data-design="{{ request.design_mode }}" data-count-label="{{ s.reviews_label | escape }}" data-more-label="{{ s.more_label | escape }}" data-thanks="{{ s.thanks_text | escape }}" data-reply-label="{{ s.reply_label | escape }}" data-verified-label="{{ s.verified_label | escape }}" id="reviews">
+<section class="hb-rv-{{ sid }}" data-hb-rv data-url="{{ s.script_url | strip | escape }}" data-per="{{ s.per_page }}" data-hide-empty-filters="{{ s.hide_empty_filters }}" data-empty-filter="{{ s.empty_filter_text | escape }}" data-design="{{ request.design_mode }}" data-count-label="{{ s.reviews_label | escape }}" data-more-label="{{ s.more_label | escape }}" data-thanks="{{ s.thanks_text | escape }}" data-reply-label="{{ s.reply_label | escape }}" data-verified-label="{{ s.verified_label | escape }}" id="reviews">
   <div class="hb-in">
     <div class="hb-top">
       <div class="hb-sum"><span class="hb-stars" data-avg-stars aria-hidden="true"></span><span data-sum></span></div>
@@ -276,11 +276,14 @@
       sumEl.textContent = tot.toLocaleString('en-US') + ' ' + countLabel;
     }
     emptyEl.hidden = n > 0 || (!url && design);
+    if (!emptyEl.hidden) emptyEl.textContent = (tot && filter !== 'all') ? emptyFilter : emptyDefault;
   }
 
   // media helpers: a "video" is a direct file link (.mp4, .webm, .mov, .m4v) in the Photos column
   var full = [], filter = 'all';
-  function isVideo(p) { return /^https?:\/\/\S+\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(String(p)); }
+  var hideEmpty = root.getAttribute('data-hide-empty-filters') === 'true';
+  var emptyDefault = emptyEl.textContent, emptyFilter = root.getAttribute('data-empty-filter') || emptyDefault;
+  function isVideo(p) { p = String(p); return /^https?:\/\/\S+\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(p) || /^https?:\/\/cdn\.shopify\.com\/videos\//i.test(p); }
   function media(r) {
     var m = ((r && r.photos) || []).filter(Boolean);
     return { img: m.filter(function (p) { return !isVideo(p); }), vid: m.filter(isVideo) };
@@ -298,7 +301,7 @@
     if (!fbar) return;
     fbar.querySelectorAll('[data-f]').forEach(function (b) {
       var f = b.getAttribute('data-f');
-      b.hidden = f !== 'all' && !full.some(function (r) { return matches(r, f); });
+      b.hidden = hideEmpty && f !== 'all' && !full.some(function (r) { return matches(r, f); });
       b.classList.toggle('on', f === filter);
       b.setAttribute('aria-pressed', f === filter ? 'true' : 'false');
     });
@@ -312,7 +315,7 @@
     full = (list || []).map(function (r, i) { return { r: r, i: i }; })
       .sort(function (a, b) { return (hasMedia(b.r) - hasMedia(a.r)) || (a.i - b.i); })
       .map(function (x) { return x.r; });
-    if (filter !== 'all' && !full.some(function (r) { return matches(r, filter); })) filter = 'all';
+    if (hideEmpty && filter !== 'all' && !full.some(function (r) { return matches(r, filter); })) filter = 'all';
     paintFilters();
     applyFilter();
   }
@@ -433,9 +436,11 @@
     { "type": "header", "content": "Filters and buttons" },
     { "type": "checkbox", "id": "show_filters", "label": "Show filter buttons", "default": true },
     { "type": "text", "id": "filter_all_label", "label": "All reviews button", "default": "All" },
-    { "type": "text", "id": "filter_photos_label", "label": "Photos button", "default": "Photos" },
+    { "type": "text", "id": "filter_photos_label", "label": "Images button", "default": "Images" },
     { "type": "text", "id": "filter_videos_label", "label": "Videos button", "default": "Videos" },
     { "type": "text", "id": "filter_five_label", "label": "5 stars button", "default": "5 stars" },
+    { "type": "checkbox", "id": "hide_empty_filters", "label": "Hide a filter button when it has no reviews", "default": false },
+    { "type": "text", "id": "empty_filter_text", "label": "Text when a filter has no reviews", "default": "No reviews in this category yet." },
     { "type": "checkbox", "id": "show_write_button", "label": "Show the \"Write a review\" button", "default": false },
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
