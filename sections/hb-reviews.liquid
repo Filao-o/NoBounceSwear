@@ -42,6 +42,18 @@
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-stars svg { width: 18px; height: 18px; fill: currentColor; display: block; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-write { appearance: none; cursor: pointer; border: 1px solid #e6e6e3; background: #fff; color: #17161a; border-radius: 10px; padding: 11px 18px; font-size: 15px; line-height: 1.2; letter-spacing: .5px; font-weight: 500; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-write:hover { border-color: #17161a; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-f { appearance: none; cursor: pointer; border: 1px solid #e6e6e3; background: #fff; color: #17161a; border-radius: 999px; padding: 9px 16px; font-size: 14px; line-height: 1.2; letter-spacing: .4px; font-weight: 500; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-f:hover { border-color: #17161a; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-f.on { background: var(--btn); border-color: var(--btn); color: var(--btnt); }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-vph { position: relative; background: #000; }
+  .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-vd { display: block; width: 100%; height: auto; max-height: 520px; }
+  @media (max-width: 749px) {
+    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-right { width: 100%; justify-content: flex-start; }
+    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-filters { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+    .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-f { flex: 0 0 auto; }
+  }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-col { min-width: 0; }
   .hb-rv-{{ sid }}.hb-rv-{{ sid }} .hb-card { break-inside: avoid; margin: 0 0 10px; background: var(--card); border: 1px solid #ececea; border-radius: 8px; overflow: hidden; }
@@ -108,7 +120,19 @@
   <div class="hb-in">
     <div class="hb-top">
       <div class="hb-sum"><span class="hb-stars" data-avg-stars aria-hidden="true"></span><span data-sum></span></div>
-      <button type="button" class="hb-write" data-open>{{ s.write_label | escape }}</button>
+      <div class="hb-right">
+        {%- if s.show_filters -%}
+        <div class="hb-filters" data-filters role="group" aria-label="Filter reviews">
+          <button type="button" class="hb-f on" data-f="all" aria-pressed="true">{{ s.filter_all_label | escape }}</button>
+          <button type="button" class="hb-f" data-f="photos" aria-pressed="false">{{ s.filter_photos_label | escape }}</button>
+          <button type="button" class="hb-f" data-f="videos" aria-pressed="false">{{ s.filter_videos_label | escape }}</button>
+          <button type="button" class="hb-f" data-f="five" aria-pressed="false">{{ s.filter_five_label | escape }}</button>
+        </div>
+        {%- endif -%}
+        {%- if s.show_write_button -%}
+        <button type="button" class="hb-write" data-open>{{ s.write_label | escape }}</button>
+        {%- endif -%}
+      </div>
     </div>
     <div class="hb-demo" data-demo hidden>Theme editor preview: sample layout only (these example cards are never shown on the live store). Paste your Google Apps Script URL in this section's settings to load real reviews.</div>
     <div class="hb-cols" data-cols></div>
@@ -185,8 +209,12 @@
 
   function card(r) {
     var c = el('article', 'hb-card');
-    var photos = (r.photos || []).filter(Boolean);
-    if (photos.length) {
+    var m = media(r), photos = m.img;
+    if (m.vid.length) {
+      var vb = el('div', 'hb-vph'); var vd = document.createElement('video');
+      vd.className = 'hb-vd'; vd.src = m.vid[0]; vd.controls = true; vd.muted = true; vd.playsInline = true; vd.preload = 'metadata';
+      vd.setAttribute('aria-label', 'Review video'); vb.appendChild(vd); c.appendChild(vb);
+    } else if (photos.length) {
       var b = el('button', 'hb-ph'); b.type = 'button'; b.setAttribute('aria-label', 'Open photo');
       var im = el('img'); im.loading = 'lazy'; im.alt = ''; im.width = 400; im.height = 500; im.src = photoUrl(photos[0], 800);
       im.onerror = function () { im.onerror = null; if (!/^https?:/i.test(photos[0])) im.src = 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(photos[0]) + '=w800'; };
@@ -230,24 +258,60 @@
     layout(true);
     shown += next.length;
     moreBtn.hidden = shown >= all.length;
-    var n = all.length;
-    if (n) {
-      var avg = all.reduce(function (a, r) { return a + (Number(r.stars) || 5); }, 0) / n;
+    var n = all.length, tot = full.length;
+    if (tot) {
+      var avg = full.reduce(function (a, r) { return a + (Number(r.stars) || 5); }, 0) / tot;
       $('[data-avg-stars]').innerHTML = stars(Math.round(avg));
-      sumEl.textContent = n.toLocaleString('en-US') + ' ' + countLabel;
+      sumEl.textContent = tot.toLocaleString('en-US') + ' ' + countLabel;
     }
     emptyEl.hidden = n > 0 || (!url && design);
   }
 
-  // reviews with photos first, original order kept inside each group
-  function hasMedia(r) { return ((r && r.photos) || []).filter(Boolean).length > 0 ? 1 : 0; }
-  function load(list) {
+  // media helpers: a "video" is a direct file link (.mp4, .webm, .mov, .m4v) in the Photos column
+  var full = [], filter = 'all';
+  function isVideo(p) { return /^https?:\/\/\S+\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(String(p)); }
+  function media(r) {
+    var m = ((r && r.photos) || []).filter(Boolean);
+    return { img: m.filter(function (p) { return !isVideo(p); }), vid: m.filter(isVideo) };
+  }
+  // reviews with photos or videos first, original order kept inside each group
+  function hasMedia(r) { var m = media(r); return (m.img.length || m.vid.length) ? 1 : 0; }
+  function matches(r, f) {
+    if (f === 'photos') return media(r).img.length > 0;
+    if (f === 'videos') return media(r).vid.length > 0;
+    if (f === 'five') return (Number(r.stars) || 5) === 5;
+    return true;
+  }
+  var fbar = $('[data-filters]');
+  function paintFilters() {
+    if (!fbar) return;
+    fbar.querySelectorAll('[data-f]').forEach(function (b) {
+      var f = b.getAttribute('data-f');
+      b.hidden = f !== 'all' && !full.some(function (r) { return matches(r, f); });
+      b.classList.toggle('on', f === filter);
+      b.setAttribute('aria-pressed', f === filter ? 'true' : 'false');
+    });
+  }
+  function applyFilter() {
+    all = full.filter(function (r) { return matches(r, filter); });
     cols.innerHTML = ''; cardEls = []; colCount = 0; shown = 0;
-    all = (list || []).map(function (r, i) { return { r: r, i: i }; })
-      .sort(function (a, b) { return (hasMedia(b.r) - hasMedia(a.r)) || (a.i - b.i); })
-      .map(function (x) { return x.r; });
     render();
   }
+  function load(list) {
+    full = (list || []).map(function (r, i) { return { r: r, i: i }; })
+      .sort(function (a, b) { return (hasMedia(b.r) - hasMedia(a.r)) || (a.i - b.i); })
+      .map(function (x) { return x.r; });
+    if (filter !== 'all' && !full.some(function (r) { return matches(r, filter); })) filter = 'all';
+    paintFilters();
+    applyFilter();
+  }
+  if (fbar) fbar.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-f]') : null;
+    if (!b || b.hidden) return;
+    filter = b.getAttribute('data-f');
+    paintFilters();
+    applyFilter();
+  });
 
   moreBtn.addEventListener('click', render);
 
@@ -355,6 +419,13 @@
     { "type": "text", "id": "form_intro", "label": "Form intro", "default": "Tell us how it fits and how it feels. Photos are welcome." },
     { "type": "text", "id": "submit_label", "label": "Submit button", "default": "Submit review" },
     { "type": "text", "id": "thanks_text", "label": "Thank-you message", "default": "Thank you! Your review will appear once we have approved it." },
+    { "type": "header", "content": "Filters and buttons" },
+    { "type": "checkbox", "id": "show_filters", "label": "Show filter buttons", "default": true },
+    { "type": "text", "id": "filter_all_label", "label": "All reviews button", "default": "All" },
+    { "type": "text", "id": "filter_photos_label", "label": "Photos button", "default": "Photos" },
+    { "type": "text", "id": "filter_videos_label", "label": "Videos button", "default": "Videos" },
+    { "type": "text", "id": "filter_five_label", "label": "5 stars button", "default": "5 stars" },
+    { "type": "checkbox", "id": "show_write_button", "label": "Show the \"Write a review\" button", "default": false },
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
     { "type": "color", "id": "card_bg", "label": "Card background", "default": "#ffffff" },
