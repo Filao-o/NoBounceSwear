@@ -38,7 +38,7 @@ cart-drawer .cart-item__image { display: block; width: 72.6px !important; height
 cart-drawer .cart-drawer-item__right { display: block; flex: 1 1 auto; min-width: 0; padding: 0 0 0 12.5px; }
 cart-drawer .cart-drawer-item__details-and-delete-btn { display: flex; align-items: flex-start; }
 cart-drawer .cart-item__details { display: block; flex: 1 1 auto; min-width: 0; padding: 0 15px 0 0; font-size: 16px; line-height: 22.4px; }
-cart-drawer .cart-item__name { display: block; max-width: 300px; margin: 0; font: 600 15px/18.4px Poppins, sans-serif !important; letter-spacing: 0; color: #17161a !important; text-decoration: none; text-transform: none; }
+cart-drawer .cart-item__name { display: block; max-width: 300px; margin: 0; font: 400 14.95px/18.4px Poppins, sans-serif !important; letter-spacing: .52px; color: #50514f !important; text-decoration: none; text-transform: none; }
 cart-drawer .cart-item__details dl { margin: 0; padding: 0; }
 cart-drawer .cart-item__details .product-option { margin: 0; font: 400 14px/21px "DM Sans", sans-serif; letter-spacing: .96px; color: #50514f; }
 cart-drawer .cart-drawer__discounts { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
