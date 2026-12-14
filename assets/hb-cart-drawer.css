@@ -16,7 +16,7 @@ cart-drawer .drawer__close svg { width: 14px; height: 14px; }
 
 /* hold timer + free shipping bar */
 .cart-drawer-header-blocks { padding: 0; }
-.hb-hold { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 14px; border: 1px solid #f4c9c4; border-radius: 12px; background: #ffe8e5; color: #17161a !important; font-family: "DM Sans", sans-serif; line-height: 20px; letter-spacing: .96px; }
+.hb-hold { display: flex; align-items: center; gap: 12px; margin: 12px 15px 0; padding: 10px 14px; border: 1px solid #f4c9c4; border-radius: 12px; background: #ffe8e5; color: #17161a !important; font-family: "DM Sans", sans-serif; line-height: 20px; letter-spacing: .96px; }
 .hb-hold__time { flex: none; min-width: 2.9em; font: 800 25px/25px Poppins, sans-serif !important; font-variant-numeric: tabular-nums; letter-spacing: -.25px !important; color: #d92d27 !important; }
 .hb-hold__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .hb-hold__title { display: block; font: 800 13.5px/16.2px "DM Sans", sans-serif !important; letter-spacing: .96px; color: #17161a !important; }
@@ -43,9 +43,9 @@ cart-drawer .cart-item__details dl { margin: 0; padding: 0; }
 cart-drawer .cart-item__details .product-option { margin: 0; font: 400 14px/21px "DM Sans", sans-serif; letter-spacing: .96px; color: #50514f; }
 cart-drawer .cart-drawer__discounts { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
 cart-drawer .cart-drawer__discounts .badge { display: flex; align-items: center; gap: 3.2px; height: 16px; padding: 0 4px; border: 1px solid transparent; border-radius: 6px; background: rgba(80, 81, 79, .08); box-shadow: 1px 1px 3px rgba(0, 0, 0, .05); color: rgba(80, 81, 79, .9); font: 700 8px/14px "DM Sans", sans-serif; letter-spacing: 1px; text-align: center; }
-cart-drawer .cart-drawer-item__cart-remove-button { display: flex; flex: none; width: 20px; height: 20px; }
-cart-drawer .cart-drawer-item__cart-remove-button button { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 8px; background: none; color: #50514f; box-shadow: none; cursor: pointer; }
-cart-drawer .cart-drawer-item__cart-remove-button svg { width: 14px; height: 14px; }
+cart-drawer .cart-drawer-item__cart-remove-button { display: flex !important; flex: none; align-items: center; justify-content: center; width: 20px; height: 20px; min-width: 20px; margin: 0 !important; padding: 0; visibility: visible; opacity: 1; }
+cart-drawer .cart-drawer-item__cart-remove-button button { display: flex !important; min-width: 20px !important; min-height: 20px !important; margin: 0 !important; align-items: center; justify-content: center; width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 8px; background: none; color: #50514f; box-shadow: none; cursor: pointer; }
+cart-drawer .cart-drawer-item__cart-remove-button svg { display: block; width: 16px; height: 16px; }
 cart-drawer .cart-drawer-item__quantity-and-prices { display: flex; align-items: center; justify-content: space-between; margin: 5px 0 0; }
 cart-drawer .cart-item__quantity { display: block; margin: 0; }
 cart-drawer .cart-item__quantity-wrapper { display: block; }
