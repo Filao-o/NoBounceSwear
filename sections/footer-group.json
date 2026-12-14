@@ -20,12 +20,12 @@
             "heading": "Quick links",
             "link_1_text": "Track Your Order",
             "link_1_url": "/apps/17TRACK",
-            "link_2_text": "",
-            "link_2_url": "",
+            "link_2_text": "Free Size Swap",
+            "link_2_url": "/pages/swap-your-size",
             "link_3_text": "Contact",
             "link_3_url": "/pages/contact",
-            "link_4_text": "",
-            "link_4_url": "",
+            "link_4_text": "Sizing",
+            "link_4_url": "/pages/sizing",
             "link_5_text": "",
             "link_5_url": "",
             "link_6_text": "",
@@ -42,10 +42,10 @@
             "link_2_url": "/pages/privacy-policy",
             "link_3_text": "Shipping Policy",
             "link_3_url": "/pages/shipping-policy",
-            "link_4_text": "Refund Policy",
-            "link_4_url": "/pages/refund-policy",
-            "link_5_text": "",
-            "link_5_url": ""
+            "link_4_text": "Returns & Exchange",
+            "link_4_url": "/pages/swap-your-size",
+            "link_5_text": "Refund Policy",
+            "link_5_url": "/pages/refund-policy"
           }
         }
       },
