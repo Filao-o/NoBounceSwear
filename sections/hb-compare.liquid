@@ -31,6 +31,8 @@
   .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-cta svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-scroll { min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 25px 0 25px 16px; margin: 0 -16px; }
   .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-scroll::-webkit-scrollbar { display: none; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-bar { display: block; position: relative; width: 45%; max-width: 200px; height: 4px; margin: 0 auto; border-radius: 999px; background: #e3e3e0; }
+  .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-thumb { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 999px; background: #323031; transform-origin: left center; transform: scaleX(.3); }
   .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-table { display: flex; flex-wrap: nowrap; max-width: fit-content; margin: 0 auto; }
   .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-table::after { content: ""; flex: none; width: 16px; }
   .hb-ct-{{ sid }}.hb-ct-{{ sid }} .hb-col { position: relative; flex-shrink: 0; width: 110px; }
@@ -120,9 +122,27 @@
           {%- endfor -%}
         </div>
       </div>
+      <div class="hb-bar" data-hb-bar><span class="hb-thumb"></span></div>
     </div>
   </div>
 </section>
+<script>
+  (function () {
+    var root = document.querySelector('.hb-ct-{{ sid }}');
+    if (!root) return;
+    var grid = root.querySelector('.hb-scroll'), bar = root.querySelector('[data-hb-bar]'), thumb = root.querySelector('.hb-thumb');
+    if (!grid || !bar) return;
+    function upd() {
+      var max = grid.scrollWidth - grid.clientWidth;
+      if (max <= 2) { bar.style.display = 'none'; return; }
+      bar.style.display = 'block';
+      var ratio = grid.clientWidth / grid.scrollWidth;
+      thumb.style.transform = 'scaleX(' + ratio + ')';
+      thumb.style.left = ((grid.scrollLeft / max) * (1 - ratio) * 100) + '%';
+    }
+    grid.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+  })();
+</script>
 
 {% schema %}
 {

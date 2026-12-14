@@ -47,27 +47,13 @@
             "link_5_text": "",
             "link_5_url": ""
           }
-        },
-        "col_3": {
-          "type": "column",
-          "settings": {
-            "heading": "Company",
-            "link_1_text": "",
-            "link_1_url": "",
-            "link_2_text": "Get in Touch",
-            "link_2_url": "/pages/contact"
-          }
         }
       },
       "block_order": [
         "col_1",
-        "col_2",
-        "col_3"
+        "col_2"
       ],
-      "settings": {
-        "facebook_url": "https://www.facebook.com/",
-        "instagram_url": "https://www.instagram.com/"
-      }
+      "settings": {}
     }
   },
   "order": [

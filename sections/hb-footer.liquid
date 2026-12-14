@@ -70,9 +70,6 @@
           <div class="hb-field">
             <label class="hb-vh" for="{{ nl_id }}-email">{{ s.newsletter_placeholder | escape }}</label>
             <input id="{{ nl_id }}-email" type="email" name="contact[email]" placeholder="{{ s.newsletter_placeholder | escape }}" autocomplete="email" required value="{{ form.email }}">
-            <button type="submit" class="disable-global-button-styling" aria-label="{{ s.newsletter_button_label | escape }}">
-              <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5"/></svg>
-            </button>
           </div>
           {%- if form.posted_successfully? -%}<p class="hb-msg">{{ s.newsletter_success | escape }}</p>{%- endif -%}
           {%- if form.errors -%}<p class="hb-msg">{{ form.errors.messages['email'] | default: 'Error' | escape }}</p>{%- endif -%}

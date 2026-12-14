@@ -75,12 +75,18 @@
     if (!root) return;
     var dots = root.querySelectorAll('.hb-dot');
     function closeAll() { dots.forEach(function (d) { d.setAttribute('aria-expanded', 'false'); var p = root.querySelector('#' + d.getAttribute('aria-controls')); if (p) p.classList.remove('is-open'); }); }
+    function place(p, d) {
+      var par = p.offsetParent; if (!par) return;
+      var pw = par.clientWidth, w = p.offsetWidth, cx = d.offsetLeft + d.offsetWidth / 2;
+      var left = Math.max(8, Math.min(cx - w / 2, pw - w - 8));
+      p.style.left = left + 'px'; p.style.transform = 'translate(0, 14px)';
+    }
     dots.forEach(function (d) {
       d.addEventListener('click', function (e) {
         e.stopPropagation();
         var open = d.getAttribute('aria-expanded') === 'true';
         closeAll();
-        if (!open) { d.setAttribute('aria-expanded', 'true'); var p = root.querySelector('#' + d.getAttribute('aria-controls')); if (p) p.classList.add('is-open'); }
+        if (!open) { d.setAttribute('aria-expanded', 'true'); var p = root.querySelector('#' + d.getAttribute('aria-controls')); if (p) { p.classList.add('is-open'); place(p, d); } }
       });
     });
     document.addEventListener('click', closeAll);

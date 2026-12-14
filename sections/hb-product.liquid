@@ -63,12 +63,12 @@
 
   /* ---------- info column ---------- */
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-info { padding-top: 14px; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-rating { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--mute); letter-spacing: .3px; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-sq { display: flex; gap: 2px; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-sq i { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; background: #00b67a; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-sq svg { width: 12px; height: 12px; fill: #fff; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-faces { display: flex; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-faces img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-left: -7px; background: #ddd; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-rating { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: .55em; font-size: min(14px, 3.55vw); white-space: nowrap; color: var(--mute); letter-spacing: .3px; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-sq { display: flex; flex: none; gap: .14em; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-sq i { display: inline-flex; align-items: center; justify-content: center; width: 1.21em; height: 1.21em; background: #00b67a; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-sq svg { width: .86em; height: .86em; fill: #fff; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-faces { display: flex; flex: none; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-faces img { width: 1.85em; height: 1.85em; border-radius: 50%; object-fit: cover; border: .14em solid #fff; margin-left: -.5em; background: #ddd; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-faces img:first-child { margin-left: 0; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} h1 { margin: 10px 0 0; font: 400 30px/1.25 Poppins, sans-serif; font-weight: 400 !important; font-family: Poppins, sans-serif !important; letter-spacing: .5px; color: var(--title, #17161a) !important; -webkit-text-fill-color: currentColor; text-transform: none; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-rot { display: inline-grid; overflow: hidden; vertical-align: bottom; transition: width .42s cubic-bezier(.2,.8,.2,1); color: var(--wordc); }
