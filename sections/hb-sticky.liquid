@@ -75,7 +75,7 @@
     btn.textContent = (!topSize || chosen || mix) ? L2 : L1;
     if (o) {
       var ot = o.querySelector('.hb-o-title');
-      if (ot) { var tn = ''; Array.prototype.forEach.call(ot.childNodes, function (n) { if (n.nodeType === 3) tn += n.textContent; }); tn = tn.trim(); if (tn) bar.querySelector('.nm').textContent = tn; }
+      if (ot) { var tn = ''; Array.prototype.forEach.call(ot.childNodes, function (n) { if (n.nodeType === 3) tn += n.textContent; }); tn = tn.split('+')[0].trim(); if (tn) bar.querySelector('.nm').textContent = tn; }
       var t = o.querySelector('.hb-each b'), c = o.querySelector('.hb-each s'), p = bar.querySelector('[data-p]'), cs = bar.querySelector('[data-c]');
       if (t) {
         p.textContent = t.textContent.trim();
