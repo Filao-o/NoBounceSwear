@@ -26,6 +26,8 @@
   .trk-top { text-align: center; padding: 24px 20px 0; font-family: "DM Sans", sans-serif; }
   .trk-top h1 { margin: 0 0 10px; font: 500 28px/1.2 Poppins, sans-serif; color: #17161a !important; text-transform: none; letter-spacing: .3px; }
   .trk-top p { margin: 0 auto; max-width: 340px; font-size: 13px; line-height: 1.7; color: #50514f !important; letter-spacing: .2px; }
+  [data-trk-btn] { background: #d1e357 !important; background-color: #d1e357 !important; background-image: none !important; color: #17161a !important; border-color: #17161a !important; box-shadow: none !important; }
+  [data-trk-btn] * { color: #17161a !important; background: transparent !important; }
   .trk-lbl { display: block; margin: 0 0 6px; font: 500 12px/1.2 "DM Sans", sans-serif; letter-spacing: .3px; color: #17161a; }
 </style>
 <div class="trk-top" id="trk-top">
@@ -86,6 +88,22 @@
             var pe = pn.parentElement; while (pe.parentElement && pe.parentElement.textContent.trim() === pe.textContent.trim() && pe.parentElement !== main) pe = pe.parentElement;
             important(pe, { 'display': 'none' });
           }
+        }
+        // paint every coloured layer of the button green (the orange can sit on a wrapper or an inner element)
+        var tw2 = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), t2;
+        while ((t2 = tw2.nextNode())) {
+          if (!/^(suivre|track)$/i.test(t2.nodeValue.trim())) continue;
+          var q = t2.parentElement;
+          if (!q || /^(SCRIPT|STYLE|LABEL)$/.test(q.tagName) || q.closest('.trk-top,.trk-help')) continue;
+          while (q && q !== main && !q.querySelector('input')) {
+            var bgc = getComputedStyle(q).backgroundColor;
+            if (bgc !== 'rgba(0, 0, 0, 0)' && bgc !== 'transparent') {
+              q.setAttribute('data-trk-btn', '1');
+              important(q, { 'border': '1.5px solid #17161a', 'border-radius': '999px' });
+            }
+            q = q.parentElement;
+          }
+          break;
         }
         if (btn) {
           important(btn, { 'background': '#d1e357', 'background-color': '#d1e357', 'background-image': 'none', 'color': '#17161a', 'border': '1.5px solid #17161a', 'border-radius': '999px', 'height': '40px', 'min-height': '40px', 'box-shadow': 'none', 'font-weight': '700', 'letter-spacing': '1px', 'text-transform': 'uppercase', 'font-size': '13px' });
