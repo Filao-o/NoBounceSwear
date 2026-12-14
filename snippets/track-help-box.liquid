@@ -26,7 +26,7 @@
   .trk-top { text-align: center; padding: 24px 20px 0; font-family: "DM Sans", sans-serif; }
   .trk-top h1 { margin: 0 0 10px; font: 500 28px/1.2 Poppins, sans-serif; color: #17161a !important; text-transform: none; letter-spacing: .3px; }
   .trk-top p { margin: 0 auto; max-width: 340px; font-size: 13px; line-height: 1.7; color: #50514f !important; letter-spacing: .2px; }
-  [data-trk-btn] { background: #d1e357 !important; background-color: #d1e357 !important; background-image: none !important; color: #17161a !important; border-color: #17161a !important; box-shadow: none !important; }
+  button.ant-btn[data-trk-btn][data-trk-btn][data-trk-btn], [data-trk-btn] { background: #d1e357 !important; background-color: #d1e357 !important; background-image: none !important; color: #17161a !important; border-color: #17161a !important; box-shadow: none !important; }
   [data-trk-btn] * { color: #17161a !important; background: transparent !important; }
   .trk-lbl { display: block; margin: 0 0 6px; font: 500 12px/1.2 "DM Sans", sans-serif; letter-spacing: .3px; color: #17161a; }
 </style>
@@ -99,7 +99,9 @@
             var bgc = getComputedStyle(q).backgroundColor;
             if (bgc !== 'rgba(0, 0, 0, 0)' && bgc !== 'transparent') {
               q.setAttribute('data-trk-btn', '1');
-              important(q, { 'border': '1.5px solid #17161a', 'border-radius': '999px' });
+              important(q, { 'background': '#d1e357', 'background-color': '#d1e357', 'background-image': 'none', 'color': '#17161a', 'border': '1.5px solid #17161a', 'border-radius': '999px', 'box-shadow': 'none', 'font-weight': '700', 'letter-spacing': '1px', 'text-transform': 'uppercase' });
+              q.querySelectorAll('*').forEach(function (c) { important(c, { 'color': '#17161a' }); });
+              window.__trkBtnDone = true;
             }
             q = q.parentElement;
           }
@@ -142,6 +144,10 @@
     } finally { busy = false; }
   }
   var tmr; new MutationObserver(function () { clearTimeout(tmr); tmr = setTimeout(restyle, 150); }).observe(main, { childList: true, subtree: true });
-  restyle(); setTimeout(restyle, 800); setTimeout(restyle, 2000);
+  function reveal() { main.classList.add('trk-ready'); }
+  restyle(); if (window.__trkBtnDone) reveal();
+  var poll = setInterval(function () { restyle(); if (window.__trkBtnDone) { reveal(); clearInterval(poll); } }, 100);
+  setTimeout(function () { reveal(); clearInterval(poll); }, 2500);
+  setTimeout(restyle, 800); setTimeout(restyle, 2000);
 })();
 </script>

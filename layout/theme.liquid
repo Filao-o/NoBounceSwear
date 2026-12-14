@@ -439,8 +439,9 @@
     {%- endunless -%}
 
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
-      {{ content_for_layout }}
       {%- assign trk_path = request.path | downcase -%}
+      {%- if trk_path contains '/apps/17track' -%}<style>#MainContent:not(.trk-ready) > * { visibility: hidden !important; }</style>{%- endif -%}
+      {{ content_for_layout }}
       {%- if trk_path contains '/apps/17track' -%}{% render 'track-help-box' %}{%- endif -%}
     </main>
 
