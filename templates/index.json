@@ -268,21 +268,21 @@
           "type": "tier",
           "settings": {
             "title": "4 bands + free liner",
-            "subtitle": "Description provisoire",
-            "price": "$00",
-            "price_note": "a band · $00",
+            "subtitle": "One per bra, one in the gym bag, one in the wash.",
+            "price": "$118",
+            "price_note": "a band · $29.50",
             "link": "",
             "popular": true,
-            "badge": "Most popular"
+            "badge": "Christmas Sale • BUY 2 GET 4"
           }
         },
         "tier_2": {
           "type": "tier",
           "settings": {
             "title": "2 bands",
-            "subtitle": "Description provisoire",
-            "price": "$00",
-            "price_note": "a band · $00",
+            "subtitle": "SAVE $13 + FREE SHIPPING",
+            "price": "$105",
+            "price_note": "a band · $52.50",
             "link": "",
             "popular": false,
             "badge": "Most popular"
@@ -292,8 +292,8 @@
           "type": "tier",
           "settings": {
             "title": "1 band",
-            "subtitle": "Description provisoire",
-            "price": "$00",
+            "subtitle": "TRY IT ON RUN",
+            "price": "$59",
             "price_note": "",
             "link": "",
             "popular": false,
