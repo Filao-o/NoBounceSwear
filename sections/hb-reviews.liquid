@@ -331,6 +331,14 @@
   }
   // reviews with photos or videos first, original order kept inside each group
   function hasMedia(r) { var m = media(r); return (m.img.length || m.vid.length) ? 1 : 0; }
+  // priority: 1 video, 2 image, 3 five-star with text, 4 other five-star, 5 below five stars
+  function rank(r) {
+    var m = media(r);
+    if (m.vid.length) return 1;
+    if (m.img.length) return 2;
+    if ((Number(r.stars) || 5) >= 5) return String(r.text || '').trim() && !/^review submitted without comment/i.test(String(r.text).trim()) ? 3 : 4;
+    return 5;
+  }
   function matches(r, f) {
     if (f === 'photos') { var mm = media(r); return mm.img.length > 0 && mm.vid.length === 0; }
     if (f === 'videos') return media(r).vid.length > 0;
@@ -354,7 +362,7 @@
   }
   function load(list) {
     full = (list || []).map(function (r, i) { return { r: r, i: i }; })
-      .sort(function (a, b) { return (hasMedia(b.r) - hasMedia(a.r)) || (a.i - b.i); })
+      .sort(function (a, b) { return (rank(a.r) - rank(b.r)) || (a.i - b.i); })
       .map(function (x) { return x.r; });
     if (hideEmpty && filter !== 'all' && !full.some(function (r) { return matches(r, filter); })) filter = 'all';
     paintFilters();
