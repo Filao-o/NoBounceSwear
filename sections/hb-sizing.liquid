@@ -1,128 +1,198 @@
 {%- liquid
   assign s = section.settings
   assign sid = section.id
+  assign hero_url = 'hb-sz-hero.jpg' | asset_url
+  if s.hero_image
+    assign hero_url = s.hero_image | image_url: width: 2000
+  endif
+  assign tape_url = 'hb-sz-tape.jpg' | asset_url
+  if s.find_img
+    assign tape_url = s.find_img | image_url: width: 760
+  endif
+  assign chart_url = 'hb-sz-chart.jpg' | asset_url
+  if s.chart_img
+    assign chart_url = s.chart_img | image_url: width: 1100
+  endif
+  assign photo_url = 'hb-sz-photo.jpg' | asset_url
+  if s.dark_img
+    assign photo_url = s.dark_img | image_url: width: 1000
+  endif
+  assign shop_url = s.hero_url | default: '/products/nobounce'
 -%}
 {% render 'hb-fonts' %}
 <style>
-  .hbz-{{ sid }}, .hbz-{{ sid }} * { box-sizing: border-box; }
-  .hbz-{{ sid }} { font-family: "DM Sans", sans-serif; color: #50514f; letter-spacing: .4px; line-height: 1.6; }
-  .hbz-{{ sid }} h1, .hbz-{{ sid }} h2, .hbz-{{ sid }} h3, .hbz-{{ sid }} p { margin: 0; }
-  .hbz-{{ sid }} .pop { font-family: Poppins, sans-serif; }
-  .hbz-{{ sid }} mark { background: {{ s.hl }}; color: #17161a; padding: 0 .2em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  .hbz-{{ sid }} .eb { display: block; margin-bottom: 14px; font: 700 11px/1 "DM Sans", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: {{ s.accent }}; }
-  .hbz-{{ sid }} .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-  /* hero */
-  .hbz-{{ sid }} .hero { position: relative; display: flex; align-items: center; min-height: 460px; padding: 60px 0; color: #fff; background: #1b1a1c center / cover no-repeat; }
-  .hbz-{{ sid }} .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.25)); }
-  .hbz-{{ sid }} .hero .wrap { position: relative; width: 100%; }
-  .hbz-{{ sid }} .hero h1 { max-width: 460px; font: 400 40px/1.15 Poppins, sans-serif; letter-spacing: .5px; color: #fff; }
-  .hbz-{{ sid }} .hero h1 mark { display: inline-block; margin-top: 6px; font-weight: 600; padding: 2px 14px; }
-  .hbz-{{ sid }} .hero .sub { margin-top: 16px; font-size: 13px; color: #fff; opacity: .95; }
-  .hbz-{{ sid }} .hero .btn { display: inline-block; margin-top: 14px; padding: 13px 26px; border-radius: 8px; background: #fff; color: #17161a; font: 700 13px/1 "DM Sans", sans-serif; letter-spacing: 1px; text-decoration: none; }
-  .hbz-{{ sid }} .hero .rate { margin-top: 18px; font-size: 13px; color: #fff; }
-  .hbz-{{ sid }} .hero .rate i { color: #f5c518; font-style: normal; letter-spacing: 2px; margin-right: 6px; }
-  /* intro */
-  .hbz-{{ sid }} .intro { padding: 60px 0 50px; text-align: center; background: #fff; }
-  .hbz-{{ sid }} .intro h2 { font: 400 32px/1.2 Poppins, sans-serif; color: #50514f; letter-spacing: .5px; }
-  .hbz-{{ sid }} .intro p { max-width: 1000px; margin: 18px auto 0; font-size: 14px; }
-  .hbz-{{ sid }} .intro strong { color: #17161a; }
-  /* finder */
-  .hbz-{{ sid }} .find { padding: 54px 0 60px; text-align: center; background: #f4f6f5; }
-  .hbz-{{ sid }} .find h2 { font: 700 32px/1.2 Poppins, sans-serif; letter-spacing: -.5px; color: #17161a; }
-  .hbz-{{ sid }} .find .lead { max-width: 340px; margin: 14px auto 28px; font-size: 14px; }
-  .hbz-{{ sid }} .card { max-width: 440px; margin: 0 auto; padding: 14px 16px 18px; border: 1px solid #ebebeb; border-radius: 16px; background: #fff; text-align: left; box-shadow: 0 2px 8px rgba(0,0,0,.03); }
-  .hbz-{{ sid }} .card label { display: block; margin-bottom: 6px; font: 700 11px/1.4 "DM Sans", sans-serif; letter-spacing: .5px; color: #17161a; }
-  .hbz-{{ sid }} .row { display: flex; gap: 8px; }
-  .hbz-{{ sid }} .row input { flex: 1; min-width: 0; height: 42px; padding: 0 14px; border: 1px solid #e3e3e3; border-radius: 8px; font: 400 13px "DM Sans", sans-serif; color: #17161a; background: #fff; }
-  .hbz-{{ sid }} .row button { height: 42px; padding: 0 16px; border: 0; border-radius: 8px; background: #2f2d2e; color: #fff; font: 700 12px "DM Sans", sans-serif; letter-spacing: .5px; cursor: pointer; white-space: nowrap; }
-  .hbz-{{ sid }} .hint { margin-top: 8px; font-size: 10.5px; }
-  .hbz-{{ sid }} .res { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: #f4f6f5; font-size: 13px; color: #17161a; }
+  .hbz-{{ sid }}, .hbz-{{ sid }} *, .hbz-{{ sid }} *::before, .hbz-{{ sid }} *::after { box-sizing: border-box; }
+  .hbz-{{ sid }} { --ink: #323031; --tx: rgba(80,81,79,.9); --hl: {{ s.hl }}; --acc: {{ s.accent }}; font-family: "DM Sans", sans-serif; font-size: 16px; line-height: 1.8; letter-spacing: .06em; color: var(--tx); }
+  .hbz-{{ sid }} h1, .hbz-{{ sid }} h2, .hbz-{{ sid }} p, .hbz-{{ sid }} ul { margin: 0; padding: 0; }
+  .hbz-{{ sid }} .pop { font-family: Poppins, sans-serif !important; }
+  .hbz-{{ sid }} .btn { display: inline-flex; align-items: center; justify-content: center; height: 49px; padding: 0 30px; border-radius: 8px; font: 700 16px/1.2 "DM Sans", sans-serif; letter-spacing: 1px; text-decoration: none; text-transform: none; }
+  .hbz-{{ sid }} .eb { display: block; margin: 0 0 10px; font: 800 12px/1.8 "DM Sans", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
+
+  /* 1. banner */
+  .hbz-{{ sid }} .ban { position: relative; display: flex; align-items: center; min-height: 560px; background: #323031; overflow: hidden; }
+  .hbz-{{ sid }} .ban > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hbz-{{ sid }} .ban::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.18) 70%); }
+  .hbz-{{ sid }} .ban__c { position: relative; z-index: 2; width: 100%; max-width: 1400px; margin: 0 auto; padding: 50px; }
+  .hbz-{{ sid }} .ban__b { max-width: 680px; padding: 40px 35px; }
+  .hbz-{{ sid }} .ban h1 { font: 400 clamp(38px, 11.4vw, 55.25px)/1.23 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: .52px; color: #fff; }
+  .hbz-{{ sid }} .ban h1 strong { display: inline-block; margin: 0 .15em; padding: 0 .3em; font-weight: 700; color: #17161a; background: var(--hl); }
+  .hbz-{{ sid }} .ban .sub { margin: 15px 0 0; font-size: 14px; line-height: 1.8; color: rgba(255,255,255,.9); }
+  .hbz-{{ sid }} .ban .btn { margin-top: 9px; background: #fff; color: #000; }
+  .hbz-{{ sid }} .ban .rate { display: flex; align-items: center; gap: 8px; margin: 15px 0 0; font-size: 14.95px; line-height: 1.8; color: rgba(255,255,255,.9); }
+  .hbz-{{ sid }} .ban .rate i { font-style: normal; font-size: 16px; letter-spacing: 1px; color: #f5b301; }
+
+  /* 2. intro */
+  .hbz-{{ sid }} .intro { padding: 44px 0 40px; background: #fff; text-align: center; }
+  .hbz-{{ sid }} .intro .w { max-width: 1400px; margin: 0 auto; padding: 0 50px; }
+  .hbz-{{ sid }} .intro h2 { margin: 0 0 15px; font: 400 39px/1.3 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: .52px; color: #50514f; }
+  .hbz-{{ sid }} .intro p { margin: 0 0 14px; font-size: 14px; line-height: 1.8; }
+  .hbz-{{ sid }} .intro p + p { margin: 14px 0 0; }
+  .hbz-{{ sid }} .intro strong { font-weight: 700; }
+
+  /* 3. size finder */
+  .hbz-{{ sid }} .usz { padding: 56px 24px; background: #f4f6f5; }
+  .hbz-{{ sid }} .usz__w { max-width: 680px; margin: 0 auto; text-align: center; }
+  .hbz-{{ sid }} .usz h2 { font: 800 38px/1.22 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: -.03em; color: var(--ink); }
+  .hbz-{{ sid }} .usz h2 strong { display: inline; padding: 0 .16em; font-weight: 800; color: #17161a; background: linear-gradient(transparent 24%, var(--hl) 24%); }
+  .hbz-{{ sid }} .usz .lede { max-width: 472px; margin: 14px auto 0; font-size: 15px; line-height: 1.55; color: #50514f; }
+  .hbz-{{ sid }} .tool { margin: 22px 0 0; padding: 22px; border: 1px solid #e1e5e3; border-radius: 16px; background: #fff; text-align: left; }
+  .hbz-{{ sid }} .tool label { display: block; margin: 0 0 8px; font: 800 13px/1.8 "DM Sans", sans-serif; letter-spacing: .02em; color: var(--ink); }
+  .hbz-{{ sid }} .field { display: flex; gap: 8px; }
+  .hbz-{{ sid }} .field input { flex: 1; min-width: 0; height: 57px; padding: 13px 14px; border: 1px solid #e1e5e3; border-radius: 10px; background: #fff; color: var(--ink); font: 700 16px "DM Sans", sans-serif; letter-spacing: 0; }
+  .hbz-{{ sid }} .field button { flex: none; height: 57px; padding: 13px 20px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font: 800 15px/1.8 "DM Sans", sans-serif; letter-spacing: 0; cursor: pointer; }
+  .hbz-{{ sid }} .hint { margin: 9px 0 0; font-size: 13px; line-height: 1.45; color: #50514f; }
+  .hbz-{{ sid }} .res { display: none; margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: #f4f6f5; font-size: 14px; line-height: 1.5; color: var(--ink); }
   .hbz-{{ sid }} .res.on { display: block; }
-  .hbz-{{ sid }} .res b { font: 700 20px Poppins, sans-serif; }
-  .hbz-{{ sid }} .card img { display: block; width: 100%; max-width: 280px; height: auto; margin: 14px auto 0; }
-  .hbz-{{ sid }} .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 480px; margin: 22px auto 0; }
-  .hbz-{{ sid }} .chips span { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border: 1px solid #ebebeb; border-radius: 99px; background: #fff; font: 700 10.5px/1 "DM Sans", sans-serif; letter-spacing: .6px; color: #17161a; }
-  .hbz-{{ sid }} .chips span::before { content: "\2713"; color: #3b7a2a; font-size: 11px; }
-  .hbz-{{ sid }} .full { display: inline-block; margin-top: 22px; font: 700 10.5px "DM Sans", sans-serif; letter-spacing: .6px; color: #17161a; text-decoration: underline; text-underline-offset: 3px; }
-  .hbz-{{ sid }} .chart { display: block; max-width: 440px; width: 100%; height: auto; margin: 22px auto 0; }
-  /* dark */
-  .hbz-{{ sid }} .dark { padding: 70px 0; background: #302d2e; color: #cfd0ce; }
-  .hbz-{{ sid }} .dark .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; max-width: 1060px; }
-  .hbz-{{ sid }} .dark .ph { width: 100%; aspect-ratio: 4/5; border-radius: 16px; object-fit: cover; background: #444; }
-  .hbz-{{ sid }} .dark h2 { font: 700 34px/1.15 Poppins, sans-serif; letter-spacing: -.8px; color: #fff; }
-  .hbz-{{ sid }} .dark .lead { margin-top: 12px; font-size: 14px; color: #a9aaa8; }
-  .hbz-{{ sid }} .dark ul { list-style: none; margin: 22px 0 0; padding: 0; }
-  .hbz-{{ sid }} .dark li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.12); }
-  .hbz-{{ sid }} .dark li:last-child { border-bottom: 1px solid rgba(255,255,255,.12); }
-  .hbz-{{ sid }} .dark li .ic { flex: none; width: 18px; height: 18px; margin-top: 2px; border: 2px solid {{ s.hl }}; border-radius: 4px; }
-  .hbz-{{ sid }} .dark li b { display: block; font: 700 13px "DM Sans", sans-serif; color: #fff; }
-  .hbz-{{ sid }} .dark li span { display: block; font-size: 12px; color: #a9aaa8; }
-  .hbz-{{ sid }} .dark .quote { margin-top: 18px; padding-left: 12px; border-left: 3px solid {{ s.hl }}; font: 700 13px "DM Sans", sans-serif; color: #fff; }
-  .hbz-{{ sid }} .dark .btn { display: inline-block; margin-top: 18px; padding: 12px 20px; border-radius: 8px; background: {{ s.accent }}; color: #fff; font: 700 12px "DM Sans", sans-serif; letter-spacing: .5px; text-decoration: none; }
+  .hbz-{{ sid }} .res b { font: 800 20px Poppins, sans-serif; }
+  .hbz-{{ sid }} .tool img { display: block; width: 100%; max-width: min(100%, 280px); height: auto; margin: 16px auto 0; }
+  .hbz-{{ sid }} .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 0; }
+  .hbz-{{ sid }} .pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid #e1e5e3; border-radius: 999px; background: #fff; font: 700 13px/1.8 "DM Sans", sans-serif; letter-spacing: .06em; color: var(--ink); }
+  .hbz-{{ sid }} .pill::before { content: ""; flex: none; width: 15px; height: 15px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234e8a2e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .hbz-{{ sid }} details { margin: 16px 0 0; }
+  .hbz-{{ sid }} summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; font: 800 13px/1.8 "DM Sans", sans-serif; letter-spacing: .02em; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .hbz-{{ sid }} summary::-webkit-details-marker { display: none; }
+  .hbz-{{ sid }} .chart { margin: 14px 0 0; }
+  .hbz-{{ sid }} table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 0 0 1px rgba(80,81,79,.2); }
+  .hbz-{{ sid }} th { padding: 9px 10px; background: var(--ink); color: #fff; font: 800 11px/1.8 "DM Sans", sans-serif; letter-spacing: .07em; text-align: left; text-transform: uppercase; }
+  .hbz-{{ sid }} td { padding: 9px 10px; border-top: 1px solid rgba(80,81,79,.12); font: 400 13px/1.8 "DM Sans", sans-serif; letter-spacing: .06em; text-align: left; color: var(--tx); }
+  .hbz-{{ sid }} td:first-child { font-weight: 800; color: var(--ink); }
+  .hbz-{{ sid }} .measure { display: block; width: 100%; max-width: min(100%, 560px); height: auto; margin: 22px auto 0; }
+
+  /* 4. what changes */
+  .hbz-{{ sid }} .up { padding: 56px 24px; background: #323031; color: rgba(255,255,255,.72); }
+  .hbz-{{ sid }} .up__w { display: grid; grid-template-columns: minmax(0, 464px) minmax(0, 1fr); gap: 44px; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .hbz-{{ sid }} .up figure { margin: 0; border-radius: 16px; background: rgba(255,255,255,.16); overflow: hidden; }
+  .hbz-{{ sid }} .up figure img { display: block; width: 100%; height: auto; }
+  .hbz-{{ sid }} .up h2 { font: 800 42px/1.05 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: -.03em; color: #fff; }
+  .hbz-{{ sid }} .up h2 strong { font-weight: 900; }
+  .hbz-{{ sid }} .up .lede { margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.72); }
+  .hbz-{{ sid }} .items { margin: 22px 0 0; list-style: none; }
+  .hbz-{{ sid }} .item { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .hbz-{{ sid }} .item:last-child { border-bottom: 1px solid rgba(255,255,255,.14); }
+  .hbz-{{ sid }} .item .ico { width: 26px; height: 26px; margin-top: 1px; border: 2px solid var(--hl); border-radius: 7px; }
+  .hbz-{{ sid }} .item b { display: block; font: 800 16px/1.8 "DM Sans", sans-serif; letter-spacing: -.01em; color: #fff; }
+  .hbz-{{ sid }} .item span { display: block; margin: 3px 0 0; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.72); }
+  .hbz-{{ sid }} .closer { margin: 22px 0 0; padding-left: 14px; border-left: 3px solid var(--hl); font: 700 17px/1.35 "DM Sans", sans-serif; letter-spacing: -.01em; color: #fff; }
+  .hbz-{{ sid }} .up .btn { display: inline-block; height: auto; margin: 20px 0 0; padding: 14px 26px; border-radius: 10px; background: var(--acc); color: #fff; font: 800 15px/1.8 "DM Sans", sans-serif; letter-spacing: .01em; }
+
+  /* 5. closing */
+  .hbz-{{ sid }} .end { padding: 40px 0 56px; background: #f4f6f5; text-align: center; }
+  .hbz-{{ sid }} .end .w { max-width: 1400px; margin: 0 auto; padding: 0 50px; }
+  .hbz-{{ sid }} .end h2 { margin: 0 0 15px; font: 400 39px/1.3 Poppins, sans-serif; font-family: Poppins, sans-serif !important; letter-spacing: .52px; color: #50514f; }
+  .hbz-{{ sid }} .end p { margin: 0 0 15px; font-size: 14px; line-height: 1.8; }
+  .hbz-{{ sid }} .end .btn { margin-top: 9px; background: #50514f; color: #f4f6f5; }
+
   @media (max-width: 749px) {
-    .hbz-{{ sid }} .hero { min-height: 400px; padding: 40px 0; }
-    .hbz-{{ sid }} .hero h1 { font-size: 30px; }
-    .hbz-{{ sid }} .intro h2 { font-size: 26px; }
-    .hbz-{{ sid }} .find h2 { font-size: 26px; }
-    .hbz-{{ sid }} .dark .wrap { grid-template-columns: 1fr; gap: 28px; }
+    .hbz-{{ sid }} { font-size: 15px; }
+    .hbz-{{ sid }} .ban { min-height: 473px; }
+    .hbz-{{ sid }} .ban__c { padding: 0; }
+    .hbz-{{ sid }} .ban__b { max-width: none; padding: 40px 35px; text-align: center; }
+    .hbz-{{ sid }} .ban .rate { justify-content: center; font-size: 13px; }
+    .hbz-{{ sid }} .intro { padding: 33px 0 30px; }
+    .hbz-{{ sid }} .intro .w, .hbz-{{ sid }} .end .w { padding: 0 15px; }
+    .hbz-{{ sid }} .intro h2, .hbz-{{ sid }} .end h2 { font-size: 29.25px; }
+    .hbz-{{ sid }} .usz h2 { font-size: 27px; }
+    .hbz-{{ sid }} .tool { padding: 18px; }
+    .hbz-{{ sid }} .up__w { grid-template-columns: 1fr; gap: 28px; }
+    .hbz-{{ sid }} .up h2 { font-size: 32px; }
   }
 </style>
 
 <div class="hbz-{{ sid }}">
-  <section class="hero" style="{% if s.hero_image %}background-image:url({{ s.hero_image | image_url: width: 2000 }}){% endif %}">
-    <div class="wrap">
-      <h1>{{ s.hero_title }}<br><mark>{{ s.hero_hl }}</mark></h1>
+  <section class="ban">
+    <img src="{{ hero_url }}" alt="" width="1800" height="1000" fetchpriority="high">
+    <div class="ban__c"><div class="ban__b">
+      <h1>{{ s.hero_title }} <strong>{{ s.hero_hl }}</strong></h1>
       <p class="sub">{{ s.hero_sub }}</p>
-      {%- if s.hero_btn != blank -%}<a class="btn" href="{{ s.hero_url | default: '/products/nobounce' }}">{{ s.hero_btn }}</a>{%- endif -%}
-      {%- if s.hero_rate != blank -%}<p class="rate"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>{{ s.hero_rate }}</p>{%- endif -%}
-    </div>
+      {%- if s.hero_btn != blank -%}<a class="btn" href="{{ shop_url }}">{{ s.hero_btn }}</a>{%- endif -%}
+      {%- if s.hero_rate != blank -%}<p class="rate"><i aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</i><span>{{ s.hero_rate }}</span></p>{%- endif -%}
+    </div></div>
   </section>
 
-  <section class="intro"><div class="wrap">
+  <section class="intro"><div class="w">
     <h2>{{ s.intro_title }}</h2>
     <p>{{ s.intro_text }}</p>
     <p><strong>{{ s.intro_bold }}</strong> {{ s.intro_rest }}</p>
   </div></section>
 
-  <section class="find"><div class="wrap">
-    <span class="eb">{{ s.find_eyebrow }}</span>
-    <h2>{{ s.find_title }} <mark>{{ s.find_hl }}</mark></h2>
-    <p class="lead">{{ s.find_text }}</p>
-    <div class="card">
+  <section class="usz"><div class="usz__w">
+    <p class="eb">{{ s.find_eyebrow }}</p>
+    <h2>{{ s.find_title }} <strong>{{ s.find_hl }}</strong></h2>
+    <p class="lede">{{ s.find_text }}</p>
+    <div class="tool">
       <label for="hbz-in-{{ sid }}">{{ s.in_label }}</label>
-      <div class="row"><input id="hbz-in-{{ sid }}" type="number" inputmode="decimal" min="20" max="60" step="0.5" placeholder="{{ s.in_ph }}"><button type="button" data-go>{{ s.in_btn }}</button></div>
+      <div class="field"><input id="hbz-in-{{ sid }}" type="number" inputmode="decimal" min="20" max="60" step="0.5" placeholder="{{ s.in_ph }}"><button type="button" data-go>{{ s.in_btn }}</button></div>
       <p class="hint">{{ s.in_hint }}</p>
       <div class="res" data-res></div>
-      {%- if s.find_img -%}<img src="{{ s.find_img | image_url: width: 700 }}" alt="" loading="lazy" width="280">{%- endif -%}
+      <img src="{{ tape_url }}" alt="" loading="lazy" width="280" height="332">
     </div>
-    <div class="chips">
-      {%- for i in (1..3) -%}{%- assign k = 'chip' | append: i -%}{%- if s[k] != blank -%}<span>{{ s[k] }}</span>{%- endif -%}{%- endfor -%}
+    <div class="pills">
+      {%- for i in (1..3) -%}{%- assign k = 'chip' | append: i -%}{%- if s[k] != blank -%}<span class="pill">{{ s[k] }}</span>{%- endif -%}{%- endfor -%}
     </div>
-    {%- if s.chart_img -%}<a class="full" href="#hbz-chart-{{ sid }}">{{ s.chart_link }}</a>
-    <img class="chart" id="hbz-chart-{{ sid }}" src="{{ s.chart_img | image_url: width: 900 }}" alt="Size chart" loading="lazy">{%- endif -%}
+    <details>
+      <summary>{{ s.chart_link }}</summary>
+      <div class="chart"><table>
+        <thead><tr><th>Size</th><th>Underband</th><th>US cup (+20% stretch)</th></tr></thead>
+        <tbody>
+          <tr><td>XS</td><td>27-28 in</td><td>B-DDD</td></tr>
+          <tr><td>S</td><td>29-30 in</td><td>B-G</td></tr>
+          <tr><td>M</td><td>31-33 in</td><td>C-G</td></tr>
+          <tr><td>L</td><td>34-36 in</td><td>C-H</td></tr>
+          <tr><td>XL</td><td>37-40 in</td><td>D-J</td></tr>
+          <tr><td>XXL</td><td>41-44 in</td><td>D-J</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <img class="measure" src="{{ chart_url }}" alt="How to measure your underband" loading="lazy" width="560" height="560">
   </div></section>
 
-  <section class="dark"><div class="wrap">
-    {%- if s.dark_img -%}<img class="ph" src="{{ s.dark_img | image_url: width: 900 }}" alt="" loading="lazy">{%- else -%}<div class="ph"></div>{%- endif -%}
+  <section class="up"><div class="up__w">
+    <figure><img src="{{ photo_url }}" alt="" loading="lazy" width="464" height="580"></figure>
     <div>
-      <span class="eb">{{ s.dark_eyebrow }}</span>
-      <h2>{{ s.dark_title }}</h2>
-      <p class="lead">{{ s.dark_text }}</p>
-      <ul>
+      <p class="eb">{{ s.dark_eyebrow }}</p>
+      <h2>{{ s.dark_title }} <strong>{{ s.dark_title_b }}</strong></h2>
+      <p class="lede">{{ s.dark_text }}</p>
+      <ul class="items">
         {%- for b in section.blocks -%}
-          <li {{ b.shopify_attributes }}><span class="ic"></span><div><b>{{ b.settings.title }}</b><span>{{ b.settings.text }}</span></div></li>
+          <li class="item" {{ b.shopify_attributes }}><span class="ico"></span><div><b>{{ b.settings.title }}</b><span>{{ b.settings.text }}</span></div></li>
         {%- endfor -%}
       </ul>
-      {%- if s.dark_quote != blank -%}<p class="quote">{{ s.dark_quote }}</p>{%- endif -%}
-      {%- if s.dark_btn != blank -%}<a class="btn" href="{{ s.hero_url | default: '/products/nobounce' }}">{{ s.dark_btn }}</a>{%- endif -%}
+      {%- if s.dark_quote != blank -%}<p class="closer">{{ s.dark_quote }}</p>{%- endif -%}
+      {%- if s.dark_btn != blank -%}<a class="btn" href="{{ shop_url }}">{{ s.dark_btn }}</a>{%- endif -%}
     </div>
+  </div></section>
+
+  <section class="end"><div class="w">
+    <h2>{{ s.end_title }}</h2>
+    <p>{{ s.end_text }}</p>
+    {%- if s.end_btn != blank -%}<a class="btn" href="{{ shop_url }}">{{ s.end_btn }}</a>{%- endif -%}
   </div></section>
 </div>
 
 <script>
 (function(){
   var root=document.querySelector('.hbz-{{ sid }}');if(!root)return;
-  var inp=root.querySelector('input'),res=root.querySelector('[data-res]');
+  var inp=root.querySelector('.field input'),res=root.querySelector('[data-res]');
   var T=[[27,28,'XS'],[29,30,'S'],[31,33,'M'],[34,36,'L'],[37,40,'XL'],[41,44,'XXL']];
   var okT={{ s.res_ok | json }},bad={{ s.res_bad | json }};
   function go(){
@@ -143,14 +213,14 @@
   "tag": "div",
   "settings": [
     { "type": "color", "id": "hl", "label": "Highlight color", "default": "#d1e357" },
-    { "type": "color", "id": "accent", "label": "Accent color (eyebrows, button)", "default": "#ef5b53" },
+    { "type": "color", "id": "accent", "label": "Accent color (eyebrows, button)", "default": "#f25f5c" },
     { "type": "header", "content": "Hero" },
-    { "type": "image_picker", "id": "hero_image", "label": "Hero background image" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image (empty = default)" },
     { "type": "text", "id": "hero_title", "label": "Title", "default": "You were never buying" },
-    { "type": "text", "id": "hero_hl", "label": "Highlighted title line", "default": "the wrong size." },
+    { "type": "text", "id": "hero_hl", "label": "Highlighted words", "default": "the wrong size." },
     { "type": "text", "id": "hero_sub", "label": "Subtitle", "default": "Fitted. Sister-sized. Eighty dollars a bra. It still hurts on the third mile." },
     { "type": "text", "id": "hero_btn", "label": "Button text", "default": "Shop NoBounce" },
-    { "type": "url", "id": "hero_url", "label": "Button link" },
+    { "type": "url", "id": "hero_url", "label": "Button link (all buttons)" },
     { "type": "text", "id": "hero_rate", "label": "Rating line", "default": "4.7 from 2,615 women · free size exchanges" },
     { "type": "header", "content": "Intro" },
     { "type": "text", "id": "intro_title", "label": "Title", "default": "Tight hurts. Loose bounces." },
@@ -168,19 +238,24 @@
     { "type": "text", "id": "in_hint", "label": "Hint under input", "default": "Measure snugly, right under your bust. That is the only number that matters." },
     { "type": "text", "id": "res_ok", "label": "Result text ([size] = size)", "default": "Your size is [size]. Free size exchanges if it is not right." },
     { "type": "text", "id": "res_bad", "label": "Result if out of range", "default": "Please enter a measurement between 27 and 44 inches." },
-    { "type": "image_picker", "id": "find_img", "label": "Illustration in the card" },
-    { "type": "text", "id": "chip1", "label": "Chip 1", "default": "Adaptive cup, B through J" },
-    { "type": "text", "id": "chip2", "label": "Chip 2", "default": "Between sizes? Size down" },
-    { "type": "text", "id": "chip3", "label": "Chip 3", "default": "Free size exchanges" },
+    { "type": "image_picker", "id": "find_img", "label": "Illustration in the card (empty = default)" },
+    { "type": "text", "id": "chip1", "label": "Pill 1", "default": "Adaptive cup, B through J" },
+    { "type": "text", "id": "chip2", "label": "Pill 2", "default": "Between sizes? Size down" },
+    { "type": "text", "id": "chip3", "label": "Pill 3", "default": "Free size exchanges" },
     { "type": "text", "id": "chart_link", "label": "Chart link text", "default": "See the full chart" },
-    { "type": "image_picker", "id": "chart_img", "label": "Size chart image" },
-    { "type": "header", "content": "Dark band" },
-    { "type": "image_picker", "id": "dark_img", "label": "Photo" },
+    { "type": "image_picker", "id": "chart_img", "label": "How-to-measure image (empty = default)" },
+    { "type": "header", "content": "What changes" },
+    { "type": "image_picker", "id": "dark_img", "label": "Photo (empty = default)" },
     { "type": "text", "id": "dark_eyebrow", "label": "Eyebrow", "default": "What changes" },
-    { "type": "text", "id": "dark_title", "label": "Title", "default": "There is no cup to fit." },
+    { "type": "text", "id": "dark_title", "label": "Title", "default": "There is" },
+    { "type": "text", "id": "dark_title_b", "label": "Title (bolder part)", "default": "no cup to fit." },
     { "type": "textarea", "id": "dark_text", "label": "Text", "default": "A band that goes over the bra you already own, holding from above and below. Nothing crushes your ribs." },
-    { "type": "textarea", "id": "dark_quote", "label": "Quote", "default": "Nothing has to fit your bust. Nothing is holding it." },
-    { "type": "text", "id": "dark_btn", "label": "Button text", "default": "Shop NoBounce" }
+    { "type": "text", "id": "dark_quote", "label": "Quote", "default": "Nothing has to fit your bust. Nothing is holding it." },
+    { "type": "text", "id": "dark_btn", "label": "Button text", "default": "Shop NoBounce" },
+    { "type": "header", "content": "Closing" },
+    { "type": "text", "id": "end_title", "label": "Title", "default": "Sixty days to be wrong." },
+    { "type": "text", "id": "end_text", "label": "Text", "default": "Wear it. Run in it. Sweat in it. Wrong size, free exchange." },
+    { "type": "text", "id": "end_btn", "label": "Button text", "default": "Shop NoBounce" }
   ],
   "blocks": [
     {

@@ -41,7 +41,7 @@
       ],
       "settings": {
         "hl": "#d1e357",
-        "accent": "#ef5b53",
+        "accent": "#f25f5c",
         "hero_image": "shopify://shop_images/UnbouncedModel1.jpg",
         "hero_title": "You were never buying",
         "hero_hl": "the wrong size.",
@@ -71,10 +71,11 @@
         "chart_img": "shopify://shop_images/unbouncednewmeasurement_d0d1f82e-9c14-4f9f-bd4e-bd5ed855c80c.webp",
         "dark_img": "shopify://shop_images/055_ub-proof-carla-k_0595402c-dad6-4c14-b94c-eec5226b1bd0.jpg",
         "dark_eyebrow": "What changes",
-        "dark_title": "There is no cup to fit.",
+        "dark_title": "There is",
         "dark_text": "A band that goes over the bra you already own, holding from above and below. Nothing crushes your ribs.",
         "dark_quote": "Nothing has to fit your bust. Nothing is holding it.",
-        "dark_btn": "Shop NoBounce"
+        "dark_btn": "Shop NoBounce",
+        "dark_title_b": "no cup to fit."
       }
     }
   },
