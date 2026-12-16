@@ -552,7 +552,7 @@
         "text_bold": "We engineered it.",
         "image": "shopify://shop_images/exec-6c1d36c5-c8a5-415d-bf4b-4b101cc51d9c.webp",
         "callout_title": "The Two-Bra Hack",
-        "callout_text": "You've tried it. Bounce or suffocate. Unbounced is one band, over what you already own.",
+        "callout_text": "You've tried it. Bounce or suffocate. NoBounceSwear is one band, over what you already own.",
         "callout_x": 13,
         "callout_y": 9.5,
         "callout_line_y": 13.5,
@@ -830,7 +830,7 @@
           "type": "question",
           "settings": {
             "question": "Does it help prevent sagging?",
-            "answer": "Repeated high-impact bounce stretches the Cooper's ligaments — the connective tissue that holds breast shape — and that stretching is what most women experience as sagging over time.\n\nBy locking down bounce in every direction, Unbounced reduces the strain those ligaments take during workouts, helping protect long-term shape and structure.",
+            "answer": "Repeated high-impact bounce stretches the Cooper's ligaments — the connective tissue that holds breast shape — and that stretching is what most women experience as sagging over time.\n\nBy locking down bounce in every direction, NoBounceSwear reduces the strain those ligaments take during workouts, helping protect long-term shape and structure.",
             "rich_title": "",
             "rich_intro": "",
             "item_1_icon": "check",
@@ -851,7 +851,7 @@
           "type": "question",
           "settings": {
             "question": "Can I wear it while pregnant or breastfeeding?",
-            "answer": "Yes. Many customers wear Unbounced through pregnancy and nursing — it layers over a nursing bra without interfering with access, and the adjustable closure adapts as the body changes. Especially useful for nursing women returning to higher-impact movement.",
+            "answer": "Yes. Many customers wear NoBounceSwear through pregnancy and nursing — it layers over a nursing bra without interfering with access, and the adjustable closure adapts as the body changes. Especially useful for nursing women returning to higher-impact movement.",
             "rich_title": "",
             "rich_intro": "",
             "item_1_icon": "check",
@@ -872,7 +872,7 @@
           "type": "question",
           "settings": {
             "question": "Will this work with my bra?",
-            "answer": "Yes. Unbounced is designed to layer over what you already own — sports bra, regular bra, tank, or t-shirt. Most fuller-bust women wear it over a sports bra for maximum bounce control.",
+            "answer": "Yes. NoBounceSwear is designed to layer over what you already own — sports bra, regular bra, tank, or t-shirt. Most fuller-bust women wear it over a sports bra for maximum bounce control.",
             "rich_title": "",
             "rich_intro": "",
             "item_1_icon": "check",
@@ -1043,7 +1043,16 @@
     },
     "hb_sticky_01": {
       "type": "hb-sticky",
-      "settings": {}
+      "settings": {
+        "name": "NoBounce",
+        "rating_text": "4.9 | 1,422 reviews",
+        "select_label": "Size",
+        "button_label": "Choose your size",
+        "button_label_ready": "Add to cart",
+        "button_bg": "#1f201e",
+        "button_text": "#ffffff",
+        "star_color": "#f5b301"
+      }
     }
   },
   "order": [
