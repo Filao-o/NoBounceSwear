@@ -257,16 +257,32 @@
 
     <div class="hb-gal">
       <ul class="hb-slides" data-hb-slides>
+        {%- assign hb_first_id = product.media.first.id | append: '' -%}
+        {%- assign hb_vid = product.media | where: 'media_type', 'video' | first -%}
+        {%- assign hb_vid_id = hb_vid.id | append: '' -%}
+        {%- assign hb_order = hb_first_id -%}
+        {%- if hb_vid != blank and hb_vid_id != hb_first_id -%}{%- assign hb_order = hb_order | append: ',' | append: hb_vid_id -%}{%- endif -%}
         {%- for media in product.media -%}
-          <li class="hb-slide" id="hb-s-{{ sid }}-{{ forloop.index0 }}">
+          {%- assign mid = media.id | append: '' -%}
+          {%- if mid != hb_first_id and mid != hb_vid_id -%}{%- assign hb_order = hb_order | append: ',' | append: mid -%}{%- endif -%}
+        {%- endfor -%}
+        {%- assign hb_order_ids = hb_order | split: ',' -%}
+        {%- if product.media.size == 0 -%}{%- assign hb_order_ids = '' | split: ',' -%}{%- endif -%}
+        {%- for oid in hb_order_ids -%}
+          {%- for media in product.media -%}
+            {%- assign mid = media.id | append: '' -%}
+            {%- if mid == oid -%}
+          <li class="hb-slide" id="hb-s-{{ sid }}-{{ forloop.parentloop.index0 }}">
             {%- if media.media_type == 'image' -%}
               {{ media | image_url: width: 1200 | image_tag: loading: 'eager', widths: '600, 900, 1200', sizes: '(min-width: 750px) 630px, 100vw', alt: media.alt }}
             {%- elsif media.media_type == 'video' -%}
-              {{ media | video_tag: autoplay: false, loop: true, muted: true, controls: true, playsinline: true, preload: 'none', image_size: '1200x' }}
+              {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'auto', image_size: '1200x' }}
             {%- else -%}
               {{ media | media_tag }}
             {%- endif -%}
           </li>
+            {%- endif -%}
+          {%- endfor -%}
         {%- else -%}
           <li class="hb-slide">{{ 'product-1' | placeholder_svg_tag }}</li>
         {%- endfor -%}
@@ -276,8 +292,13 @@
       {%- endif -%}
       {%- if product.media.size > 1 -%}
         <div class="hb-thumbs" data-hb-thumbs>
-          {%- for media in product.media -%}
-            <button type="button" class="hb-thumb" aria-label="{{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}</button>
+          {%- for oid in hb_order_ids -%}
+            {%- for media in product.media -%}
+              {%- assign mid = media.id | append: '' -%}
+              {%- if mid == oid -%}
+            <button type="button" class="hb-thumb" aria-label="{{ forloop.parentloop.index }}"{% if forloop.parentloop.first %} aria-current="true"{% endif %}>{{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}</button>
+              {%- endif -%}
+            {%- endfor -%}
           {%- endfor -%}
         </div>
       {%- endif -%}
@@ -495,6 +516,13 @@
     var slides = $('[data-hb-slides]'), thumbs = $$('.hb-thumb');
     thumbs.forEach(function (t, i) { t.addEventListener('click', function () { var li = slides.children[i]; if (li) slides.scrollTo({ left: li.offsetLeft, behavior: 'smooth' }); }); });
     if (slides) slides.addEventListener('scroll', function () { var i = 0, best = 1e9; Array.prototype.forEach.call(slides.children, function (c, k) { var d = Math.abs(c.offsetLeft - slides.offsetLeft - slides.scrollLeft - (parseFloat(getComputedStyle(slides).scrollPaddingLeft) || 0)); if (d < best) { best = d; i = k; } }); thumbs.forEach(function (t, k) { t.setAttribute('aria-current', k === i ? 'true' : 'false'); }); }, { passive: true });
+
+    /* gallery video: loops automatically (muted), plays while visible */
+    if (slides) {
+      var gv = $$('video', slides);
+      gv.forEach(function (v) { v.muted = true; v.loop = true; v.setAttribute('playsinline', ''); var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); }; go(); v.addEventListener('loadeddata', go); });
+      if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); }, { threshold: 0.4 }); gv.forEach(function (v) { io.observe(v); }); }
+    }
 
     /* rotating word */
     var rot = $('[data-hb-rot]');
