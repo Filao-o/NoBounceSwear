@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Lato:wght@400;700;900&display=swap">
 <style>
-  .smr-{{ section.id }} { background: {{ section.settings.bg_color }}; color: #2b2b2b; font-family: Lato, sans-serif; padding: 40px 20px; }
+  .smr-{{ section.id }} { background: {{ section.settings.bg_color }}; color: #332f31; font-family: Lato, sans-serif; padding: 40px 20px; }
   .smr-{{ section.id }} .smr-wrap { max-width: 900px; margin: 0 auto; }
   .smr-{{ section.id }} .smr-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1f5fa8; padding-bottom: 8px; margin-bottom: 24px; }
   .smr-{{ section.id }} h2 { margin: 0; font: 900 24px Fraunces, serif; }
@@ -10,6 +10,7 @@
   .smr-{{ section.id }} .smr-stars { color: #f5b301; letter-spacing: 2px; }
   .smr-{{ section.id }} .smr-name { font-weight: 700; font-size: 13px; margin: 6px 0; }
   .smr-{{ section.id }} .smr-empty { opacity: .6; font-size: 14px; }
+  .smr-{{ section.id }} h2, .smr-{{ section.id }} p, .smr-{{ section.id }} .smr-name { color: #332f31 !important; }
 </style>
 <div class="smr-{{ section.id }}"><div class="smr-wrap">
   <div class="smr-head"><h2>{{ section.settings.title | escape }} <small>{{ section.blocks.size }}</small></h2>
