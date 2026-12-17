@@ -89,7 +89,8 @@
         {%- endif -%}
         <div class="smp-desc">{{ product.description }}</div>
 
-        {%- form 'product', product, id: 'smp-form-' | append: sid -%}
+        {%- assign form_id = 'smp-form-' | append: sid -%}
+        {%- form 'product', product, id: form_id -%}
           <input type="hidden" name="id" value="{{ cur.id }}">
           <script type="application/json" data-variants>[{% for v in product.variants %}{"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available | json }},"price":{{ v.price | money | json }},"compare":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}""{% endif %},"media":{{ v.featured_media.id | default: 0 }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
 
@@ -209,7 +210,7 @@
     { "type": "color", "id": "accent_color", "label": "Accent (selected state)", "default": "#a5d963" },
     { "type": "color", "id": "button_color", "label": "Add to cart button", "default": "#2b2b2b" },
     { "type": "header", "content": "Rating" },
-    { "type": "range", "id": "review_count", "label": "Review count (0 hides the rating)", "min": 0, "max": 500, "step": 1, "default": 0 },
+    { "type": "range", "id": "review_count", "label": "Review count (0 hides the rating)", "min": 0, "max": 100, "step": 1, "default": 0 },
     { "type": "header", "content": "Bundle selector" },
     { "type": "checkbox", "id": "show_bundle", "label": "Show Single / Bundle selector", "default": true },
     { "type": "text", "id": "bundle_question", "label": "Question", "default": "How many do you want?" },
