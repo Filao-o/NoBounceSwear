@@ -162,6 +162,10 @@
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up-t { flex: 1; min-width: 0; line-height: 1.3; letter-spacing: .02em; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up-t small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up-t select { display: block; max-width: 100%; margin-top: 6px; padding: 5px 8px; border: 1.5px solid rgba(23,22,26,.2); border-radius: 8px; background: #fff; color: var(--ink); font-size: 13px; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up--forced { border: 0; background: var(--soft); cursor: default; padding: 10px 12px; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up--forced .hb-up-t b { font-size: 14px; font-weight: 700; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up-s { display: block; margin-top: 2px; font-size: 12px; font-style: normal; font-weight: 500; line-height: 1.3; color: var(--mute); }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up--forced .hb-up-p { font-size: 14px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up-p { flex: none; font-weight: 700; letter-spacing: .02em; }
 
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-atc-wrap { position: relative; isolation: isolate; margin-top: 14px; padding: 3px; }
@@ -402,12 +406,13 @@
                   {%- assign up = o.upsell_product -%}
                   {%- assign up_v = up.selected_or_first_available_variant -%}
                   {%- if up.available and up_v -%}
-                    <div class="hb-up{% if o.upsell_default_on %} is-checked{% endif %}" data-hb-up data-variant="{{ up_v.id }}">
-                      <input type="checkbox" data-hb-up-check aria-label="{{ o.upsell_label | default: 'Add' | escape }} {{ up.title | escape }}"{% if o.upsell_default_on %} checked{% endif %}>
+                    <div class="hb-up{% if o.upsell_forced or o.upsell_default_on %} is-checked{% endif %}{% if o.upsell_forced %} hb-up--forced{% endif %}" data-hb-up{% if o.upsell_forced %} data-forced{% endif %} data-variant="{{ up_v.id }}">
+                      <input type="checkbox" data-hb-up-check aria-label="{{ o.upsell_label | default: 'Add' | escape }} {{ up.title | escape }}"{% if o.upsell_forced or o.upsell_default_on %} checked{% endif %}{% if o.upsell_forced %} hidden{% endif %}>
                       {%- if up.featured_image != blank -%}{{ up.featured_image | image_url: width: 96 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
                       <div class="hb-up-t">
                         <small>{{ o.upsell_label | default: 'Add' | escape }}</small>
-                        <b>{{ up.title | escape }}</b>
+                        <b>{{ o.upsell_title | default: up.title | escape }}</b>
+                        {%- if o.upsell_sub != blank -%}<em class="hb-up-s">{{ o.upsell_sub | escape }}</em>{%- endif -%}
                         {%- unless up.has_only_default_variant -%}
                           <select data-hb-up-variant aria-label="{{ up.title | escape }}">
                             {%- for v in up.variants -%}{%- if v.available -%}<option value="{{ v.id }}"{% if v.id == up_v.id %} selected{% endif %}>{{ v.title | escape }}</option>{%- endif -%}{%- endfor -%}
@@ -573,7 +578,8 @@
       if (upRowEl) {
         var upChk = $('[data-hb-up-check]', upRowEl);
         var upSync = function () { upRowEl.classList.toggle('is-checked', upChk.checked); };
-        upRowEl.addEventListener('click', function (e) { if (e.target === upChk || e.target.closest('select')) return; upChk.checked = !upChk.checked; upSync(); });
+        if (upRowEl.hasAttribute('data-forced')) { upChk.checked = true; upChk.addEventListener('click', function (e) { e.preventDefault(); }); }
+        else upRowEl.addEventListener('click', function (e) { if (e.target === upChk || e.target.closest('select')) return; upChk.checked = !upChk.checked; upSync(); });
         upChk.addEventListener('change', upSync);
         upSync();
       }
@@ -802,7 +808,10 @@
         { "type": "header", "content": "Upsell (optional product added with this offer)" },
         { "type": "checkbox", "id": "has_upsell", "label": "Offer an upsell with this bundle", "info": "Shows a checkbox so the customer can add the upsell product to the cart with the bundle.", "default": false },
         { "type": "product", "id": "upsell_product", "label": "Upsell product", "info": "Pick any product from your store. Only used when the box above is checked." },
-        { "type": "checkbox", "id": "upsell_default_on", "label": "Upsell checked by default", "default": false },
+        { "type": "checkbox", "id": "upsell_forced", "label": "Force the upsell (always added, no checkbox)", "default": true },
+        { "type": "text", "id": "upsell_title", "label": "Upsell title (empty = product name)" },
+        { "type": "text", "id": "upsell_sub", "label": "Upsell subtitle (optional)" },
+        { "type": "checkbox", "id": "upsell_default_on", "label": "Checked by default (only if not forced)", "default": false },
         { "type": "text", "id": "upsell_label", "label": "Upsell small label", "default": "Add" },
         { "type": "text", "id": "upsell_price", "label": "Upsell price text (optional, otherwise the product price)" },
         { "type": "header", "content": "Offer card" },
