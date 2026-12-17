@@ -1,34 +1,74 @@
 {%- assign sid = section.id -%}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Lato:wght@400;700;900&display=swap">
 <style>
-  .smd-{{ sid }} { background: {{ section.settings.bg_color }}; color: #332f31; font-family: Lato, sans-serif; padding: 64px 20px; text-align: center; }
-  .smd-{{ sid }} h2 { font: 900 clamp(28px, 4vw, 40px)/1.15 Fraunces, serif; margin: 0 0 26px; }
-  .smd-{{ sid }} .smd-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 36px; }
-  .smd-{{ sid }} .smd-tab { border: 2px solid #332f31; border-radius: 999px; background: transparent; padding: 9px 18px; font: 700 14px Lato, sans-serif; cursor: pointer; color: inherit; }
-  .smd-{{ sid }} .smd-tab[aria-selected="true"] { background: #ffe36e; }
-  .smd-{{ sid }} .smd-panel { display: none; max-width: 1000px; margin: 0 auto; grid-template-columns: minmax(0,1fr); gap: 24px; align-items: center; text-align: left; }
-  .smd-{{ sid }} .smd-panel.is-on { display: grid; }
-  .smd-{{ sid }} .smd-img { border: 2px solid #332f31; border-radius: 22px; overflow: hidden; background: #fff4; aspect-ratio: 4/5; }
+  .smd-{{ sid }} { --txt: {{ section.settings.text_color }}; background: {{ section.settings.bg_color }}; color: var(--txt); font-family: Lato, sans-serif; padding: 48px 0 64px; }
+  .smd-{{ sid }} *, .smd-{{ sid }} *::before, .smd-{{ sid }} *::after { box-sizing: border-box; }
+  .smd-{{ sid }} h2, .smd-{{ sid }} h3, .smd-{{ sid }} p, .smd-{{ sid }} .smd-tab { color: var(--txt) !important; }
+  .smd-{{ sid }} h2 { text-align: center; margin: 0 16px 28px; font: 900 clamp(28px, 4vw, 42px)/1.15 Fraunces, serif; text-transform: capitalize; }
+  .smd-{{ sid }} .smd-tabs { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 4px 16px 8px; margin-bottom: 28px; -webkit-overflow-scrolling: touch; }
+  .smd-{{ sid }} .smd-tabs::-webkit-scrollbar { display: none; }
+  .smd-{{ sid }} .smd-tab { flex: none; display: inline-flex; align-items: center; gap: 10px; border: 2px solid var(--txt); border-radius: 999px; background: transparent; padding: 10px 20px; font: 500 16px Lato, sans-serif; cursor: pointer; white-space: nowrap; transition: background .15s; }
+  .smd-{{ sid }} .smd-tab[aria-selected="true"] { background: #ffe875; }
+  .smd-{{ sid }} .smd-ico { flex: none; display: block; }
+  .smd-{{ sid }} .smd-panel { display: none; max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+  .smd-{{ sid }} .smd-panel.is-on { display: block; }
+  .smd-{{ sid }} .smd-img { border: 3px solid var(--txt); border-radius: 32px; overflow: hidden; background: #fff4; aspect-ratio: 1 / 1; margin-bottom: 24px; }
   .smd-{{ sid }} .smd-img img, .smd-{{ sid }} .smd-img svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .smd-{{ sid }} h3 { font: 900 17px/1.25 Fraunces, serif; margin: 0 0 6px; }
-  .smd-{{ sid }} .smd-col p { margin: 0 0 22px; font-size: 14px; }
-  .smd-{{ sid }} .smd-cta { display: inline-block; margin-top: 40px; background: #ffe36e; border: 2px solid #332f31; border-radius: 999px; padding: 13px 32px; font-weight: 900; text-transform: uppercase; color: #332f31; text-decoration: none; }
-  @media (min-width: 800px) { .smd-{{ sid }} .smd-panel.is-on { grid-template-columns: 1fr 1.1fr 1fr; } }
-  .smd-{{ sid }} h2, .smd-{{ sid }} h3, .smd-{{ sid }} p, .smd-{{ sid }} .smd-tab { color: #332f31 !important; }
+  .smd-{{ sid }} .smd-feat { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 22px; }
+  .smd-{{ sid }} .smd-fruit { flex: none; width: 56px; height: 56px; }
+  .smd-{{ sid }} .smd-fruit svg { width: 100%; height: 100%; display: block; }
+  .smd-{{ sid }} h3 { margin: 0 0 6px; font: 900 22px/1.2 Fraunces, serif; }
+  .smd-{{ sid }} .smd-feat p { margin: 0; font: 400 17px/1.55 Lato, sans-serif; }
+  .smd-{{ sid }} .smd-cta-wrap { text-align: center; margin-top: 32px; }
+  .smd-{{ sid }} .smd-cta { display: inline-block; background: #ffe875; border: 2px solid var(--txt); border-radius: 999px; box-shadow: 0 3px 0 0 var(--txt); padding: 16px 36px; font: 800 17px Lato, sans-serif; text-transform: uppercase; letter-spacing: .5px; color: var(--txt); text-decoration: none; }
+  @media (min-width: 900px) {
+    .smd-{{ sid }} .smd-tabs { justify-content: center; flex-wrap: wrap; overflow: visible; }
+    .smd-{{ sid }} .smd-panel.is-on { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 740px) minmax(0, 1fr); gap: 48px; align-items: stretch; padding: 0 32px; }
+    .smd-{{ sid }} .smd-img { margin: 0; aspect-ratio: 1 / 1; }
+    .smd-{{ sid }} .smd-left { display: flex; align-items: center; justify-content: flex-end; }
+    .smd-{{ sid }} .smd-right { display: flex; flex-direction: column; justify-content: space-between; padding: 0 0 24px; }
+    .smd-{{ sid }} .smd-feat { flex-direction: column; gap: 14px; max-width: 320px; margin: 0; }
+    .smd-{{ sid }} .smd-fruit { width: 84px; height: 84px; }
+    .smd-{{ sid }} h3 { font-size: 26px; }
+    .smd-{{ sid }} .smd-feat p { font-size: 18px; }
+    .smd-{{ sid }} .smd-mobile-list { display: none; }
+  }
+  @media (max-width: 899px) { .smd-{{ sid }} .smd-left, .smd-{{ sid }} .smd-right { display: none; } }
 </style>
+
+{%- capture fruit_1 -%}<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-30 32 32)"><path d="M5 22 H59 A27 27 0 0 1 5 22 Z" fill="#f47f7f" stroke="#8fb05a" stroke-width="4" stroke-linejoin="round"/><ellipse cx="22" cy="31" rx="2.2" ry="3.2" fill="#6b8a3f"/><ellipse cx="32" cy="38" rx="2.2" ry="3.2" fill="#6b8a3f"/><ellipse cx="42" cy="31" rx="2.2" ry="3.2" fill="#6b8a3f"/></g></svg>{%- endcapture -%}
+{%- capture fruit_2 -%}<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-30 32 32)"><path d="M5 22 H59 A27 27 0 0 1 5 22 Z" fill="#e3efc4" stroke="#a9c76b" stroke-width="4" stroke-linejoin="round"/><ellipse cx="22" cy="31" rx="2" ry="3" fill="#a9c76b"/><ellipse cx="32" cy="38" rx="2" ry="3" fill="#a9c76b"/><ellipse cx="42" cy="31" rx="2" ry="3" fill="#a9c76b"/></g></svg>{%- endcapture -%}
+{%- capture fruit_3 -%}<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-30 32 32)"><path d="M5 22 H59 A27 27 0 0 1 5 22 Z" fill="#f2745f" stroke="#8a5a3a" stroke-width="4" stroke-linejoin="round"/><path d="M32 24 V46 M14 26 L50 26 M19 34 L45 34" stroke="#fde3c8" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg>{%- endcapture -%}
+
 <div class="smd-{{ sid }}">
-  <h2>{{ section.settings.heading }}</h2>
+  <h2>{{ section.settings.heading | escape }}</h2>
   <div class="smd-tabs" role="tablist">
-    {%- for b in section.blocks -%}<button type="button" class="smd-tab" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-t="{{ forloop.index0 }}" {{ b.shopify_attributes }}>{{ b.settings.label | escape }}</button>{%- endfor -%}
+    {%- for b in section.blocks -%}
+      {%- assign lb = b.settings.label -%}
+      {%- assign sh = 0 -%}
+      {%- if lb contains '4"' -%}{%- assign sh = 14 -%}{%- elsif lb contains '3"' -%}{%- assign sh = 9 -%}{%- elsif lb contains 'In-Between' -%}{%- assign sh = 12 -%}{%- endif -%}
+      <button type="button" class="smd-tab" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-t="{{ forloop.index0 }}" {{ b.shopify_attributes }}>
+        <svg class="smd-ico" viewBox="0 0 60 26" width="40" height="18" aria-hidden="true">{%- if sh > 0 -%}{%- assign t = 16 | minus: sh -%}{%- assign t2 = t | plus: 2 -%}<path d="M3 22 L57 22 L57 18 Q44 18 36 16 Q34 {{ t2 }} 33 {{ t }} L27 {{ t }} Q26 {{ t2 }} 24 16 Q16 18 3 18 Z" fill="#f0ffde" stroke="#332f31" stroke-width="1.5" stroke-linejoin="round"/>{%- else -%}<rect x="3" y="14" width="54" height="7" rx="3.5" fill="#f0ffde" stroke="#332f31" stroke-width="1.5"/>{%- endif -%}</svg>
+        {{ lb | escape }}
+      </button>
+    {%- endfor -%}
   </div>
   {%- for b in section.blocks -%}
-    <div class="smd-panel{% if forloop.first %} is-on{% endif %}" data-p="{{ forloop.index0 }}">
-      <div class="smd-col"><h3>{{ b.settings.left_title | escape }}</h3><p>{{ b.settings.left_text | escape }}</p></div>
-      <div class="smd-img">{% if b.settings.image != blank %}{{ b.settings.image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}{{ 'lifestyle-1' | placeholder_svg_tag }}{% endif %}</div>
-      <div class="smd-col"><h3>{{ b.settings.right_title_1 | escape }}</h3><p>{{ b.settings.right_text_1 | escape }}</p><h3>{{ b.settings.right_title_2 | escape }}</h3><p>{{ b.settings.right_text_2 | escape }}</p></div>
+    <div class="smd-panel{% if forloop.first %} is-on{% endif %}" data-p="{{ forloop.index0 }}" role="tabpanel">
+      <div class="smd-left"><div class="smd-feat"><span class="smd-fruit">{{ fruit_1 }}</span><div><h3>{{ b.settings.f1_title | escape }}</h3><p>{{ b.settings.f1_text | escape }}</p></div></div></div>
+      <div class="smd-img">{% if b.settings.image != blank %}{{ b.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: b.settings.label }}{% else %}{{ 'lifestyle-1' | placeholder_svg_tag }}{% endif %}</div>
+      <div class="smd-right">
+        <div class="smd-feat"><span class="smd-fruit">{{ fruit_2 }}</span><div><h3>{{ b.settings.f2_title | escape }}</h3><p>{{ b.settings.f2_text | escape }}</p></div></div>
+        <div class="smd-feat"><span class="smd-fruit">{{ fruit_3 }}</span><div><h3>{{ b.settings.f3_title | escape }}</h3><p>{{ b.settings.f3_text | escape }}</p></div></div>
+      </div>
+      <div class="smd-mobile-list">
+        <div class="smd-feat"><span class="smd-fruit">{{ fruit_1 }}</span><div><h3>{{ b.settings.f1_title | escape }}</h3><p>{{ b.settings.f1_text | escape }}</p></div></div>
+        <div class="smd-feat"><span class="smd-fruit">{{ fruit_2 }}</span><div><h3>{{ b.settings.f2_title | escape }}</h3><p>{{ b.settings.f2_text | escape }}</p></div></div>
+        <div class="smd-feat"><span class="smd-fruit">{{ fruit_3 }}</span><div><h3>{{ b.settings.f3_title | escape }}</h3><p>{{ b.settings.f3_text | escape }}</p></div></div>
+      </div>
     </div>
   {%- endfor -%}
-  {%- if section.settings.cta_label != blank -%}<a class="smd-cta" href="{{ section.settings.cta_url | default: '#' }}">{{ section.settings.cta_label | escape }}</a>{%- endif -%}
+  {%- if section.settings.cta_label != blank -%}<div class="smd-cta-wrap"><a class="smd-cta" href="{{ section.settings.cta_url | default: '#' }}">{{ section.settings.cta_label | escape }}</a></div>{%- endif -%}
 </div>
 <script>
 (function () {
@@ -46,19 +86,20 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Designed for where sweat happens" },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop the solution" },
     { "type": "url", "id": "cta_url", "label": "Button link" },
-    { "type": "color", "id": "bg_color", "label": "Background", "default": "#a5d963" }
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#a5d963" },
+    { "type": "color", "id": "text_color", "label": "Text and borders", "default": "#332f31" }
   ],
   "blocks": [{ "type": "tab", "name": "Shape tab", "settings": [
-    { "type": "text", "id": "label", "label": "Tab label", "default": "The All-Around 3\"" },
+    { "type": "text", "id": "label", "label": "Tab label", "default": "The All-Around 4\"" },
     { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "text", "id": "left_title", "label": "Left title", "default": "Maximum cleavage & underboob coverage" },
-    { "type": "textarea", "id": "left_text", "label": "Left text", "default": "Designed for targeted sweat absorption, from cleavage to underboob." },
-    { "type": "text", "id": "right_title_1", "label": "Right title 1", "default": "Targeted sweat control" },
-    { "type": "textarea", "id": "right_text_1", "label": "Right text 1", "default": "Wicks moisture away from the skin and absorbs it on contact to keep you dry and comfortable." },
-    { "type": "text", "id": "right_title_2", "label": "Right title 2", "default": "A custom shape for every need and every body" },
-    { "type": "textarea", "id": "right_text_2", "label": "Right text 2", "default": "Tackles uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between." }
+    { "type": "text", "id": "f1_title", "label": "Benefit 1 title" },
+    { "type": "textarea", "id": "f1_text", "label": "Benefit 1 text" },
+    { "type": "text", "id": "f2_title", "label": "Benefit 2 title" },
+    { "type": "textarea", "id": "f2_text", "label": "Benefit 2 text" },
+    { "type": "text", "id": "f3_title", "label": "Benefit 3 title" },
+    { "type": "textarea", "id": "f3_text", "label": "Benefit 3 text" }
   ] }],
-  "max_blocks": 12,
+  "max_blocks": 8,
   "presets": [{ "name": "SM Designed for" }]
 }
 {% endschema %}
