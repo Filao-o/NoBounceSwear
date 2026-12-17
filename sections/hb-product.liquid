@@ -325,7 +325,7 @@
         <div class="hb-pk-top">
           <span class="hb-pk-label">{{ s.size_label | escape }}</span>
           {%- if s.show_band_cup -%}
-            <span class="hb-sys" role="group" aria-label="Sizing system"><button type="button" data-sys="us" aria-pressed="true">US</button><button type="button" data-sys="uk" aria-pressed="false">UK</button><button type="button" data-sys="au" aria-pressed="false">AU</button></span>
+            <span class="hb-sys" role="group" aria-label="Sizing system"><button type="button" data-sys="au" aria-pressed="true">AU</button><button type="button" data-sys="us" aria-pressed="false">US</button><button type="button" data-sys="uk" aria-pressed="false">UK</button></span>
           {%- endif -%}
         </div>
         <div class="hb-row"{% unless s.show_band_cup %} style="grid-template-columns: 1fr;"{% endunless %}>
@@ -597,7 +597,7 @@
     syncPills();
 
     /* band / cup finder */
-    var sys = 'us', bandSel = $('[data-hb-band]'), cupSel = $('[data-hb-cup]');
+    var sys = 'au', bandSel = $('[data-hb-band]'), cupSel = $('[data-hb-cup]');
     function list(k, t) { return (cfg.systems[sys][k] || '').split(',').map(function (x) { return x.trim(); }); }
     function fillSelects() {
       if (!bandSel || !cupSel) return;
@@ -637,6 +637,7 @@
       } else if (fit) { fit.hidden = false; fit.textContent = 'Pick your size from the list.'; }
     }
     $$('.hb-sys button').forEach(function (b) { b.addEventListener('click', function () { sys = b.getAttribute('data-sys'); $$('.hb-sys button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); fillSelects(); }); });
+    fillSelects();
     [bandSel, cupSel].forEach(function (sel) { if (sel) sel.addEventListener('change', function () { setEmpty(sel); lookup(); }); });
 
     /* dialogs */
