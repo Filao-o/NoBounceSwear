@@ -1,0 +1,50 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Lato:wght@400;700;900&display=swap">
+<style>
+  .smh-{{ section.id }} { background: {{ section.settings.bg_color }}; color: #2b2b2b; font-family: Lato, sans-serif; padding: 64px 20px; text-align: center; }
+  .smh-{{ section.id }} h2 { font: 900 clamp(28px, 4vw, 38px) Fraunces, serif; margin: 0 0 36px; }
+  .smh-{{ section.id }} .smh-grid { max-width: 1000px; margin: 0 auto; display: grid; gap: 32px; grid-template-columns: minmax(0,1fr); }
+  .smh-{{ section.id }} .smh-img { border: 2px solid #2b2b2b; border-radius: 22px; overflow: hidden; aspect-ratio: 4/3; background: #fff8; margin-bottom: 18px; }
+  .smh-{{ section.id }} .smh-img img, .smh-{{ section.id }} .smh-img svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .smh-{{ section.id }} h3 { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 8px; font: 900 26px Fraunces, serif; }
+  .smh-{{ section.id }} h3 b { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: #f7956e; align-items: center; justify-content: center; font-size: 17px; }
+  .smh-{{ section.id }} p { margin: 0 auto; max-width: 300px; font-size: 15px; }
+  .smh-{{ section.id }} .smh-btns { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .smh-{{ section.id }} .smh-btns a { border: 2px solid #2b2b2b; border-radius: 999px; padding: 12px 26px; font-weight: 900; text-transform: uppercase; font-size: 14px; text-decoration: none; color: #2b2b2b; background: #fff; }
+  .smh-{{ section.id }} .smh-btns a:first-child { background: #a5d963; }
+  @media (min-width: 800px) { .smh-{{ section.id }} .smh-grid { grid-template-columns: repeat(3, 1fr); } }
+</style>
+<div class="smh-{{ section.id }}">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <div class="smh-grid">
+    {%- for b in section.blocks -%}
+      <div {{ b.shopify_attributes }}>
+        <div class="smh-img">{% if b.settings.image != blank %}{{ b.settings.image | image_url: width: 700 | image_tag: loading: 'lazy' }}{% else %}{{ 'lifestyle-2' | placeholder_svg_tag }}{% endif %}</div>
+        <h3><b>{{ forloop.index }}</b>{{ b.settings.title | escape }}</h3>
+        <p>{{ b.settings.text | escape }}</p>
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="smh-btns">
+    {%- if section.settings.cta_label != blank -%}<a href="{{ section.settings.cta_url | default: '#' }}">{{ section.settings.cta_label | escape }}</a>{%- endif -%}
+    {%- if section.settings.video_url != blank -%}<a href="{{ section.settings.video_url }}">▶ Watch video</a>{%- endif -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "SM How to wear",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How to wear it" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop the solution" },
+    { "type": "url", "id": "cta_url", "label": "Button link" },
+    { "type": "url", "id": "video_url", "label": "Video link (optional)" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f1fbe0" }
+  ],
+  "blocks": [{ "type": "step", "name": "Step", "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Insert" },
+    { "type": "textarea", "id": "text", "label": "Text" }
+  ] }],
+  "max_blocks": 4,
+  "presets": [{ "name": "SM How to wear" }]
+}
+{% endschema %}
