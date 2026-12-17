@@ -75,12 +75,12 @@
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-rot__w { grid-area: 1 / 1; justify-self: start; white-space: nowrap; font-weight: 800 !important; opacity: 0; transform: translateY(115%); color: var(--wordc, #17161a) !important; -webkit-text-fill-color: currentColor; background-image: linear-gradient(to top, var(--hl) var(--hlh), transparent var(--hlh)); padding: 0 4px; margin: 0 -4px; transition: transform .5s cubic-bezier(.3,.9,.2,1), opacity .38s ease; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-rot__w.is-on { transform: translateY(0); opacity: 1; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-rot__w.is-out { transform: translateY(-115%); opacity: 0; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-ben { display: grid; gap: 12px; margin-top: 16px; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-card { display: flex; align-items: center; gap: 12px; background: var(--soft); border-radius: 12px; padding: 12px; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-ico { flex: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--coral); background: #fff; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-ico svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-bt { margin: 0; color: #323031; font: 700 14px/1.25 "DM Sans", sans-serif; font-family: "DM Sans", sans-serif !important; letter-spacing: -.01em; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-bt em { font-weight: 500; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-ben { display: grid; gap: 6px; margin-top: 14px; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-card { display: flex; align-items: center; gap: 12px; background: var(--soft); border-radius: 12px; padding: 10px 12px; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-ico { flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #17161a; background: var(--lime); }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-ico svg { width: 13px; height: 13px; display: block; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-bt { margin: 0; color: #323031; font: 800 14px/1.25 "DM Sans", sans-serif; font-family: "DM Sans", sans-serif !important; letter-spacing: -.01em; }
+  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-bt em { font-weight: 600; }
 
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-pk { margin-top: 20px; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-pk-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
@@ -313,15 +313,7 @@
         <div class="hb-ben">
           {%- for block in benefits -%}
             <div class="hb-card" {{ block.shopify_attributes }}>
-              <span class="hb-ico" aria-hidden="true">
-                {%- case block.settings.icon -%}
-                  {%- when 'expand' -%}<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
-                  {%- when 'down' -%}<svg viewBox="0 0 24 24"><path d="M3 8c3 0 3 5 6 5s3-5 6-5 3 3 6 3"/><path d="M3 18h18"/></svg>
-                  {%- when 'check' -%}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/></svg>
-                  {%- when 'heart' -%}<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></svg>
-                  {%- else -%}<svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
-                {%- endcase -%}
-              </span>
+              <span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>
               <p class="hb-bt">{{ block.settings.text | escape }}{% if block.settings.text_italic != blank %} <em>{{ block.settings.text_italic | escape }}</em>{% endif %}</p>
             </div>
           {%- endfor -%}
