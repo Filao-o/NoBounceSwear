@@ -1,0 +1,63 @@
+{%- assign sid = section.id -%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Lato:wght@400;700;900&display=swap">
+<style>
+  .smd-{{ sid }} { background: {{ section.settings.bg_color }}; color: #2b2b2b; font-family: Lato, sans-serif; padding: 64px 20px; text-align: center; }
+  .smd-{{ sid }} h2 { font: 900 clamp(28px, 4vw, 40px)/1.15 Fraunces, serif; margin: 0 0 26px; }
+  .smd-{{ sid }} .smd-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 36px; }
+  .smd-{{ sid }} .smd-tab { border: 2px solid #2b2b2b; border-radius: 999px; background: transparent; padding: 9px 18px; font: 700 14px Lato, sans-serif; cursor: pointer; color: inherit; }
+  .smd-{{ sid }} .smd-tab[aria-selected="true"] { background: #ffe36e; }
+  .smd-{{ sid }} .smd-panel { display: none; max-width: 1000px; margin: 0 auto; grid-template-columns: minmax(0,1fr); gap: 24px; align-items: center; text-align: left; }
+  .smd-{{ sid }} .smd-panel.is-on { display: grid; }
+  .smd-{{ sid }} .smd-img { border: 2px solid #2b2b2b; border-radius: 22px; overflow: hidden; background: #fff4; aspect-ratio: 4/5; }
+  .smd-{{ sid }} .smd-img img, .smd-{{ sid }} .smd-img svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .smd-{{ sid }} h3 { font: 900 17px/1.25 Fraunces, serif; margin: 0 0 6px; }
+  .smd-{{ sid }} .smd-col p { margin: 0 0 22px; font-size: 14px; }
+  .smd-{{ sid }} .smd-cta { display: inline-block; margin-top: 40px; background: #ffe36e; border: 2px solid #2b2b2b; border-radius: 999px; padding: 13px 32px; font-weight: 900; text-transform: uppercase; color: #2b2b2b; text-decoration: none; }
+  @media (min-width: 800px) { .smd-{{ sid }} .smd-panel.is-on { grid-template-columns: 1fr 1.1fr 1fr; } }
+</style>
+<div class="smd-{{ sid }}">
+  <h2>{{ section.settings.heading }}</h2>
+  <div class="smd-tabs" role="tablist">
+    {%- for b in section.blocks -%}<button type="button" class="smd-tab" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-t="{{ forloop.index0 }}" {{ b.shopify_attributes }}>{{ b.settings.label | escape }}</button>{%- endfor -%}
+  </div>
+  {%- for b in section.blocks -%}
+    <div class="smd-panel{% if forloop.first %} is-on{% endif %}" data-p="{{ forloop.index0 }}">
+      <div class="smd-col"><h3>{{ b.settings.left_title | escape }}</h3><p>{{ b.settings.left_text | escape }}</p></div>
+      <div class="smd-img">{% if b.settings.image != blank %}{{ b.settings.image | image_url: width: 900 | image_tag: loading: 'lazy' }}{% else %}{{ 'lifestyle-1' | placeholder_svg_tag }}{% endif %}</div>
+      <div class="smd-col"><h3>{{ b.settings.right_title_1 | escape }}</h3><p>{{ b.settings.right_text_1 | escape }}</p><h3>{{ b.settings.right_title_2 | escape }}</h3><p>{{ b.settings.right_text_2 | escape }}</p></div>
+    </div>
+  {%- endfor -%}
+  {%- if section.settings.cta_label != blank -%}<a class="smd-cta" href="{{ section.settings.cta_url | default: '#' }}">{{ section.settings.cta_label | escape }}</a>{%- endif -%}
+</div>
+<script>
+(function () {
+  var r = document.querySelector('.smd-{{ sid }}'); if (!r) return;
+  r.querySelectorAll('.smd-tab').forEach(function (t) { t.addEventListener('click', function () {
+    r.querySelectorAll('.smd-tab').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+    r.querySelectorAll('.smd-panel').forEach(function (p) { p.classList.toggle('is-on', p.dataset.p === t.dataset.t); });
+  }); });
+})();
+</script>
+{% schema %}
+{
+  "name": "SM Designed for",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Designed for where sweat happens" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop the solution" },
+    { "type": "url", "id": "cta_url", "label": "Button link" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#a5d963" }
+  ],
+  "blocks": [{ "type": "tab", "name": "Shape tab", "settings": [
+    { "type": "text", "id": "label", "label": "Tab label", "default": "The All-Around 3\"" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "left_title", "label": "Left title", "default": "Maximum cleavage & underboob coverage" },
+    { "type": "textarea", "id": "left_text", "label": "Left text", "default": "Designed for targeted sweat absorption, from cleavage to underboob." },
+    { "type": "text", "id": "right_title_1", "label": "Right title 1", "default": "Targeted sweat control" },
+    { "type": "textarea", "id": "right_text_1", "label": "Right text 1", "default": "Wicks moisture away from the skin and absorbs it on contact to keep you dry and comfortable." },
+    { "type": "text", "id": "right_title_2", "label": "Right title 2", "default": "A custom shape for every need and every body" },
+    { "type": "textarea", "id": "right_text_2", "label": "Right text 2", "default": "Tackles uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between." }
+  ] }],
+  "max_blocks": 8,
+  "presets": [{ "name": "SM Designed for" }]
+}
+{% endschema %}

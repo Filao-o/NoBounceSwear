@@ -1,0 +1,226 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = section.id
+  assign cur = product.selected_or_first_available_variant
+  assign swatch_lines = s.swatch_map | newline_to_br | split: '<br />'
+  assign medias = product.media
+-%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Lato:wght@400;700;900&display=swap">
+<style>
+  .smp-{{ sid }} { --bg: {{ s.bg_color }}; --lime: {{ s.accent_color }}; --panel: {{ s.panel_color }}; --ink: #2b2b2b; --btn: {{ s.button_color }}; --yellow: #ffe36e;
+    background: var(--bg); color: var(--ink); font-family: Lato, sans-serif; font-size: 15px; line-height: 1.55; padding: 18px 20px 56px; }
+  .smp-{{ sid }} *, .smp-{{ sid }} *::before, .smp-{{ sid }} *::after { box-sizing: border-box; }
+  .smp-{{ sid }} .smp-wrap { max-width: 1200px; margin: 0 auto; }
+  .smp-{{ sid }} .smp-crumbs { font-size: 12px; margin-bottom: 18px; }
+  .smp-{{ sid }} .smp-crumbs a { color: inherit; text-decoration: none; }
+  .smp-{{ sid }} .smp-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .smp-{{ sid }} .smp-gal { display: grid; gap: 12px; align-content: start; }
+  .smp-{{ sid }} .smp-main { position: relative; border: 2px solid var(--ink); border-radius: 18px; background: var(--panel); overflow: hidden; aspect-ratio: 1 / 1; }
+  .smp-{{ sid }} .smp-slide { display: none; width: 100%; height: 100%; }
+  .smp-{{ sid }} .smp-slide.is-on { display: block; }
+  .smp-{{ sid }} .smp-slide img, .smp-{{ sid }} .smp-slide svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .smp-{{ sid }} .smp-thumbs { display: flex; gap: 10px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+  .smp-{{ sid }} .smp-thumb { flex: none; width: 62px; height: 62px; padding: 0; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: #fff; cursor: pointer; opacity: .65; }
+  .smp-{{ sid }} .smp-thumb.is-on { opacity: 1; box-shadow: 0 0 0 2px var(--lime); }
+  .smp-{{ sid }} .smp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .smp-{{ sid }} h1 { font: 900 clamp(28px, 4vw, 38px)/1.1 Fraunces, serif; margin: 0 0 10px; letter-spacing: -.3px; }
+  .smp-{{ sid }} .smp-price { font: 900 26px/1.2 Fraunces, serif; margin: 0 0 8px; }
+  .smp-{{ sid }} .smp-price s { font: 400 16px Lato, sans-serif; opacity: .55; margin-left: 8px; }
+  .smp-{{ sid }} .smp-rating { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 16px; }
+  .smp-{{ sid }} .smp-stars { color: #f5b301; letter-spacing: 2px; font-size: 16px; }
+  .smp-{{ sid }} .smp-desc p { margin: 0 0 14px; }
+  .smp-{{ sid }} .smp-label { font-weight: 900; font-size: 14px; margin: 22px 0 10px; }
+  .smp-{{ sid }} .smp-label span { font-weight: 400; }
+  .smp-{{ sid }} .smp-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .smp-{{ sid }} .smp-opt input, .smp-{{ sid }} .smp-bundle input { position: absolute; opacity: 0; pointer-events: none; }
+  .smp-{{ sid }} .smp-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff0; font-weight: 700; font-size: 14px; cursor: pointer; transition: background .15s; }
+  .smp-{{ sid }} .smp-opt input:checked + .smp-pill { background: var(--lime); }
+  .smp-{{ sid }} .smp-opt input:focus-visible + .smp-pill, .smp-{{ sid }} .smp-opt input:focus-visible + .smp-dot, .smp-{{ sid }} .smp-bundle input:focus-visible + .smp-row { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .smp-{{ sid }} .smp-dot { display: block; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); cursor: pointer; padding: 4px; background: #fff0; }
+  .smp-{{ sid }} .smp-dot i { display: block; width: 100%; height: 100%; border-radius: 50%; border: 1px solid #0003; }
+  .smp-{{ sid }} .smp-opt input:checked + .smp-dot { background: var(--lime); box-shadow: 0 0 0 2px var(--lime); }
+  .smp-{{ sid }} .smp-opt input:disabled + .smp-pill, .smp-{{ sid }} .smp-opt input:disabled + .smp-dot { opacity: .35; }
+  .smp-{{ sid }} .smp-bundle { display: block; position: relative; margin-bottom: 8px; }
+  .smp-{{ sid }} .smp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; }
+  .smp-{{ sid }} .smp-bundle input:checked + .smp-row { background: var(--lime); }
+  .smp-{{ sid }} .smp-tag { background: var(--yellow); border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 900; }
+  .smp-{{ sid }} .smp-buy { margin-top: 26px; padding: 14px; border: 2px solid var(--ink); border-radius: 18px; background: var(--panel); display: flex; gap: 12px; align-items: center; }
+  .smp-{{ sid }} .smp-qty { display: flex; align-items: center; border: 2px solid var(--ink); border-radius: 14px; background: var(--bg); }
+  .smp-{{ sid }} .smp-qty button { width: 34px; height: 44px; border: 0; background: none; font-size: 20px; font-weight: 700; cursor: pointer; color: var(--ink); }
+  .smp-{{ sid }} .smp-qty input { width: 34px; text-align: center; border: 0; background: none; font: 700 16px Lato, sans-serif; -moz-appearance: textfield; appearance: textfield; color: var(--ink); }
+  .smp-{{ sid }} .smp-add { flex: 1; height: 52px; border: 0; border-radius: 999px; background: var(--btn); color: #fff; font: 900 16px Lato, sans-serif; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; }
+  .smp-{{ sid }} .smp-add[disabled] { opacity: .5; cursor: not-allowed; }
+  .smp-{{ sid }} .shopify-payment-button { margin-top: 12px; }
+  .smp-{{ sid }} .shopify-payment-button__button { border-radius: 999px !important; min-height: 48px; }
+  .smp-{{ sid }} .shopify-payment-button__more-options { color: var(--ink); font-size: 13px; }
+  @media (min-width: 900px) {
+    .smp-{{ sid }} .smp-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; }
+    .smp-{{ sid }} .smp-gal { grid-template-columns: 70px minmax(0, 1fr); align-items: start; }
+    .smp-{{ sid }} .smp-thumbs { flex-direction: column; overflow: visible; order: -1; }
+  }
+</style>
+
+<div class="smp-{{ sid }}">
+  <div class="smp-wrap">
+    <nav class="smp-crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / {{ product.title | escape }}</nav>
+    <div class="smp-grid">
+      <div class="smp-gal">
+        {%- if medias.size > 1 -%}
+          <div class="smp-thumbs">
+            {%- for m in medias -%}
+              <button type="button" class="smp-thumb{% if forloop.first %} is-on{% endif %}" data-media="{{ m.id }}" aria-label="Image {{ forloop.index }}">{{ m.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: m.alt }}</button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        <div class="smp-main">
+          {%- for m in medias -%}
+            <div class="smp-slide{% if forloop.first %} is-on{% endif %}" data-media="{{ m.id }}">{{ m.preview_image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: m.alt }}</div>
+          {%- else -%}
+            <div class="smp-slide is-on">{{ 'product-1' | placeholder_svg_tag }}</div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="smp-info">
+        <h1>{{ product.title | escape }}</h1>
+        <div class="smp-price" data-price>{{ cur.price | money }}{% if cur.compare_at_price > cur.price %} <s>{{ cur.compare_at_price | money }}</s>{% endif %}</div>
+        {%- if s.review_count > 0 -%}
+          <div class="smp-rating"><span class="smp-stars" aria-hidden="true">★★★★★</span><span>{{ s.review_count }} reviews</span></div>
+        {%- endif -%}
+        <div class="smp-desc">{{ product.description }}</div>
+
+        {%- assign form_id = 'smp-form-' | append: sid -%}
+        {%- form 'product', product, id: form_id -%}
+          <input type="hidden" name="id" value="{{ cur.id }}">
+          <script type="application/json" data-variants>[{% for v in product.variants %}{"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available | json }},"price":{{ v.price | money | json }},"compare":{% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}""{% endif %},"media":{{ v.featured_media.id | default: 0 }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              {%- assign idx = forloop.index0 -%}
+              {%- assign oname = option.name | downcase -%}
+              {%- assign is_color = false -%}
+              {%- if oname contains 'color' or oname contains 'colour' or oname contains 'coloris' -%}{%- assign is_color = true -%}{%- endif -%}
+              <div class="smp-group" data-opt="{{ idx }}">
+                <p class="smp-label">{{ option.name | escape }} - <span data-sel>{{ cur.options[idx] | escape }}</span></p>
+                <div class="smp-opts">
+                  {%- for value in option.values -%}
+                    {%- assign hex = '#cccccc' -%}
+                    {%- if is_color -%}
+                      {%- assign vkey = value | downcase -%}
+                      {%- for line in swatch_lines -%}
+                        {%- assign pair = line | split: ':' -%}
+                        {%- assign pkey = pair[0] | strip | downcase -%}
+                        {%- if pkey == vkey -%}{%- assign hex = pair[1] | strip -%}{%- endif -%}
+                      {%- endfor -%}
+                    {%- endif -%}
+                    <label class="smp-opt">
+                      <input type="radio" name="smp-{{ sid }}-{{ idx }}" value="{{ value | escape }}"{% if cur.options[idx] == value %} checked{% endif %}>
+                      {%- if is_color -%}
+                        <span class="smp-dot" title="{{ value | escape }}"><i style="background: {{ hex }}"></i><span class="visually-hidden" style="position:absolute;left:-9999px">{{ value | escape }}</span></span>
+                      {%- else -%}
+                        <span class="smp-pill">{{ value | escape }}</span>
+                      {%- endif -%}
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          {%- if s.show_bundle -%}
+            <p class="smp-label">{{ s.bundle_question | escape }}</p>
+            <label class="smp-bundle"><input type="radio" name="smp-bundle-{{ sid }}" value="1" checked><span class="smp-row"><span>{{ s.single_label | escape }}</span></span></label>
+            <label class="smp-bundle"><input type="radio" name="smp-bundle-{{ sid }}" value="{{ s.bundle_qty }}"><span class="smp-row"><span>{{ s.bundle_label | escape }}</span><span class="smp-tag">{{ s.bundle_tag | escape }}</span></span></label>
+          {%- endif -%}
+
+          <div class="smp-buy">
+            <div class="smp-qty">
+              <button type="button" data-q="-1" aria-label="Decrease quantity">−</button>
+              <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
+              <button type="button" data-q="1" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="submit" class="smp-add" data-add{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}Add to cart{% else %}Sold out{% endif %}</button>
+          </div>
+          {{ form | payment_button }}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.querySelector('.smp-{{ sid }}');
+  if (!root) return;
+  var variants = JSON.parse(root.querySelector('[data-variants]').textContent);
+  var idIn = root.querySelector('input[name=id]');
+  var qty = root.querySelector('input[name=quantity]');
+  var add = root.querySelector('[data-add]');
+  var priceEl = root.querySelector('[data-price]');
+  var bundles = root.querySelectorAll('input[name="smp-bundle-{{ sid }}"]');
+  var bundleQty = {{ s.bundle_qty | default: 3 }};
+
+  function showMedia(id) {
+    if (!id) return;
+    root.querySelectorAll('[data-media]').forEach(function (el) { el.classList.toggle('is-on', el.dataset.media == id); });
+  }
+  root.querySelectorAll('.smp-thumb').forEach(function (b) { b.addEventListener('click', function () { showMedia(b.dataset.media); }); });
+
+  function update() {
+    var sel = [];
+    root.querySelectorAll('[data-opt]').forEach(function (g) {
+      var c = g.querySelector('input:checked');
+      sel[+g.dataset.opt] = c ? c.value : null;
+      var l = g.querySelector('[data-sel]'); if (l && c) l.textContent = c.value;
+    });
+    if (!sel.length) return;
+    var v = variants.find(function (x) { return x.options.every(function (o, i) { return o === sel[i]; }); });
+    if (!v) { add.disabled = true; add.textContent = 'Unavailable'; return; }
+    idIn.value = v.id;
+    priceEl.innerHTML = v.price + (v.compare ? ' <s>' + v.compare + '</s>' : '');
+    add.disabled = !v.available;
+    add.textContent = v.available ? 'Add to cart' : 'Sold out';
+    showMedia(v.media);
+    if (history.replaceState) history.replaceState(null, '', '?variant=' + v.id);
+  }
+  root.querySelectorAll('[data-opt] input').forEach(function (i) { i.addEventListener('change', update); });
+
+  function syncBundle() {
+    var q = parseInt(qty.value, 10) || 1;
+    bundles.forEach(function (b) { b.checked = (q >= bundleQty) === (parseInt(b.value, 10) >= bundleQty); });
+  }
+  bundles.forEach(function (b) { b.addEventListener('change', function () {
+    var v = parseInt(b.value, 10);
+    qty.value = v >= bundleQty ? Math.max(bundleQty, parseInt(qty.value, 10) || 1) : 1;
+  }); });
+  root.querySelectorAll('[data-q]').forEach(function (b) { b.addEventListener('click', function () {
+    qty.value = Math.max(1, (parseInt(qty.value, 10) || 1) + parseInt(b.dataset.q, 10)); syncBundle();
+  }); });
+  qty.addEventListener('change', syncBundle);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "SM Product",
+  "settings": [
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#fbe9df" },
+    { "type": "color", "id": "panel_color", "label": "Image / cart panel", "default": "#f1fbe0" },
+    { "type": "color", "id": "accent_color", "label": "Accent (selected state)", "default": "#a5d963" },
+    { "type": "color", "id": "button_color", "label": "Add to cart button", "default": "#2b2b2b" },
+    { "type": "header", "content": "Rating" },
+    { "type": "range", "id": "review_count", "label": "Review count (0 hides the rating)", "min": 0, "max": 100, "step": 1, "default": 0 },
+    { "type": "header", "content": "Bundle selector" },
+    { "type": "checkbox", "id": "show_bundle", "label": "Show Single / Bundle selector", "default": true },
+    { "type": "text", "id": "bundle_question", "label": "Question", "default": "How many do you want?" },
+    { "type": "text", "id": "single_label", "label": "Single label", "default": "Single" },
+    { "type": "text", "id": "bundle_label", "label": "Bundle label", "default": "Bundle 3+ to save more" },
+    { "type": "text", "id": "bundle_tag", "label": "Bundle tag", "default": "Free shipping + free washing bag" },
+    { "type": "range", "id": "bundle_qty", "label": "Bundle quantity", "min": 2, "max": 10, "step": 1, "default": 3 },
+    { "type": "header", "content": "Color swatches" },
+    { "type": "textarea", "id": "swatch_map", "label": "One per line: Color name:#hex (must match the color option values)", "default": "Sand:#E8C9A0\nHeather Grey:#9A9A9A\nBlush:#F2B3C0\nBlack:#1A1A1A\nCream:#F5EFD8\nWhite:#FFFFFF\nBerry:#A3174E\nMocha:#B08A68\nEspresso:#3A2416\nBrick:#A8402E\nRose:#E9A0B8\nSky Blue:#7FAEDB\nNavy:#1F3A6E\nForest:#1F4D3A\nSage:#A9BFA5" }
+  ],
+  "presets": [{ "name": "SM Product" }]
+}
+{% endschema %}

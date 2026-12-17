@@ -1,0 +1,38 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "sm_product": { "type": "sm-product", "settings": {} },
+    "sm_reviews": { "type": "sm-reviews", "settings": {} },
+    "sm_bundle": { "type": "sm-bundle-banner", "settings": {} },
+    "sm_designed": {
+      "type": "sm-designed",
+      "blocks": {
+        "t1": { "type": "tab", "settings": { "label": "The All-Around 3\"" } },
+        "t2": { "type": "tab", "settings": { "label": "The All-Around 4\"" } },
+        "t3": { "type": "tab", "settings": { "label": "The Under" } },
+        "t4": { "type": "tab", "settings": { "label": "The In-Between" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"],
+      "settings": {}
+    },
+    "sm_howto": {
+      "type": "sm-howto",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Insert", "text": "Place the sweat separator inside your sports bra, with the widest part at the bottom where sweat usually collects." } },
+        "s2": { "type": "step", "settings": { "title": "Wear and go", "text": "Work out, breastfeed, power through a hot flash, and everything in between. It is made to move with you." } },
+        "s3": { "type": "step", "settings": { "title": "Wash and reuse", "text": "After use, machine wash in cold water (preferably in a washing bag), then reuse and enjoy a drier feel." } }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": {}
+    }
+  },
+  "order": ["sm_product", "sm_reviews", "sm_bundle", "sm_designed", "sm_howto"]
+}
