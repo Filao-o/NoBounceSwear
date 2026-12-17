@@ -411,7 +411,7 @@
           "hb_timer_sub": "Popular sizes are low in the {month} batch",
           "hb_timer_title_off": "Your size isn't saved anymore",
           "hb_timer_sub_off": "Check out before the {month} batch runs out.",
-          "hb_ship_threshold": 50,
+          "hb_ship_threshold": 78,
           "hb_ship_below": "You're {amount} away from free shipping",
           "hb_ship_reached": "You've unlocked free shipping",
           "hb_sum_regular": "Regular price",

@@ -43,7 +43,7 @@
     assign hb_regular = hb_regular | plus: hb_line_regular
   endfor
   assign hb_savings = hb_regular | minus: cart.total_price
-  assign hb_threshold = section.settings.hb_ship_threshold | default: 50 | times: 100
+  assign hb_threshold = section.settings.hb_ship_threshold | default: 78 | times: 100
   assign hb_missing = hb_threshold | minus: cart.total_price
 -%}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
@@ -943,7 +943,7 @@
     { "type": "text", "id": "hb_timer_sub", "label": "Timer text ({month} = current month)", "default": "Popular sizes are low in the {month} batch" },
     { "type": "text", "id": "hb_timer_title_off", "label": "Timer title when expired", "default": "Your size isn't saved anymore" },
     { "type": "text", "id": "hb_timer_sub_off", "label": "Timer text when expired", "default": "Check out before the {month} batch runs out." },
-    { "type": "range", "id": "hb_ship_threshold", "label": "Free shipping from (0 = hide the bar)", "min": 0, "max": 300, "step": 5, "default": 50 },
+    { "type": "range", "id": "hb_ship_threshold", "label": "Free shipping from (0 = hide the bar)", "min": 0, "max": 100, "step": 1, "default": 78 },
     { "type": "text", "id": "hb_ship_below", "label": "Shipping bar text below ({amount})", "default": "You're {amount} away from free shipping" },
     { "type": "text", "id": "hb_ship_reached", "label": "Shipping bar text when reached", "default": "You've unlocked free shipping" },
     { "type": "text", "id": "hb_sum_regular", "label": "Summary: regular price label", "default": "Regular price" },
