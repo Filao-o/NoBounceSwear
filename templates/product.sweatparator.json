@@ -51,121 +51,73 @@
         "t1": {
           "type": "tab",
           "settings": {
-            "label": "The All-Around 3\"",
-            "left_title": "Cleavage to underboob coverage",
-            "left_text": "A 3\" center for sweat between and beneath the bust, with a lower-profile feel.",
-            "right_title_1": "Low-profile center",
-            "right_text_1": "Sits discreetly in your bra without adding bulk between the breasts.",
-            "right_title_2": "A custom shape for every need and every body",
-            "right_text_2": "Tackles uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between."
+            "label": "The All-Around 4\"",
+            "f1_title": "Maximum cleavage & underboob coverage",
+            "f1_text": "Built to absorb sweat exactly where it builds up, from the cleavage down to the underboob.",
+            "f2_title": "Targeted sweat control",
+            "f2_text": "Pulls moisture away from your skin and absorbs it on contact, so you stay dry and comfortable.",
+            "f3_title": "A custom shape for every need and every body",
+            "f3_text": "Made for uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between."
           }
         },
         "t2": {
           "type": "tab",
           "settings": {
-            "label": "The All-Around 4\"",
-            "left_title": "Taller center, fuller coverage",
-            "left_text": "A 4\" center adds coverage between the breasts, from cleavage down to underboob.",
-            "right_title_1": "Extra protection",
-            "right_text_1": "More surface where sweat gathers, for long and active days.",
-            "right_title_2": "A custom shape for every need and every body",
-            "right_text_2": "Tackles uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between."
+            "label": "The All-Around 3\"",
+            "f1_title": "Tackles cleavage and underboob sweat",
+            "f1_text": "Targets sweat in both areas, with a center 1\" shorter than the 4\" to fit lower-cut sports bras.",
+            "f2_title": "Helps reduce moisture buildup",
+            "f2_text": "Absorbs sweat in hard-to-reach spots and stays in place while you move.",
+            "f3_title": "All-day comfort",
+            "f3_text": "Designed to feel comfortable through active days."
           }
         },
         "t3": {
           "type": "tab",
           "settings": {
             "label": "The Under",
-            "left_title": "Underboob specialist",
-            "left_text": "A slim, flat shape that follows your band and absorbs sweat right where it collects.",
-            "right_title_1": "Nothing in the middle",
-            "right_text_1": "No center piece, so it stays out of the way between the breasts.",
-            "right_title_2": "A custom shape for every need and every body",
-            "right_text_2": "Tackles uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between."
+            "f1_title": "Fights underboob sweat",
+            "f1_text": "Sits right beneath the bust to absorb underboob sweat and cut down on skin-on-skin contact.",
+            "f2_title": "Helps limit friction",
+            "f2_text": "Forms a soft barrier that keeps the area dry, comfortable and chafe-free.",
+            "f3_title": "For life's sweaty moments",
+            "f3_text": "Ideal for long workouts, hot and humid weather, hormonal moments, breastfeeding and anything else that brings the sweat."
           }
         },
         "t4": {
           "type": "tab",
           "settings": {
-            "label": "The T-Shirt",
-            "left_title": "Low and discreet under tees",
-            "left_text": "A smooth, low design that stays hidden under fitted tops and everyday clothes.",
-            "right_title_1": "Everyday comfort",
-            "right_text_1": "Light, flat and easy to wear from morning to evening.",
-            "right_title_2": "A custom shape for every need and every body",
-            "right_text_2": "Tackles uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between."
+            "label": "The In-Between",
+            "f1_title": "Maximum cleavage sweat relief",
+            "f1_text": "Made to tackle cleavage sweat while helping prevent chafing and irritation.",
+            "f2_title": "Supportive separation",
+            "f2_text": "Keeps the breasts gently separated to reduce skin-on-skin contact.",
+            "f3_title": "Made for high-sweat days",
+            "f3_text": "Great for intense movement, heat or long stretches of activity."
           }
         },
         "t5": {
           "type": "tab",
           "settings": {
-            "label": "The In-Between",
-            "left_title": "Cleavage and underboob in one",
-            "left_text": "A taller center and a defined base cover the space between and beneath the bust.",
-            "right_title_1": "Between the breasts",
-            "right_text_1": "Absorbs sweat and helps keep skin from sticking together.",
-            "right_title_2": "A custom shape for every need and every body",
-            "right_text_2": "Tackles uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between."
+            "label": "Extended Under",
+            "f1_title": "Maximum underboob coverage",
+            "f1_text": "Made for fuller coverage, fuller-figured bodies and anyone who needs maximum sweat management.",
+            "f2_title": "Maximum reach",
+            "f2_text": "Extra length reaches farther across the underboob area for broader sweat coverage.",
+            "f3_title": "Thickest option",
+            "f3_text": "Extra width and thickness add coverage for larger busts or anyone who prefers a more substantial barrier."
           }
         },
         "t6": {
           "type": "tab",
           "settings": {
-            "label": "Extended Under",
-            "left_title": "Extra width under the bust",
-            "left_text": "Longer wings extend coverage along the band for wider-set or fuller busts.",
-            "right_title_1": "Wider coverage",
-            "right_text_1": "More length on each side for sweat that spreads along the band.",
-            "right_title_2": "A custom shape for every need and every body",
-            "right_text_2": "Tackles uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between."
-          }
-        },
-        "t7": {
-          "type": "tab",
-          "settings": {
             "label": "Extended+ All-Around 4\"",
-            "left_title": "The most coverage",
-            "left_text": "Our tallest center with extended wings, covering cleavage, underboob and sides.",
-            "right_title_1": "Full coverage",
-            "right_text_1": "For long, hot days when you want protection from every angle.",
-            "right_title_2": "A custom shape for every need and every body",
-            "right_text_2": "Tackles uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between."
-          }
-        },
-        "t8": {
-          "type": "tab",
-          "settings": {
-            "label": "Extended T-Shirt",
-            "left_title": "Extended coverage, low profile",
-            "left_text": "Longer wings with a lower center, made to stay discreet under tees.",
-            "right_title_1": "Wide and discreet",
-            "right_text_1": "Extra coverage along the band without showing through your top.",
-            "right_title_2": "A custom shape for every need and every body",
-            "right_text_2": "Tackles uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between."
-          }
-        },
-        "t9": {
-          "type": "tab",
-          "settings": {
-            "label": "The Cool Cups",
-            "left_title": "Made for between the cups",
-            "left_text": "A shape designed to sit between the cups, absorbing sweat and reducing friction.",
-            "right_title_1": "Gentle separation",
-            "right_text_1": "Keeps everything comfortably apart for less rubbing and irritation.",
-            "right_title_2": "A custom shape for every need and every body",
-            "right_text_2": "Tackles uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between."
-          }
-        },
-        "t10": {
-          "type": "tab",
-          "settings": {
-            "label": "The Belly Fold",
-            "left_title": "Beyond the bust",
-            "left_text": "A long, flat shape designed for sweat under the belly fold.",
-            "right_title_1": "Skin-fold support",
-            "right_text_1": "Absorbs moisture where skin meets skin, for a drier, more comfortable day.",
-            "right_title_2": "A custom shape for every need and every body",
-            "right_text_2": "Tackles uncomfortable, hard-to-manage sweat caused by heat, activity, hormones and everything in between."
+            "f1_title": "Maximum coverage",
+            "f1_text": "Made for fuller coverage, fuller-figured bodies and anyone who needs maximum sweat management.",
+            "f2_title": "Versatile coverage",
+            "f2_text": "Extra length and height give broader sweat protection across several areas of the chest.",
+            "f3_title": "Strong sweat defense",
+            "f3_text": "Built for the moments when standard coverage just isn't enough."
           }
         }
       },
@@ -175,11 +127,7 @@
         "t3",
         "t4",
         "t5",
-        "t6",
-        "t7",
-        "t8",
-        "t9",
-        "t10"
+        "t6"
       ],
       "settings": {
         "heading": "Designed for where sweat happens",
