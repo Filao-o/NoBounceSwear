@@ -154,19 +154,6 @@
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gift img, .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gift svg { flex: none; width: 27px; height: 27px; border-radius: 4px; object-fit: cover; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gift span { flex: 1; letter-spacing: .02em; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-gift b { font-weight: 700; letter-spacing: .96px; line-height: 1.3; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up { display: none; align-items: center; gap: 10px; margin: 0 14px 14px; padding: 10px 12px; border: 1.5px dashed rgba(23,22,26,.3); border-radius: 12px; background: #fff; font-size: 13px; color: #121212; cursor: pointer; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-offer.is-on .hb-up { display: flex; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up.is-checked { border-style: solid; border-color: var(--ink); background: color-mix(in srgb, var(--lime) 18%, #fff); }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up input[type="checkbox"] { position: static; opacity: 1; pointer-events: auto; flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); cursor: pointer; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up img { flex: none; width: 40px; height: 40px; border-radius: 6px; object-fit: cover; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up-t { flex: 1; min-width: 0; line-height: 1.3; letter-spacing: .02em; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up-t small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up-t select { display: block; max-width: 100%; margin-top: 6px; padding: 5px 8px; border: 1.5px solid rgba(23,22,26,.2); border-radius: 8px; background: #fff; color: var(--ink); font-size: 13px; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up--forced { border: 0; background: var(--soft); cursor: default; padding: 10px 12px; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up--forced .hb-up-t b { font-size: 14px; font-weight: 700; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up-s { display: block; margin-top: 2px; font-size: 12px; font-style: normal; font-weight: 500; line-height: 1.3; color: var(--mute); }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up--forced .hb-up-p { font-size: 14px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-  .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-up-p { flex: none; font-weight: 700; letter-spacing: .02em; }
 
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-atc-wrap { position: relative; isolation: isolate; margin-top: 14px; padding: 3px; }
   .hb-p-{{ sid }}.hb-p-{{ sid }} .hb-glow { position: absolute; z-index: -1; inset: 0; border-radius: 15px; overflow: hidden; }
@@ -398,30 +385,9 @@
                 {%- endif -%}
                 {%- if o.free_gift and s.gift_text != blank or o.free_gift and o.gift_rich != blank -%}
                   <div class="hb-gift">
-                    {%- if s.gift_image != blank -%}{{ s.gift_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- elsif s.gift_product.featured_image != blank -%}{{ s.gift_product.featured_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{{ 'image' | placeholder_svg_tag }}{%- endif -%}
+                    {%- if o.gift_image != blank -%}{{ o.gift_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- elsif s.gift_image != blank -%}{{ s.gift_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- elsif s.gift_product.featured_image != blank -%}{{ s.gift_product.featured_image | image_url: width: 80 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{{ 'image' | placeholder_svg_tag }}{%- endif -%}
                     {%- if o.gift_rich != blank -%}<div class="hb-gift-t">{{ o.gift_rich }}</div>{%- else -%}<span><b>{{ s.gift_word | escape }}</b> {{ s.gift_text | escape }}</span>{%- endif -%}<b>{{ s.gift_free_label | escape }}</b>
                   </div>
-                {%- endif -%}
-                {%- if o.has_upsell and o.upsell_product != blank -%}
-                  {%- assign up = o.upsell_product -%}
-                  {%- assign up_v = up.selected_or_first_available_variant -%}
-                  {%- if up.available and up_v -%}
-                    <div class="hb-up{% if o.upsell_forced or o.upsell_default_on %} is-checked{% endif %}{% if o.upsell_forced %} hb-up--forced{% endif %}" data-hb-up{% if o.upsell_forced %} data-forced{% endif %} data-variant="{{ up_v.id }}">
-                      <input type="checkbox" data-hb-up-check aria-label="{{ o.upsell_label | default: 'Add' | escape }} {{ up.title | escape }}"{% if o.upsell_forced or o.upsell_default_on %} checked{% endif %}{% if o.upsell_forced %} hidden{% endif %}>
-                      {%- if up.featured_image != blank -%}{{ up.featured_image | image_url: width: 96 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
-                      <div class="hb-up-t">
-                        <small>{{ o.upsell_label | default: 'Add' | escape }}</small>
-                        <b>{{ o.upsell_title | default: up.title | escape }}</b>
-                        {%- if o.upsell_sub != blank -%}<em class="hb-up-s">{{ o.upsell_sub | escape }}</em>{%- endif -%}
-                        {%- unless up.has_only_default_variant -%}
-                          <select data-hb-up-variant aria-label="{{ up.title | escape }}">
-                            {%- for v in up.variants -%}{%- if v.available -%}<option value="{{ v.id }}"{% if v.id == up_v.id %} selected{% endif %}>{{ v.title | escape }}</option>{%- endif -%}{%- endfor -%}
-                          </select>
-                        {%- endunless -%}
-                      </div>
-                      <span class="hb-up-p">{% if o.upsell_price != blank %}{{ o.upsell_price | escape }}{% else %}{{ up_v.price | money }}{% endif %}</span>
-                    </div>
-                  {%- endif -%}
                 {%- endif -%}
               </label>
             {%- endfor -%}
@@ -569,20 +535,11 @@
 
     offers().forEach(function (o) {
       o.addEventListener('click', function (e) {
-        if (e.target.closest('.hb-sizes') || e.target.closest('.hb-up')) return;
+        if (e.target.closest('.hb-sizes')) return;
         offers().forEach(function (x) { x.classList.remove('is-on'); var r = x.querySelector('input'); if (r) r.checked = false; });
         o.classList.add('is-on'); var r = o.querySelector('input'); if (r) r.checked = true;
         syncPills();
       });
-      var upRowEl = $('[data-hb-up]', o);
-      if (upRowEl) {
-        var upChk = $('[data-hb-up-check]', upRowEl);
-        var upSync = function () { upRowEl.classList.toggle('is-checked', upChk.checked); };
-        if (upRowEl.hasAttribute('data-forced')) { upChk.checked = true; upChk.addEventListener('click', function (e) { e.preventDefault(); }); }
-        else upRowEl.addEventListener('click', function (e) { if (e.target === upChk || e.target.closest('select')) return; upChk.checked = !upChk.checked; upSync(); });
-        upChk.addEventListener('change', upSync);
-        upSync();
-      }
       $$('.hb-mode', o).forEach(function (m) {
         m.addEventListener('click', function () {
           $$('.hb-mode', o).forEach(function (x) { x.setAttribute('aria-pressed', x === m ? 'true' : 'false'); });
@@ -675,11 +632,6 @@
       }
       var payload = Object.keys(items).map(function (id) { return { id: +id, quantity: items[id] }; });
       if (o && o.getAttribute('data-gift') === 'true' && cfg.gift) payload.push({ id: cfg.gift, quantity: 1 });
-      var upRow = o ? $('[data-hb-up]', o) : null;
-      if (upRow && $('[data-hb-up-check]', upRow).checked) {
-        var upSel = $('[data-hb-up-variant]', upRow), upId = +(upSel ? upSel.value : upRow.getAttribute('data-variant'));
-        if (upId) payload.push({ id: upId, quantity: 1 });
-      }
       btn.disabled = true;
       fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ items: payload, sections: ['cart-drawer', 'cart-icon-bubble'], sections_url: window.location.pathname }) })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.description || j.message || 'Error'); return j; }); })
@@ -806,14 +758,6 @@
         { "type": "checkbox", "id": "default_on", "label": "Selected by default", "default": false },
         { "type": "checkbox", "id": "free_gift", "label": "Include the free gift", "default": false },
         { "type": "header", "content": "Upsell (optional product added with this offer)" },
-        { "type": "checkbox", "id": "has_upsell", "label": "Offer an upsell with this bundle", "info": "Shows a checkbox so the customer can add the upsell product to the cart with the bundle.", "default": false },
-        { "type": "product", "id": "upsell_product", "label": "Upsell product", "info": "Pick any product from your store. Only used when the box above is checked." },
-        { "type": "checkbox", "id": "upsell_forced", "label": "Force the upsell (always added, no checkbox)", "default": true },
-        { "type": "text", "id": "upsell_title", "label": "Upsell title (empty = product name)" },
-        { "type": "text", "id": "upsell_sub", "label": "Upsell subtitle (optional)" },
-        { "type": "checkbox", "id": "upsell_default_on", "label": "Checked by default (only if not forced)", "default": false },
-        { "type": "text", "id": "upsell_label", "label": "Upsell small label", "default": "Add" },
-        { "type": "text", "id": "upsell_price", "label": "Upsell price text (optional, otherwise the product price)" },
         { "type": "header", "content": "Offer card" },
         { "type": "text", "id": "title", "label": "Title", "default": "1 band" },
         { "type": "text", "id": "caption", "label": "Description" },
@@ -826,6 +770,7 @@
         { "type": "text", "id": "total_word", "label": "Word after the total", "default": "total" },
         { "type": "text", "id": "price_compare", "label": "Crossed-out price" },
         { "type": "richtext", "id": "footer_text", "label": "Bottom bar text (optional)" },
+        { "type": "image_picker", "id": "gift_image", "label": "Free gift image for this offer (optional)" },
         { "type": "richtext", "id": "gift_rich", "label": "Free gift text (replaces the global gift text for this offer)" },
         { "type": "select", "id": "footer_style", "label": "Bottom bar style", "default": "grey", "options": [ { "value": "grey", "label": "Grey" }, { "value": "green", "label": "Green" } ] }
       ]
