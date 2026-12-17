@@ -1,29 +1,173 @@
 {
   "sections": {
-    "sm_product": { "type": "sm-product", "settings": {} },
-    "sm_reviews": { "type": "sm-reviews", "settings": {} },
-    "sm_bundle": { "type": "sm-bundle-banner", "settings": {} },
+    "sm_product": {
+      "type": "sm-product",
+      "settings": {}
+    },
+    "sm_reviews": {
+      "type": "sm-reviews",
+      "settings": {}
+    },
+    "sm_bundle": {
+      "type": "sm-bundle-banner",
+      "settings": {}
+    },
     "sm_designed": {
       "type": "sm-designed",
       "blocks": {
-        "t1": { "type": "tab", "settings": { "label": "The All-Around 3\"" } },
-        "t2": { "type": "tab", "settings": { "label": "The All-Around 4\"" } },
-        "t3": { "type": "tab", "settings": { "label": "The Under" } },
-        "t4": { "type": "tab", "settings": { "label": "The In-Between" } }
+        "t1": {
+          "type": "tab",
+          "settings": {
+            "label": "The All-Around 3\"",
+            "left_title": "Cleavage to underboob coverage",
+            "left_text": "A 3\" center for sweat between and beneath the bust, with a lower-profile feel.",
+            "right_title_1": "Low-profile center",
+            "right_text_1": "Sits discreetly in your bra without adding bulk between the breasts."
+          }
+        },
+        "t2": {
+          "type": "tab",
+          "settings": {
+            "label": "The All-Around 4\"",
+            "left_title": "Taller center, fuller coverage",
+            "left_text": "A 4\" center adds coverage between the breasts, from cleavage down to underboob.",
+            "right_title_1": "Extra protection",
+            "right_text_1": "More surface where sweat gathers, for long and active days."
+          }
+        },
+        "t3": {
+          "type": "tab",
+          "settings": {
+            "label": "The Under",
+            "left_title": "Underboob specialist",
+            "left_text": "A slim, flat shape that follows your band and absorbs sweat right where it collects.",
+            "right_title_1": "Nothing in the middle",
+            "right_text_1": "No center piece, so it stays out of the way between the breasts."
+          }
+        },
+        "t4": {
+          "type": "tab",
+          "settings": {
+            "label": "The T-Shirt",
+            "left_title": "Low and discreet under tees",
+            "left_text": "A smooth, low design that stays hidden under fitted tops and everyday clothes.",
+            "right_title_1": "Everyday comfort",
+            "right_text_1": "Light, flat and easy to wear from morning to evening."
+          }
+        },
+        "t5": {
+          "type": "tab",
+          "settings": {
+            "label": "The In-Between",
+            "left_title": "Cleavage and underboob in one",
+            "left_text": "A taller center and a defined base cover the space between and beneath the bust.",
+            "right_title_1": "Between the breasts",
+            "right_text_1": "Absorbs sweat and helps keep skin from sticking together."
+          }
+        },
+        "t6": {
+          "type": "tab",
+          "settings": {
+            "label": "Extended Under",
+            "left_title": "Extra width under the bust",
+            "left_text": "Longer wings extend coverage along the band for wider-set or fuller busts.",
+            "right_title_1": "Wider coverage",
+            "right_text_1": "More length on each side for sweat that spreads along the band."
+          }
+        },
+        "t7": {
+          "type": "tab",
+          "settings": {
+            "label": "Extended+ All-Around 4\"",
+            "left_title": "The most coverage",
+            "left_text": "Our tallest center with extended wings, covering cleavage, underboob and sides.",
+            "right_title_1": "Full coverage",
+            "right_text_1": "For long, hot days when you want protection from every angle."
+          }
+        },
+        "t8": {
+          "type": "tab",
+          "settings": {
+            "label": "Extended T-Shirt",
+            "left_title": "Extended coverage, low profile",
+            "left_text": "Longer wings with a lower center, made to stay discreet under tees.",
+            "right_title_1": "Wide and discreet",
+            "right_text_1": "Extra coverage along the band without showing through your top."
+          }
+        },
+        "t9": {
+          "type": "tab",
+          "settings": {
+            "label": "The Cool Cups",
+            "left_title": "Made for between the cups",
+            "left_text": "A shape designed to sit between the cups, absorbing sweat and reducing friction.",
+            "right_title_1": "Gentle separation",
+            "right_text_1": "Keeps everything comfortably apart for less rubbing and irritation."
+          }
+        },
+        "t10": {
+          "type": "tab",
+          "settings": {
+            "label": "The Belly Fold",
+            "left_title": "Beyond the bust",
+            "left_text": "A long, flat shape designed for sweat under the belly fold.",
+            "right_title_1": "Skin-fold support",
+            "right_text_1": "Absorbs moisture where skin meets skin, for a drier, more comfortable day."
+          }
+        }
       },
-      "block_order": ["t1", "t2", "t3", "t4"],
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7",
+        "t8",
+        "t9",
+        "t10"
+      ],
       "settings": {}
     },
     "sm_howto": {
       "type": "sm-howto",
       "blocks": {
-        "s1": { "type": "step", "settings": { "title": "Insert", "text": "Place the sweat separator inside your sports bra, with the widest part at the bottom where sweat usually collects." } },
-        "s2": { "type": "step", "settings": { "title": "Wear and go", "text": "Work out, breastfeed, power through a hot flash, and everything in between. It is made to move with you." } },
-        "s3": { "type": "step", "settings": { "title": "Wash and reuse", "text": "After use, machine wash in cold water (preferably in a washing bag), then reuse and enjoy a drier feel." } }
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Insert",
+            "text": "Place the sweat separator inside your sports bra, with the widest part at the bottom where sweat usually collects."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Wear and go",
+            "text": "Work out, breastfeed, power through a hot flash, and everything in between. It is made to move with you."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Wash and reuse",
+            "text": "After use, machine wash in cold water (preferably in a washing bag), then reuse and enjoy a drier feel."
+          }
+        }
       },
-      "block_order": ["s1", "s2", "s3"],
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
       "settings": {}
     }
   },
-  "order": ["sm_product", "sm_reviews", "sm_bundle", "sm_designed", "sm_howto"]
+  "order": [
+    "sm_product",
+    "sm_reviews",
+    "sm_bundle",
+    "sm_designed",
+    "sm_howto"
+  ]
 }
