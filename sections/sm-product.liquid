@@ -4,6 +4,10 @@
   assign cur = product.selected_or_first_available_variant
   assign swatch_lines = s.swatch_map | newline_to_br | split: '<br />'
   assign medias = product.media
+  assign vm = ','
+  for v in product.variants
+    assign vm = vm | append: v.featured_media.id | append: ','
+  endfor
 -%}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Lato:wght@400;700;900&display=swap">
 <style>
@@ -22,6 +26,7 @@
   .smp-{{ sid }} .smp-thumbs { display: flex; gap: 10px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
   .smp-{{ sid }} .smp-thumb { flex: none; width: 62px; height: 62px; padding: 0; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: #fff; cursor: pointer; opacity: .65; }
   .smp-{{ sid }} .smp-thumb.is-on { opacity: 1; box-shadow: 0 0 0 2px var(--lime); }
+  .smp-{{ sid }} .smp-thumb[hidden] { display: none; }
   .smp-{{ sid }} .smp-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .smp-{{ sid }} h1 { font: 900 clamp(28px, 4vw, 38px)/1.1 Fraunces, serif; margin: 0 0 10px; letter-spacing: -.3px; }
   .smp-{{ sid }} .smp-price { font: 900 26px/1.2 Fraunces, serif; margin: 0 0 8px; }
@@ -35,6 +40,7 @@
   .smp-{{ sid }} .smp-opt input, .smp-{{ sid }} .smp-bundle input { position: absolute; opacity: 0; pointer-events: none; }
   .smp-{{ sid }} .smp-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff0; font-weight: 700; font-size: 14px; cursor: pointer; transition: background .15s; }
   .smp-{{ sid }} .smp-opt input:checked + .smp-pill { background: var(--lime); }
+  .smp-{{ sid }} .smp-ico { flex: none; display: block; }
   .smp-{{ sid }} .smp-opt input:focus-visible + .smp-pill, .smp-{{ sid }} .smp-opt input:focus-visible + .smp-dot, .smp-{{ sid }} .smp-bundle input:focus-visible + .smp-row { outline: 3px solid var(--ink); outline-offset: 2px; }
   .smp-{{ sid }} .smp-dot { display: block; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); cursor: pointer; padding: 4px; background: #fff0; }
   .smp-{{ sid }} .smp-dot i { display: block; width: 100%; height: 100%; border-radius: 50%; border: 1px solid #0003; }
@@ -68,13 +74,23 @@
         {%- if medias.size > 1 -%}
           <div class="smp-thumbs">
             {%- for m in medias -%}
-              <button type="button" class="smp-thumb{% if forloop.first %} is-on{% endif %}" data-media="{{ m.id }}" aria-label="Image {{ forloop.index }}">{{ m.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: m.alt }}</button>
+              {%- assign parts = m.alt | split: ' | ' -%}
+              {%- assign m_shape = '' -%}
+              {%- assign m_alt = m.alt -%}
+              {%- if parts.size > 1 -%}{%- assign m_shape = parts[0] -%}{%- assign m_alt = parts[1] -%}{%- endif -%}
+              {%- assign mkey = ',' | append: m.id | append: ',' -%}
+              {%- assign kind = 'gallery' -%}
+              {%- if vm contains mkey -%}{%- assign kind = 'color' -%}{%- endif -%}
+              <button type="button" class="smp-thumb{% if forloop.first %} is-on{% endif %}" data-media="{{ m.id }}" data-kind="{{ kind }}" data-shape="{{ m_shape | escape }}" aria-label="Image {{ forloop.index }}">{{ m.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: m_alt }}</button>
             {%- endfor -%}
           </div>
         {%- endif -%}
         <div class="smp-main">
           {%- for m in medias -%}
-            <div class="smp-slide{% if forloop.first %} is-on{% endif %}" data-media="{{ m.id }}">{{ m.preview_image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: m.alt }}</div>
+            {%- assign parts = m.alt | split: ' | ' -%}
+            {%- assign m_alt = m.alt -%}
+            {%- if parts.size > 1 -%}{%- assign m_alt = parts[0] | append: ' - ' | append: parts[1] -%}{%- endif -%}
+            <div class="smp-slide{% if forloop.first %} is-on{% endif %}" data-media="{{ m.id }}">{{ m.preview_image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: m_alt }}</div>
           {%- else -%}
             <div class="smp-slide is-on">{{ 'product-1' | placeholder_svg_tag }}</div>
           {%- endfor -%}
@@ -100,7 +116,7 @@
               {%- assign oname = option.name | downcase -%}
               {%- assign is_color = false -%}
               {%- if oname contains 'color' or oname contains 'colour' or oname contains 'coloris' -%}{%- assign is_color = true -%}{%- endif -%}
-              <div class="smp-group" data-opt="{{ idx }}">
+              <div class="smp-group" data-opt="{{ idx }}"{% if oname contains 'shape' %} data-shape-opt{% endif %}>
                 <p class="smp-label">{{ option.name | escape }} - <span data-sel>{{ cur.options[idx] | escape }}</span></p>
                 <div class="smp-opts">
                   {%- for value in option.values -%}
@@ -118,7 +134,9 @@
                       {%- if is_color -%}
                         <span class="smp-dot" title="{{ value | escape }}"><i style="background: {{ hex }}"></i><span class="visually-hidden" style="position:absolute;left:-9999px">{{ value | escape }}</span></span>
                       {%- else -%}
-                        <span class="smp-pill">{{ value | escape }}</span>
+                        {%- assign sh = 0 -%}
+                        {%- if value contains '4"' -%}{%- assign sh = 14 -%}{%- elsif value contains '3"' -%}{%- assign sh = 9 -%}{%- elsif value contains 'In-Between' -%}{%- assign sh = 12 -%}{%- elsif value contains 'Cool Cups' or value contains 'T-Shirt' -%}{%- assign sh = 6 -%}{%- endif -%}
+                        <span class="smp-pill">{%- if oname contains 'shape' -%}<svg class="smp-ico" viewBox="0 0 60 26" width="40" height="18" aria-hidden="true">{%- if sh > 0 -%}{%- assign t = 16 | minus: sh -%}{%- assign t2 = t | plus: 2 -%}<path d="M3 22 L57 22 L57 18 Q44 18 36 16 Q34 {{ t2 }} 33 {{ t }} L27 {{ t }} Q26 {{ t2 }} 24 16 Q16 18 3 18 Z" fill="#f1fbe0" stroke="#2b2b2b" stroke-width="1.5" stroke-linejoin="round"/>{%- else -%}<rect x="3" y="14" width="54" height="7" rx="3.5" fill="#f1fbe0" stroke="#2b2b2b" stroke-width="1.5"/>{%- endif -%}</svg>{%- endif -%}{{ value | escape }}</span>
                       {%- endif -%}
                     </label>
                   {%- endfor -%}
@@ -160,11 +178,33 @@
   var bundles = root.querySelectorAll('input[name="smp-bundle-{{ sid }}"]');
   var bundleQty = {{ s.bundle_qty | default: 3 }};
 
-  function showMedia(id) {
-    if (!id) return;
-    root.querySelectorAll('[data-media]').forEach(function (el) { el.classList.toggle('is-on', el.dataset.media == id); });
+  var shapeGroup = root.querySelector('[data-opt][data-shape-opt]');
+  var curMedia = null;
+
+  function selShape() {
+    var c = shapeGroup && shapeGroup.querySelector('input:checked');
+    return c ? c.value : '';
   }
+  function matches(t) { return !t.dataset.shape || t.dataset.shape === selShape(); }
+  function render() {
+    var thumbs = root.querySelectorAll('.smp-thumb');
+    var anyGallery = Array.prototype.some.call(thumbs, function (t) { return t.dataset.kind === 'gallery' && matches(t); });
+    thumbs.forEach(function (t) {
+      var show = t.dataset.media == curMedia || (t.dataset.kind === 'gallery' && (matches(t) || !anyGallery));
+      t.hidden = !show;
+      t.classList.toggle('is-on', t.dataset.media == curMedia);
+    });
+    root.querySelectorAll('.smp-slide').forEach(function (el) { el.classList.toggle('is-on', el.dataset.media == curMedia); });
+  }
+  function showMedia(id) { if (id) { curMedia = String(id); render(); } }
   root.querySelectorAll('.smp-thumb').forEach(function (b) { b.addEventListener('click', function () { showMedia(b.dataset.media); }); });
+  (function init() {
+    var first = root.querySelector('.smp-slide.is-on');
+    curMedia = first ? first.dataset.media : null;
+    var cur = variants.find(function (x) { return String(x.id) === idIn.value; });
+    if (cur && cur.media) curMedia = String(cur.media);
+    render();
+  })();
 
   function update() {
     var sel = [];
@@ -180,7 +220,11 @@
     priceEl.innerHTML = v.price + (v.compare ? ' <s>' + v.compare + '</s>' : '');
     add.disabled = !v.available;
     add.textContent = v.available ? 'Add to cart' : 'Sold out';
-    showMedia(v.media);
+    if (v.media) { curMedia = String(v.media); } else {
+      var g = Array.prototype.find.call(root.querySelectorAll('.smp-thumb'), function (t) { return t.dataset.kind === 'gallery' && matches(t); });
+      if (g) curMedia = g.dataset.media;
+    }
+    render();
     if (history.replaceState) history.replaceState(null, '', '?variant=' + v.id);
   }
   root.querySelectorAll('[data-opt] input').forEach(function (i) { i.addEventListener('change', update); });
@@ -219,7 +263,7 @@
     { "type": "text", "id": "bundle_tag", "label": "Bundle tag", "default": "Free shipping + free washing bag" },
     { "type": "range", "id": "bundle_qty", "label": "Bundle quantity", "min": 2, "max": 10, "step": 1, "default": 3 },
     { "type": "header", "content": "Color swatches" },
-    { "type": "textarea", "id": "swatch_map", "label": "One per line: Color name:#hex (must match the color option values)", "default": "Sand:#E8C9A0\nHeather Grey:#9A9A9A\nBlush:#F2B3C0\nBlack:#1A1A1A\nCream:#F5EFD8\nWhite:#FFFFFF\nBerry:#A3174E\nMocha:#B08A68\nEspresso:#3A2416\nBrick:#A8402E\nRose:#E9A0B8\nSky Blue:#7FAEDB\nNavy:#1F3A6E\nForest:#1F4D3A\nSage:#A9BFA5" }
+    { "type": "textarea", "id": "swatch_map", "label": "One per line: Color name:#hex (must match the color option values)", "default": "Sand:#F4D1AD\nGrey:#959797\nPink:#F3B3BB\nBlack:#232325\nAlmond:#DDCCBB\nWhite:#EDEEEE\nBerry:#9E2949\nNude:#CDAD99\nJava:#8E603F\nMerlot:#7D5657\nMauve:#9A636C\nSky Blue:#7F95A6\nOcean Blue:#35495F\nForest Green:#486764\nMint Green:#969F8D" }
   ],
   "presets": [{ "name": "SM Product" }]
 }
