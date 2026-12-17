@@ -269,8 +269,8 @@
           "settings": {
             "title": "4 bands + free liner",
             "subtitle": "One per bra, one in the gym bag, one in the wash.",
-            "price": "$118",
-            "price_note": "a band · $29.50",
+            "price": "$98",
+            "price_note": "a band · $24.50",
             "link": "",
             "popular": true,
             "badge": "Christmas Sale • BUY 3 GET 1"
@@ -281,8 +281,8 @@
           "settings": {
             "title": "2 bands",
             "subtitle": "SAVE $12 + FREE SHIPPING",
-            "price": "$105",
-            "price_note": "a band · $52.50",
+            "price": "$78",
+            "price_note": "a band · $39",
             "link": "",
             "popular": false,
             "badge": "Most popular"
@@ -293,7 +293,7 @@
           "settings": {
             "title": "1 band",
             "subtitle": "TRY IT ON RUN",
-            "price": "$59",
+            "price": "$45",
             "price_note": "",
             "link": "",
             "popular": false,
