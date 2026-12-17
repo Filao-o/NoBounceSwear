@@ -11,7 +11,7 @@
 -%}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Lato:wght@400;700;900&display=swap">
 <style>
-  .smp-{{ sid }} { --bg: {{ s.bg_color }}; --lime: {{ s.accent_color }}; --panel: {{ s.panel_color }}; --ink: #2b2b2b; --btn: {{ s.button_color }}; --yellow: #ffe36e;
+  .smp-{{ sid }} { --bg: {{ s.bg_color }}; --lime: {{ s.accent_color }}; --panel: {{ s.panel_color }}; --ink: #332f31; --btn: {{ s.button_color }}; --yellow: #ffe36e;
     background: var(--bg); color: var(--ink); font-family: Lato, sans-serif; font-size: 15px; line-height: 1.55; padding: 18px 20px 56px; }
   .smp-{{ sid }} *, .smp-{{ sid }} *::before, .smp-{{ sid }} *::after { box-sizing: border-box; }
   .smp-{{ sid }} .smp-wrap { max-width: 1200px; margin: 0 auto; }
@@ -64,6 +64,7 @@
     .smp-{{ sid }} .smp-gal { grid-template-columns: 70px minmax(0, 1fr); align-items: start; }
     .smp-{{ sid }} .smp-thumbs { flex-direction: column; overflow: visible; order: -1; }
   }
+  .smp-{{ sid }} h1, .smp-{{ sid }} .smp-price, .smp-{{ sid }} .smp-desc, .smp-{{ sid }} .smp-desc p, .smp-{{ sid }} .smp-label, .smp-{{ sid }} .smp-crumbs { color: #332f31 !important; }
 </style>
 
 <div class="smp-{{ sid }}">
@@ -136,7 +137,7 @@
                       {%- else -%}
                         {%- assign sh = 0 -%}
                         {%- if value contains '4"' -%}{%- assign sh = 14 -%}{%- elsif value contains '3"' -%}{%- assign sh = 9 -%}{%- elsif value contains 'In-Between' -%}{%- assign sh = 12 -%}{%- elsif value contains 'Cool Cups' or value contains 'T-Shirt' -%}{%- assign sh = 6 -%}{%- endif -%}
-                        <span class="smp-pill">{%- if oname contains 'shape' -%}<svg class="smp-ico" viewBox="0 0 60 26" width="40" height="18" aria-hidden="true">{%- if sh > 0 -%}{%- assign t = 16 | minus: sh -%}{%- assign t2 = t | plus: 2 -%}<path d="M3 22 L57 22 L57 18 Q44 18 36 16 Q34 {{ t2 }} 33 {{ t }} L27 {{ t }} Q26 {{ t2 }} 24 16 Q16 18 3 18 Z" fill="#f1fbe0" stroke="#2b2b2b" stroke-width="1.5" stroke-linejoin="round"/>{%- else -%}<rect x="3" y="14" width="54" height="7" rx="3.5" fill="#f1fbe0" stroke="#2b2b2b" stroke-width="1.5"/>{%- endif -%}</svg>{%- endif -%}{{ value | escape }}</span>
+                        <span class="smp-pill">{%- if oname contains 'shape' -%}<svg class="smp-ico" viewBox="0 0 60 26" width="40" height="18" aria-hidden="true">{%- if sh > 0 -%}{%- assign t = 16 | minus: sh -%}{%- assign t2 = t | plus: 2 -%}<path d="M3 22 L57 22 L57 18 Q44 18 36 16 Q34 {{ t2 }} 33 {{ t }} L27 {{ t }} Q26 {{ t2 }} 24 16 Q16 18 3 18 Z" fill="#f1fbe0" stroke="#332f31" stroke-width="1.5" stroke-linejoin="round"/>{%- else -%}<rect x="3" y="14" width="54" height="7" rx="3.5" fill="#f1fbe0" stroke="#332f31" stroke-width="1.5"/>{%- endif -%}</svg>{%- endif -%}{{ value | escape }}</span>
                       {%- endif -%}
                     </label>
                   {%- endfor -%}
@@ -252,7 +253,7 @@
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#fbe9df" },
     { "type": "color", "id": "panel_color", "label": "Image / cart panel", "default": "#f1fbe0" },
     { "type": "color", "id": "accent_color", "label": "Accent (selected state)", "default": "#a5d963" },
-    { "type": "color", "id": "button_color", "label": "Add to cart button", "default": "#2b2b2b" },
+    { "type": "color", "id": "button_color", "label": "Add to cart button", "default": "#332f31" },
     { "type": "header", "content": "Rating" },
     { "type": "range", "id": "review_count", "label": "Review count (0 hides the rating)", "min": 0, "max": 100, "step": 1, "default": 0 },
     { "type": "header", "content": "Bundle selector" },
