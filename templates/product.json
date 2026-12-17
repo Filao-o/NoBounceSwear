@@ -74,7 +74,7 @@
             "free_gift": false,
             "title": "2 bands",
             "caption": "",
-            "benefit": "Save $13 + free shipping",
+            "benefit": "Save $12 + free shipping",
             "badge": "",
             "badge_bold": "",
             "price_each": "$39",
@@ -82,7 +82,7 @@
             "price_total": "$78",
             "total_word": "total",
             "price_compare": "$90",
-            "footer_text": "<p>$13 more gets you extra bands and the liner.</p>",
+            "footer_text": "<p>$20 more gets you 2 extra bands and the liner.</p>",
             "gift_rich": "",
             "footer_style": "green"
           }

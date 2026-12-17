@@ -273,14 +273,14 @@
             "price_note": "a band · $29.50",
             "link": "",
             "popular": true,
-            "badge": "Christmas Sale • BUY 2 GET 4"
+            "badge": "Christmas Sale • BUY 3 GET 1"
           }
         },
         "tier_2": {
           "type": "tier",
           "settings": {
             "title": "2 bands",
-            "subtitle": "SAVE $13 + FREE SHIPPING",
+            "subtitle": "SAVE $12 + FREE SHIPPING",
             "price": "$105",
             "price_note": "a band · $52.50",
             "link": "",
