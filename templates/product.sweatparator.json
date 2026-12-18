@@ -52,6 +52,7 @@
           "type": "tab",
           "settings": {
             "label": "The All-Around 4\"",
+            "image": "shopify://shop_images/23674248321.webp",
             "f1_title": "Maximum cleavage & underboob coverage",
             "f1_text": "Built to absorb sweat exactly where it builds up, from the cleavage down to the underboob.",
             "f2_title": "Targeted sweat control",
@@ -64,6 +65,7 @@
           "type": "tab",
           "settings": {
             "label": "The All-Around 3\"",
+            "image": "shopify://shop_images/23674248322.avif",
             "f1_title": "Tackles cleavage and underboob sweat",
             "f1_text": "Targets sweat in both areas, with a center 1\" shorter than the 4\" to fit lower-cut sports bras.",
             "f2_title": "Helps reduce moisture buildup",
@@ -76,6 +78,7 @@
           "type": "tab",
           "settings": {
             "label": "The Under",
+            "image": "shopify://shop_images/23674248323.webp",
             "f1_title": "Fights underboob sweat",
             "f1_text": "Sits right beneath the bust to absorb underboob sweat and cut down on skin-on-skin contact.",
             "f2_title": "Helps limit friction",
@@ -88,6 +91,7 @@
           "type": "tab",
           "settings": {
             "label": "The In-Between",
+            "image": "shopify://shop_images/23674248324.avif",
             "f1_title": "Maximum cleavage sweat relief",
             "f1_text": "Made to tackle cleavage sweat while helping prevent chafing and irritation.",
             "f2_title": "Supportive separation",
@@ -100,6 +104,7 @@
           "type": "tab",
           "settings": {
             "label": "Extended Under",
+            "image": "shopify://shop_images/6238453247.avif",
             "f1_title": "Maximum underboob coverage",
             "f1_text": "Made for fuller coverage, fuller-figured bodies and anyone who needs maximum sweat management.",
             "f2_title": "Maximum reach",
@@ -112,6 +117,7 @@
           "type": "tab",
           "settings": {
             "label": "Extended+ All-Around 4\"",
+            "image": "shopify://shop_images/324687723457.avif",
             "f1_title": "Maximum coverage",
             "f1_text": "Made for fuller coverage, fuller-figured bodies and anyone who needs maximum sweat management.",
             "f2_title": "Versatile coverage",
@@ -133,7 +139,8 @@
         "heading": "Designed for where sweat happens",
         "cta_label": "Shop the solution",
         "cta_url": "",
-        "bg_color": "#a5d963"
+        "bg_color": "#a5d963",
+        "text_color": "#332f31"
       }
     },
     "sm_howto": {
@@ -173,8 +180,12 @@
         "heading": "How to wear it",
         "cta_label": "Shop the solution",
         "cta_url": "",
+        "video_label": "Watch video",
         "video_url": "",
-        "bg_color": "#f1fbe0"
+        "bg_color": "#f1fbe0",
+        "text_color": "#332f31",
+        "button_color": "#a4d867",
+        "button_hover_color": "#ffe875"
       }
     }
   },
