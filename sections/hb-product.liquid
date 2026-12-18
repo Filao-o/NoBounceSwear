@@ -287,7 +287,7 @@
           <li class="hb-slide">{{ 'product-1' | placeholder_svg_tag }}</li>
         {%- endfor -%}
       </ul>
-      {%- if s.promo_text != blank -%}
+      {%- if s.promo_text != blank and s.hide_promo != true -%}
         <div class="hb-promo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>{{ s.promo_text | escape }}</span>{% if s.promo_badge != blank %}<b>{{ s.promo_badge | escape }}</b>{% endif %}</div>
       {%- endif -%}
       {%- if product.media.size > 1 -%}
@@ -305,7 +305,7 @@
     </div>
 
     <div class="hb-info">
-      {%- if s.rating_text != blank -%}
+      {%- if s.rating_text != blank and s.hide_rating != true -%}
         <div class="hb-rating">
           <span class="hb-sq" aria-hidden="true">{%- for i in (1..5) -%}<i><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></i>{%- endfor -%}</span>
           <span>{{ s.rating_text | escape }}</span>
@@ -319,7 +319,12 @@
         </div>
       {%- endif -%}
 
-      <h1>{{ s.title_prefix | escape }}{% if s.rotating_words != blank %} <span class="hb-rot" data-hb-rot>{%- assign words = s.rotating_words | split: ',' -%}{%- for w in words -%}<span class="hb-rot__w{% if forloop.first %} is-on{% endif %}">{{ w | strip | escape }}</span>{%- endfor -%}</span>{% endif %} {{ s.title_suffix | escape }}</h1>
+      {%- assign hb_show_start = true -%}{%- if s.hide_title_start == true or s.title_prefix == blank -%}{%- assign hb_show_start = false -%}{%- endif -%}
+      {%- assign hb_show_rot = true -%}{%- if s.hide_rotating == true or s.rotating_words == blank -%}{%- assign hb_show_rot = false -%}{%- endif -%}
+      {%- assign hb_show_end = true -%}{%- if s.hide_title_end == true or s.title_suffix == blank -%}{%- assign hb_show_end = false -%}{%- endif -%}
+      {%- if hb_show_start or hb_show_rot or hb_show_end -%}
+      <h1>{%- if hb_show_start -%}{{ s.title_prefix | escape }}{%- endif -%}{%- if hb_show_rot -%} <span class="hb-rot" data-hb-rot>{%- assign words = s.rotating_words | split: ',' -%}{%- for w in words -%}<span class="hb-rot__w{% if forloop.first %} is-on{% endif %}">{{ w | strip | escape }}</span>{%- endfor -%}</span>{%- endif -%}{%- if hb_show_end -%} {{ s.title_suffix | escape }}{%- endif -%}</h1>
+      {%- endif -%}
 
       {%- if benefits.size > 0 -%}
         <div class="hb-ben">
@@ -353,14 +358,16 @@
           {%- if s.guide_text != blank or s.guide_image != blank -%}<button type="button" data-hb-open="guide">{{ s.guide_link_label | escape }}</button>{%- endif -%}
           {%- if s.show_measure -%}<span aria-hidden="true">•</span><button type="button" data-hb-open="measure">{{ s.measure_link_label | escape }}</button>{%- endif -%}
         </div>
+        {%- unless s.hide_ticks -%}
         <ul class="hb-ticks">
           {%- if s.tick_1 != blank -%}<li>{{ s.tick_1 | escape }}</li>{%- endif -%}
           {%- if s.tick_2 != blank -%}<li>{{ s.tick_2 | escape }}</li>{%- endif -%}
         </ul>
+        {%- endunless -%}
       </div>
       {%- endif -%}
 
-      {%- if s.divider_text != blank -%}<div class="hb-or"><a href="{{ s.divider_link | default: routes.all_products_collection_url }}">{{ s.divider_text | escape }}</a></div>{%- endif -%}
+      {%- if s.divider_text != blank and s.hide_divider != true -%}<div class="hb-or"><a href="{{ s.divider_link | default: routes.all_products_collection_url }}">{{ s.divider_text | escape }}</a></div>{%- endif -%}
 
       <form method="post" action="/cart/add" data-hb-form novalidate>
         {%- if offers.size > 0 -%}
@@ -420,11 +427,11 @@
           {%- capture atc_icon -%}{%- if s.button_icon == 'cart' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg>{%- elsif s.button_icon == 'bag' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>{%- elsif s.button_icon == 'bolt' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>{%- elsif s.button_icon == 'arrow' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{%- elsif s.button_icon == 'check' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>{%- elsif s.button_icon == 'lock' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{%- endif -%}{%- endcapture -%}
           <button type="submit" class="hb-atc disable-global-button-styling" data-hb-atc>{% if s.button_icon_position != 'right' %}{{ atc_icon }}{% endif %}<span>{{ s.button_label | escape }}</span>{% if s.button_icon_position == 'right' %}{{ atc_icon }}{% endif %}</button>
         </div>
-        {%- if s.guarantee_line != blank -%}<span class="hb-guar">{{ s.guarantee_line | escape }}</span>{%- endif -%}
+        {%- if s.guarantee_line != blank and s.hide_guarantee_line != true -%}<span class="hb-guar">{{ s.guarantee_line | escape }}</span>{%- endif -%}
         <p class="hb-err" data-hb-err hidden></p>
       </form>
 
-      {%- if s.pill_fb != blank or s.pill_ig != blank -%}
+      {%- if s.hide_pills != true and s.pill_fb != blank or s.hide_pills != true and s.pill_ig != blank -%}
         <div class="hb-soc">
           {%- if s.pill_fb != blank -%}<span class="hb-pill-s hb-pill-s--fb"><span class="hb-pill-i"><svg viewBox="0 0 24 24"><path fill="#1464db" d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-1 .4-1.7 1.8-1.7h1.600V3.800c-.3 0-1.300-.1-2.400-.1-2.500 0-4.200 1.500-4.200 4.300v2.500H7.500v3.300h2.800V22h3.200z"/></svg></span>{{ s.pill_fb | escape }}</span>{%- endif -%}
           {%- if s.pill_ig != blank -%}<span class="hb-pill-s hb-pill-s--ig"><span class="hb-pill-i"><svg viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.500"/></svg></span>{{ s.pill_ig | escape }}</span>{%- endif -%}
@@ -452,7 +459,7 @@
         <div class="hb-vbar" data-hb-vbar><span class="hb-vthumb"></span></div>
       {%- endif -%}
 
-      {%- if s.comment_text != blank -%}
+      {%- if s.comment_text != blank and s.hide_comment != true -%}
         <div class="hb-fb">
           {%- if s.comment_avatar != blank -%}{{ s.comment_avatar | image_url: width: 80 | image_tag: loading: 'lazy', alt: '', class: 'hb-av' }}{%- else -%}<span class="hb-av"></span>{%- endif -%}
           <div>
@@ -473,7 +480,7 @@
         </div>
       {%- endif -%}
 
-      {%- if s.gc_title != blank -%}
+      {%- if s.gc_title != blank and s.hide_gc != true -%}
         <div class="hb-gc">
           <span class="hb-seal" aria-hidden="true"><b>{{ s.gc_number | escape }}</b><small>{{ s.gc_unit | escape }}</small></span>
           <div><h3>{{ s.gc_title | escape }}{% if s.gc_title_accent != blank %} <mark>{{ s.gc_title_accent | escape }}</mark>{% endif %}</h3><p>{{ s.gc_text | escape }}</p></div>
@@ -691,15 +698,20 @@
     { "type": "header", "content": "Gallery" },
     { "type": "text", "id": "promo_text", "label": "Promo bar text (under the image)", "default": "Christmas Sale" },
     { "type": "text", "id": "promo_badge", "label": "Promo bar badge", "default": "-00%" },
+    { "type": "checkbox", "id": "hide_promo", "label": "Hide the promo bar", "default": false },
     { "type": "color", "id": "promo_bg", "label": "Promo bar color", "default": "#c8221c" },
     { "type": "header", "content": "Rating and title" },
     { "type": "text", "id": "rating_text", "label": "Rating line", "default": "4.7/5 by 2.6K+ Active Women" },
+    { "type": "checkbox", "id": "hide_rating", "label": "Hide the rating line", "default": false },
     { "type": "image_picker", "id": "avatar_1", "label": "Avatar 1" },
     { "type": "image_picker", "id": "avatar_2", "label": "Avatar 2" },
     { "type": "image_picker", "id": "avatar_3", "label": "Avatar 3" },
     { "type": "text", "id": "title_prefix", "label": "Title (start)", "default": "Unbounced." },
+    { "type": "checkbox", "id": "hide_title_start", "label": "Hide the title start", "default": false },
     { "type": "text", "id": "rotating_words", "label": "Rotating words (comma-separated)", "default": "Run, Workout, Pilates, Yoga, Lift, Ride, HIIT, HYROX, Live, & More" },
+    { "type": "checkbox", "id": "hide_rotating", "label": "Hide the rotating words", "default": false },
     { "type": "text", "id": "title_suffix", "label": "Title (end)", "default": "Without Bounce." },
+    { "type": "checkbox", "id": "hide_title_end", "label": "Hide the title end", "default": false },
     { "type": "color", "id": "title_word_color", "label": "Rotating word color", "default": "#17161a" },
     { "type": "color", "id": "title_highlight_color", "label": "Rotating word highlight color", "default": "#d1e357" },
     { "type": "range", "id": "title_highlight_height", "label": "Highlight height (from the bottom)", "min": 10, "max": 70, "step": 2, "default": 32, "unit": "%" },
@@ -728,8 +740,10 @@
     { "type": "text", "id": "measure_first_band", "label": "(unused) first band", "default": "28" },
     { "type": "text", "id": "tick_1", "label": "Check line 1", "default": "Wrong size? We swap it free" },
     { "type": "text", "id": "tick_2", "label": "Check line 2", "default": "Lose weight later? Your next size is on us!" },
+    { "type": "checkbox", "id": "hide_ticks", "label": "Hide the two check lines", "default": false },
     { "type": "text", "id": "divider_text", "label": "Divider link text", "default": "Back to Gym Essentials" },
     { "type": "url", "id": "divider_link", "label": "Divider link" },
+    { "type": "checkbox", "id": "hide_divider", "label": "Hide the divider link", "default": false },
     { "type": "header", "content": "Offers" },
     { "type": "text", "id": "band_word", "label": "Word before the band number (mix sizes)", "default": "Band" },
     { "type": "text", "id": "need_size_text", "label": "'Choose size' message", "default": "Choose your size first" },
@@ -743,21 +757,25 @@
     { "type": "select", "id": "button_icon", "label": "Button icon", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "cart", "label": "Cart" }, { "value": "bag", "label": "Bag" }, { "value": "bolt", "label": "Bolt" }, { "value": "arrow", "label": "Arrow" }, { "value": "check", "label": "Check" }, { "value": "lock", "label": "Lock" } ] },
     { "type": "select", "id": "button_icon_position", "label": "Icon position", "default": "left", "options": [ { "value": "left", "label": "Left of the text" }, { "value": "right", "label": "Right of the text" } ] },
     { "type": "text", "id": "guarantee_line", "label": "Line under the button", "default": "↪ 60-day free exchanges and returns" },
+    { "type": "checkbox", "id": "hide_guarantee_line", "label": "Hide the line under the button", "default": false },
     { "type": "text", "id": "after_add_url", "label": "Go to after adding (only without cart drawer)", "default": "/cart" },
     { "type": "header", "content": "Social proof" },
     { "type": "text", "id": "pill_fb", "label": "Facebook pill", "default": "Over 0M Views" },
     { "type": "text", "id": "pill_ig", "label": "Instagram pill", "default": "Over 0M Views" },
+    { "type": "checkbox", "id": "hide_pills", "label": "Hide the Facebook / Instagram pills", "default": false },
     { "type": "image_picker", "id": "comment_avatar", "label": "Comment: avatar" },
     { "type": "text", "id": "comment_name", "label": "Comment: name", "default": "First Last" },
     { "type": "textarea", "id": "comment_text", "label": "Comment: text", "default": "Placeholder customer comment." },
     { "type": "text", "id": "comment_likes", "label": "Comment: reactions count", "default": "0" },
     { "type": "text", "id": "comment_time", "label": "Comment: time", "default": "27d" },
+    { "type": "checkbox", "id": "hide_comment", "label": "Hide the customer comment", "default": false },
     { "type": "header", "content": "Guarantee card" },
     { "type": "text", "id": "gc_number", "label": "Seal number", "default": "60" },
     { "type": "text", "id": "gc_unit", "label": "Seal word", "default": "DAYS" },
     { "type": "text", "id": "gc_title", "label": "Title", "default": "Try It Risk-Free for" },
     { "type": "text", "id": "gc_title_accent", "label": "Highlighted part", "default": "60 Days" },
     { "type": "textarea", "id": "gc_text", "label": "Text", "default": "Placeholder guarantee text." },
+    { "type": "checkbox", "id": "hide_gc", "label": "Hide the guarantee card", "default": false },
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "title_color", "label": "Title color" },
     { "type": "color", "id": "offer_title_color", "label": "Bundle card titles color", "default": "#121212" },
