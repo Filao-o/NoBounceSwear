@@ -1,0 +1,64 @@
+{%- comment -%} HB Countdown: thin dark bar with a live countdown. Hides itself when the time is over. {%- endcomment -%}
+{%- assign s = section.settings -%}
+{% render 'hb-fonts' %}
+<div class="hb-cd-{{ section.id }}" data-hb-cd data-end="{{ s.end_at | escape }}" data-hide-after="{{ s.hide_after }}" role="timer" aria-live="off">
+  <div class="hb-cd__in">
+    <span class="hb-cd__t">{{ s.text | escape }}</span>
+    <span class="hb-cd__b" data-hb-cd-box>
+      <span class="hb-cd__u" data-hb-cd-days{% unless s.show_days %} hidden{% endunless %}><b>00</b><small>Days</small></span>{% if s.show_days %}<i>:</i>{% endif %}
+      <span class="hb-cd__u"><b data-hb-cd-h>00</b><small>Hrs</small></span><i>:</i>
+      <span class="hb-cd__u"><b data-hb-cd-m>00</b><small>Min</small></span><i>:</i>
+      <span class="hb-cd__u"><b data-hb-cd-s>00</b><small>Sec</small></span>
+    </span>
+  </div>
+</div>
+<style>
+  .hb-cd-{{ section.id }} { background: {{ s.bg }}; color: {{ s.fg }}; font-family: Poppins, sans-serif; }
+  .hb-cd-{{ section.id }}[hidden] { display: none; }
+  .hb-cd-{{ section.id }} .hb-cd__in { display: flex; align-items: center; justify-content: center; gap: 12px; padding: {{ s.pad }}px 12px; flex-wrap: nowrap; }
+  .hb-cd-{{ section.id }} .hb-cd__t { font: 700 clamp(11px, 3.2vw, 14px)/1.1 Poppins, sans-serif; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
+  .hb-cd-{{ section.id }} .hb-cd__b { display: inline-flex; align-items: center; gap: 5px; }
+  .hb-cd-{{ section.id }} .hb-cd__b i { font-style: normal; font-weight: 700; font-size: 13px; opacity: .7; }
+  .hb-cd-{{ section.id }} .hb-cd__u { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 30px; padding: 3px 4px 3px; border-radius: 6px; background: {{ s.box_bg }}; }
+  .hb-cd-{{ section.id }} .hb-cd__u b { font: 700 clamp(14px, 4.2vw, 18px)/1.05 Poppins, sans-serif; font-variant-numeric: tabular-nums; }
+  .hb-cd-{{ section.id }} .hb-cd__u small { font: 600 7.5px/1.2 Poppins, sans-serif; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
+  .hb-cd-{{ section.id }} .hb-cd__u[hidden] { display: none; }
+  @media (max-width: 480px) { .hb-cd-{{ section.id }} .hb-cd__in { gap: 8px; padding-left: 8px; padding-right: 8px; } .hb-cd-{{ section.id }} .hb-cd__u { min-width: 26px; } }
+</style>
+<script>
+  (function () {
+    var root = document.querySelector('.hb-cd-{{ section.id }}');
+    if (!root || root.__hb) return; root.__hb = true;
+    var end = Date.parse(root.getAttribute('data-end'));
+    var hideAfter = root.getAttribute('data-hide-after') === 'true';
+    var d = root.querySelector('[data-hb-cd-days]'), h = root.querySelector('[data-hb-cd-h]'), m = root.querySelector('[data-hb-cd-m]'), s = root.querySelector('[data-hb-cd-s]');
+    var showDays = d && !d.hasAttribute('hidden');
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
+      if (isNaN(end)) return;
+      var left = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      if (left === 0 && hideAfter && !{{ request.design_mode | json }}) { root.hidden = true; return; }
+      var days = Math.floor(left / 86400), hrs = Math.floor(left % 86400 / 3600);
+      if (showDays) { d.querySelector('b').textContent = pad(days); } else { hrs += days * 24; }
+      h.textContent = pad(hrs); m.textContent = pad(Math.floor(left % 3600 / 60)); s.textContent = pad(left % 60);
+      if (left > 0) setTimeout(tick, 1000 - (Date.now() % 1000));
+    }
+    tick();
+  })();
+</script>
+{% schema %}
+{
+  "name": "HB Countdown bar",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "Christmas Sale Ends" },
+    { "type": "text", "id": "end_at", "label": "End date and time", "info": "Format YYYY-MM-DDTHH:MM:SS+HH:MM. Default: 24 Dec 2026, 23:59 Sydney time (+11:00).", "default": "2026-12-24T23:59:59+11:00" },
+    { "type": "checkbox", "id": "show_days", "label": "Show days (otherwise hours go above 24)", "default": false },
+    { "type": "checkbox", "id": "hide_after", "label": "Hide the bar when the countdown is over", "default": true },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#0e0e0e" },
+    { "type": "color", "id": "fg", "label": "Text", "default": "#ffffff" },
+    { "type": "color", "id": "box_bg", "label": "Number boxes", "default": "#2a2a2a" },
+    { "type": "range", "id": "pad", "label": "Vertical padding", "min": 4, "max": 20, "step": 1, "unit": "px", "default": 8 }
+  ],
+  "presets": [ { "name": "HB Countdown bar" } ]
+}
+{% endschema %}

@@ -11,6 +11,10 @@
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
+    "hb_countdown_01": {
+      "type": "hb-countdown",
+      "settings": {}
+    },
     "header": {
       "type": "header",
       "settings": {
@@ -134,6 +138,7 @@
     }
   },
   "order": [
+    "hb_countdown_01",
     "header",
     "scrolling_features_bar_J64Pwx"
   ]
