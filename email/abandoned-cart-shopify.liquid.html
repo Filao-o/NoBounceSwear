@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your NoBounce is still in your cart</title></head>
+<body style="margin:0;padding:0;background:#f4f1ee;font-family:Helvetica,Arial,sans-serif;color:#332f31;">
+<div style="display:none;max-height:0;overflow:hidden;">Your cart is saved. Pick up where you left off in one tap.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1ee;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;">
+<tr><td align="center" style="padding:22px 24px;border-bottom:1px solid #eee;font-size:20px;font-weight:700;letter-spacing:2px;">NOBOUNCESWEAR</td></tr>
+<tr><td style="padding:32px 32px 8px;">
+<h1 style="margin:0 0 12px;font-size:26px;line-height:1.25;">Still thinking it over, {% if customer.first_name %}{{ customer.first_name }}{% else %}there{% endif %}?</h1>
+<p style="margin:0;font-size:16px;line-height:1.6;">Your cart is saved and waiting. Tap the button to pick up exactly where you left off.</p>
+</td></tr>
+<tr><td style="padding:20px 32px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #eee;border-radius:10px;">
+{% for line in subtotal_line_items %}
+<tr><td width="96" style="padding:14px;"><img src="{{ line.image | img_url: "160x" }}" width="80" alt="" style="display:block;border-radius:8px;border:0;"></td>
+<td style="padding:14px 14px 14px 0;font-size:15px;line-height:1.5;"><strong>{{ line.product.title }}</strong><br><span style="color:#777;">{% if line.variant.title != "Default Title" %}Size: {{ line.variant.title }} &middot; {% endif %}Qty {{ line.quantity }}</span></td>
+<td align="right" style="padding:14px;font-size:15px;white-space:nowrap;">{{ line.final_line_price | money }}</td></tr>
+{% endfor %}
+</table></td></tr>
+<tr><td align="center" style="padding:8px 32px 28px;">
+<a href="{{ url }}" style="display:inline-block;background:#f7956e;color:#ffffff;text-decoration:none;font-weight:700;font-size:17px;padding:16px 40px;border-radius:999px;">Return to my cart</a>
+<p style="margin:14px 0 0;font-size:13px;color:#777;">Button not working? Paste this link in your browser:<br><a href="{{ url }}" style="color:#777;word-break:break-all;">{{ url }}</a></p>
+</td></tr>
+<tr><td style="padding:0 32px 28px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#faf6f2;border-radius:10px;"><tr><td style="padding:16px 20px;font-size:14px;line-height:1.6;">
+<strong>Questions about sizing or fit?</strong> Reply to this email and a real person will answer.</td></tr></table>
+</td></tr>
+<tr><td align="center" style="padding:22px 32px;background:#332f31;color:#d9d4d0;font-size:12px;line-height:1.7;">
+<strong style="color:#fff;">Nobounceswear</strong><br>
+<a href="https://nobounceswear.com" style="color:#d9d4d0;">nobounceswear.com</a> &middot; <a href="mailto:{{ shop.email }}" style="color:#d9d4d0;">{{ shop.email }}</a><br>
+You received this email because you started a checkout on our store.<br>
+
+</td></tr>
+</table></td></tr></table></body></html>
