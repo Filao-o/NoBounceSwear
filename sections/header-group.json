@@ -13,7 +13,9 @@
   "sections": {
     "hb_countdown_01": {
       "type": "hb-countdown",
-      "settings": {}
+      "settings": {
+        "show_days": true
+      }
     },
     "header": {
       "type": "header",
